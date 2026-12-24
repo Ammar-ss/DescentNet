@@ -1,0 +1,12 @@
+kind,n,share_ge_0.90,share_ge_0.93,share_ge_0.95,share_ge_0.99,min,p1,median,p99,max,note
+"different patients (JNU-IFM, videos >= 3 days apart), closest frame per frame",6224,0.062,0.0125,0.0026,0.0,0.5432,0.6149,0.8298,0.9319,0.963,
+adjacent labelled frames of one JNU-IFM video,6146,0.8627,0.8163,0.7665,0.4631,0.0887,0.4701,0.9882,1.0,1.0,median gap between the two frame numbers 10
+made copy: jpeg_q50,240,1.0,1.0,1.0,1.0,0.9994,0.9996,0.9999,1.0,1.0,
+made copy: resized_half,240,1.0,1.0,1.0,1.0,0.9994,0.9994,1.0,1.0,1.0,
+made copy: resized_512,240,1.0,1.0,1.0,1.0,0.9998,0.9998,1.0,1.0,1.0,
+made copy: brighter_25pct,240,1.0,1.0,1.0,1.0,0.9939,0.9949,0.9989,1.0,1.0,
+made copy: gamma_0.7,240,1.0,1.0,1.0,0.0125,0.9711,0.9732,0.9825,0.9901,0.9905,
+made copy: cropped_2pct_each_side,240,0.7583,0.4792,0.2458,0.0,0.7379,0.8163,0.9296,0.9737,0.9775,
+made copy: cropped_5pct_each_side,240,0.025,0.0042,0.0,0.0,0.4608,0.5416,0.7901,0.9157,0.9305,
+made copy: marks_and_text,240,1.0,1.0,1.0,0.6917,0.9504,0.964,0.9942,0.9988,0.9995,
+made copy: mix_crop_bright_resize_jpeg,240,0.0292,0.0,0.0,0.0,0.4669,0.5478,0.7921,0.9146,0.9271,

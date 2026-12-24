@@ -1,0 +1,7 @@
+left_out,images,n,training_images,training_images_with_landmarks,duplicate,duplicate_pct,near_copy,near_copy_pct
+MF-Video,all,2909,4899,323,1905,65.5,2288,78.7
+JNU-IFM,all,3932,4679,3192,2142,54.5,2635,67.0
+IUGC 2025,all,901,7057,2869,316,35.1,322,35.7
+IUGC 2025,labelled (training and validation folders),400,7057,2869,316,79.0,322,80.5
+IUGC 2025,official test folder,501,7057,2869,0,0.0,0,0.0
+PSFHS,all,1358,6669,3192,116,8.5,143,10.5

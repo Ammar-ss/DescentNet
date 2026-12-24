@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "descentnet"
+version = "1.0.0"
+description = "DescentNet and the evaluation code of the intrapartum ultrasound dataset audit (PSFHS, JNU-IFM, MF-Video, IUGC 2025)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Ammar Bhilwarawala"}]
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "opencv-python>=4.8",
+    "scikit-image>=0.21", "scikit-learn>=1.3", "matplotlib>=3.7",
+    "thop>=0.1.1", "tqdm", "pyyaml", "SimpleITK",
+]
+
+[project.optional-dependencies]
+cuda = ["mamba-ssm==2.2.4", "causal-conv1d>=1.4.0"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+{
+  "tag": "main",
+  "test_dice_mean": 0.9603817853276313,
+  "test_dice_std": 0.03681544684218676,
+  "test_mre_mean": 2.1509223249438523,
+  "test_mre_std": 1.7292356042597032,
+  "best_val": 0.274325195371639,
+  "n_seg": 763,
+  "n_lmk": 77,
+  "split_seed": 42
+}

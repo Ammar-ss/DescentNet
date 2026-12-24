@@ -1,0 +1,29 @@
+#,Method,Data,Split,Code,Metrics,Duplicates / leakage
+1,DBSN,"private 313 images, 84 patients; JNU-IFM for generalisation",5-fold CV by patient,P,"Dice, ASD (px), AoP",none found
+2,MT-Unet,"private 1,964 images, 104 volunteers",5:2:3 by patient,P,"Dice ALL/PS/FH, endpoint distance (mm), AoP",none found
+3,BRAU-Net,"MICCAI 2023 training (4,000)","random 3,600/400; challenge test",O,"DSC, HD (FH, PS, ALL), ASD, AoP",none found
+4,MiTU-Net,"MICCAI 2023 (4,000)",random 30-image validation; challenge test,O,"DSC, HD, ASD, AoP (FH, PS, ALL)",none found
+5,Direction-guided screening,not accessed,not accessed,?,not accessed,not accessed
+6,DBRN,three datasets (abstract),not in abstract,?,"Dice, HD (mm), AoP",not in abstract
+7,RTSeg-Net (retracted),two datasets (abstract),not in abstract,?,not in abstract,not in abstract
+8,PSFHSP-Net,"JNU-IFM 6,224 (plane classification)","about 4:1:1, 5-fold CV; grouping not stated",?,"accuracy, F1, AUC",none found
+9,DSTCT,"MICCAI 2023 (5,101)","70/10/20, no grouping stated",I,"DSC, HD95, ASD (mm); PS, FH, PSFH",none found
+10,Video segmentation,289 videos (secondary),not accessed,?,"DSC, ASSD, AoP (secondary)",not accessed
+11,BRAU-Net extended,"FH-PS-AoP 4,000/1,101; HC18",official split,O,"DSC, ""95% HD"" written as max, ASD",none found
+12,AoP-SAM,"4,700 images (secondary)",not accessed,?,"DSC, ASSD, HD, AoP (secondary)",not accessed
+13,HDC,"MICCAI 2023 (5,101)",70/10/20,I,"ASD, HD95, DSC (FH, PSFH)",none found
+14,DSSAU-Net,IUGC 2024,official train; 40-image validation; official test,O,"DSC, HD (max), ASD (mm); AoP; HSD (mm)",none found
+15,Deep ensembles,IUGC 2024 training,"validation 4 videos; hold-out 4 patients, 224 frames",P,"DSC, ASD, HD; AoP; HSD (px)",warns of memorising subjects
+16,SSTN,"IUGC data, 435 patients, 54,002 frames",not found,?,"ACC, F1, AUC, MCC, DSC, HD, ASD, AoP, HSD (px)",none found
+17,ERSR,"FH-PS-AoP training set (5,100); HC18",7:1:2,I,"Dice, HD95 (mm), ASD (mm)",none found
+18,DAUNet,"FH-PS-AoP 4,000; official test set 2",80:20 train/validation; official test,O,"DSC, HD95, ASD",none found
+19,DSTCS,"MICCAI 2023 (5,101); MICCAI 2024 data",random 70/10/20,I,"DSC, ASD, HD95 (mm); PS, FH, PSFH",none found
+20,Blind enhancement,"JNU-IFM 850/200/200; ""PSFHS"" 3,200/800/700","random, fixed counts",I,"PSNR, SSIM, Dice",none found
+21,PPCMI-SF,MICCAI 2023 PSFH,not extracted,?,"DSC, HD95, ASD",none found
+22,Dual-path CNN-Transformer,"""PSFHS2023"", 1,175 images; in-house; HC18",not found,?,"DC, VOE, ASSD, HD",none found
+23,F-TPA-SAM2,"PSFHS 1,358",70/15/15 by image (seed 42),I,Dice per class,says leakage cannot be ruled out
+24,SAPC,PSFHS,not in abstract,?,AoP error,not in abstract
+25,Boundary refinement,not accessed,not accessed,?,not accessed,not accessed
+26,Uncertainty-aware segmentation,not accessed,not accessed,?,not accessed,not accessed
+27,R2AoP,PSFHS source; JNU-IFM and IUGC 2024 test as targets,PSFHS 9:1 by subject,P,"Dice, ASD, HD100, AoP",none found
+28,LANCANet,"""PSFHS"" 3,743 of 4,000",random 60/10/30,I,"DSC, Jaccard, ASD, HD95",none found

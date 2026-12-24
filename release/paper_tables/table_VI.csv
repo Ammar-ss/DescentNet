@@ -1,0 +1,10 @@
+Network,"Dice (156 images, 33 recordings), Earlier","Dice (156 images, 33 recordings), De-dup.","Dice (156 images, 33 recordings), Difference","Landmark error, px (501 images, two sessions), Earlier","Landmark error, px (501 images, two sessions), De-dup.","Landmark error, px (501 images, two sessions), Difference","AoP error, ° (501 images, two sessions), Earlier","AoP error, ° (501 images, two sessions), De-dup.","AoP error, ° (501 images, two sessions), Difference"
+DescentNet,0.9203 ± 0.0465,0.8973 ± 0.0409,"-0.023 (-0.042, -0.008)",6.26 ± 3.77,7.53 ± 4.04,"+1.27 (1.03, 1.49)",5.11 ± 6.39,5.85 ± 7.39,"+0.74 (0.29, 1.18)"
+A4,0.9157 ± 0.0510,0.9000 ± 0.0418,"-0.016 (-0.035, -0.001)",6.24 ± 3.17,7.63 ± 3.88,"+1.39 (1.13, 1.66)",4.79 ± 5.08,6.14 ± 7.15,"+1.35 (0.90, 1.79)"
+A4 + scale aug.,-,0.9071 ± 0.0454,-,-,7.21 ± 3.60,-,-,5.26 ± 6.71,-
+U-Net,0.9210 ± 0.0453,0.9054 ± 0.0371,"-0.016 (-0.033, -0.005)",-,-,-,-,-,-
+nnU-Net-style,0.9228 ± 0.0438,0.9036 ± 0.0366,"-0.019 (-0.038, -0.006)",-,-,-,-,-,-
+TransUNet-style,0.9244 ± 0.0461,0.8991 ± 0.0405,"-0.025 (-0.042, -0.007)",-,-,-,-,-,-
+VM-UNet-style,0.9199 ± 0.0416,0.8963 ± 0.0432,"-0.024 (-0.046, -0.006)",-,-,-,-,-,-
+PHD-Net-style,-,-,-,6.64 ± 3.88,8.27 ± 4.26,"+1.63 (1.40, 1.88)",5.45 ± 5.37,6.64 ± 7.22,"+1.19 (0.77, 1.63)"
+HRNet-style,-,-,-,7.70 ± 4.78,10.16 ± 5.37,"+2.46 (2.18, 2.73)",-,7.52 ± 7.21,-

@@ -1,0 +1,39 @@
+model,target,region,comparison,n_images,median,ci_low,ci_high,share_within_10px
+abl_A4,FH2,inside fan,random vs random,40,-0.0685,-0.0819,-0.0573,
+abl_A4,FH2,inside fan,trained vs random,40,0.115,0.0777,0.1373,
+abl_A4,FH2,peak,trained map peak to truth (px),40,8.1694,6.6237,11.0292,0.625
+abl_A4,FH2,whole image,random vs random,40,-0.0195,-0.0351,-0.0069,
+abl_A4,FH2,whole image,trained vs random,40,0.1762,0.1621,0.2005,
+abl_A4,PS1,inside fan,random vs random,40,0.4572,0.4281,0.4855,
+abl_A4,PS1,inside fan,trained vs random,40,0.1112,0.1007,0.1622,
+abl_A4,PS1,peak,trained map peak to truth (px),40,6.7175,4.3012,7.6551,0.925
+abl_A4,PS1,whole image,random vs random,40,0.4325,0.4147,0.4579,
+abl_A4,PS1,whole image,trained vs random,40,0.1875,0.1694,0.2009,
+abl_A4,PS2,inside fan,random vs random,40,-0.0117,-0.0386,0.005,
+abl_A4,PS2,inside fan,trained vs random,40,0.1328,0.1199,0.1451,
+abl_A4,PS2,peak,trained map peak to truth (px),40,6.8365,5.3142,8.2765,0.725
+abl_A4,PS2,whole image,random vs random,40,-0.0143,-0.0245,-0.0028,
+abl_A4,PS2,whole image,trained vs random,40,0.1154,0.1082,0.1327,
+abl_A4,max of 3,inside fan,random vs random,40,0.4317,0.3717,0.4506,
+abl_A4,max of 3,inside fan,trained vs random,40,0.395,0.3708,0.4324,
+abl_A4,max of 3,whole image,random vs random,40,0.3222,0.2998,0.3434,
+abl_A4,max of 3,whole image,trained vs random,40,0.4034,0.3834,0.428,
+main,FH2,inside fan,random vs random,40,-0.0175,-0.0291,0.0067,
+main,FH2,inside fan,trained vs random,40,0.0318,0.0133,0.0457,
+main,FH2,peak,trained map peak to truth (px),40,9.4645,6.9327,12.0667,0.5
+main,FH2,whole image,random vs random,40,0.0557,0.0329,0.0711,
+main,FH2,whole image,trained vs random,40,0.1596,0.1304,0.1701,
+main,PS1,inside fan,random vs random,40,0.0641,0.0526,0.0863,
+main,PS1,inside fan,trained vs random,40,0.0816,0.0537,0.1058,
+main,PS1,peak,trained map peak to truth (px),40,6.8272,5.4877,7.6551,0.875
+main,PS1,whole image,random vs random,40,0.0527,0.0463,0.0621,
+main,PS1,whole image,trained vs random,40,0.0949,0.0782,0.114,
+main,PS2,inside fan,random vs random,40,-0.0181,-0.0279,-0.0016,
+main,PS2,inside fan,trained vs random,40,0.0048,-0.0167,0.0296,
+main,PS2,peak,trained map peak to truth (px),40,6.062,5.1478,7.1896,0.85
+main,PS2,whole image,random vs random,40,0.0018,-0.0052,0.0188,
+main,PS2,whole image,trained vs random,40,-0.0149,-0.0273,0.0036,
+main,max of 3,inside fan,random vs random,40,0.0845,0.0685,0.0963,
+main,max of 3,inside fan,trained vs random,40,0.1325,0.1178,0.1631,
+main,max of 3,whole image,random vs random,40,0.1025,0.0926,0.1261,
+main,max of 3,whole image,trained vs random,40,0.1896,0.1747,0.2058,

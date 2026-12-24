@@ -1,0 +1,5 @@
+model,name,median_ms,q1_ms,q3_ms,n_runs,threads,machine,chip,platform,torch
+main,DescentNet,1698.6564160033595,1696.603040996706,1713.5676870093448,15,10,arm64,Apple M5,macOS-26.6.2-arm64-arm-64bit-Mach-O,2.15.0
+abl_A4,A4,75.92599999043159,75.84952100296505,76.25314600591082,15,10,arm64,Apple M5,macOS-26.6.2-arm64-arm-64bit-Mach-O,2.15.0
+joint_dtnet,DTNet-style,772.8090000164229,770.5333334888564,774.8178124893457,15,10,arm64,Apple M5,macOS-26.6.2-arm64-arm-64bit-Mach-O,2.15.0
+lmk_phdnet,PHD-Net-style,30.37824999773875,30.234728998038918,31.846854006289504,15,10,arm64,Apple M5,macOS-26.6.2-arm64-arm-64bit-Mach-O,2.15.0

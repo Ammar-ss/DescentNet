@@ -1,0 +1,5 @@
+Network,Removed from training,"Dice, JNU-IFM in-split images, Duplicate in MF-Video (364)","Dice, JNU-IFM in-split images, No duplicate (218)","Landmark error (px), IUGC 2025 images, Duplicate in MF-Video (25)","Landmark error (px), IUGC 2025 images, No duplicate (11)","Landmark error (px), IUGC 2025 images, Held out (501)"
+DescentNet,nothing,0.9818 ± 0.0129,0.9307 ± 0.0429,1.56 ± 1.03,7.05 ± 2.97,6.26 ± 3.77
+D3,MF-Video,0.9413 ± 0.0233,0.9209 ± 0.0420,4.87 ± 2.51,6.98 ± 3.71,6.30 ± 3.68
+D1,MF-Video and IUGC 2025,0.9431 ± 0.0207,0.9231 ± 0.0407,-,-,-
+D2,IUGC 2025,0.9768 ± 0.0121,0.9272 ± 0.0430,3.13 ± 1.49,7.51 ± 3.23,7.09 ± 3.89

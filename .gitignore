@@ -1,0 +1,30 @@
+# outputs of the scripts at the top of the repository (large; share separately)
+/runs/
+/runs_*/
+/cache/
+/retraining/
+/zoom_range/
+/rebuilt/
+/descentnet_work/
+/tables_out/
+/patched/
+/figures/out/
+/weights_release/
+/predictions/
+/benchmark_scores/
+*.pth
+*.zip
+!release/**/*.zip
+# data
+/data/
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+# misc
+*.log
+!release/**/*.log
+.DS_Store

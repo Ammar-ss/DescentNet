@@ -1,0 +1,25 @@
+group,name_here,public_code,commit,size_there_M,size_here_M,same_and_different
+Segmentation,U-Net,original release in Caffe; size from milesial/Pytorch-UNet,21d7850f2af30a9695bbeea75f3136aa538cfc4a,31.04,31.04,"Same design. Padded convolutions and BatchNorm, as in the PyTorch version"
+Segmentation,Attention U-Net,ozan-oktay/Attention-Gated-Networks,eee4881fdc31920efd873773e0b744df8dacbfb6,6.47 (3D),31.39,"Same additive gates, in 2D and at full width. Gates on all four skips instead of three, no deep supervision and no projection after the gate"
+Segmentation,nnU-Net-style U-Net,MIC-DKFZ/nnUNet,bfddec9fc7802803f83503081faa597d58857443,33.47,11.20,"Residual blocks, six stages instead of seven, width up to 320 instead of 512, no self-configuration"
+Segmentation,TransUNet-style,Beckschen/TransUNet,02ef0010b36eb8328b5e689eadaf613602edf9b8,105.32,47.09,"Transformer of the same depth (12) at width 512 instead of 768, behind a plain convolutional encoder instead of ResNet-50"
+Segmentation,Swin-Unet-style,HuCaoFighting/Swin-Unet,f48f623e226e25b6e395c37207915c50aaa9c776,27.17,48.83,"Window 8 instead of 7, one stage with six blocks instead of two, bilinear upsampling instead of patch expanding"
+Segmentation,Swin UNETR-style,Project-MONAI/MONAI,package monai 1.6.2,25.14,7.96,Same encoder width (48). No residual blocks on the skips and a lighter decoder
+Segmentation,SegFormer-B0,NVlabs/SegFormer,65fa8cfa9b52b6ee7e8897a98705abf8570f9e32,3.71,3.72,Same encoder and decoder. One more 1 x 1 convolution before the output
+Segmentation,UCTransNet-style,McGregorWwww/UCTransNet,493bd8136b2bb7265d7876104f56688363c8d0d1,66.49,34.69,Self-attention over the pooled tokens of all skips instead of channel-wise cross-attention
+Segmentation,VM-UNet-style,JCruan519/VM-UNet,b87827eb5a5faff00bd4b7b6505e56d3ca813ca2,27.43,13.35,"Widths 32 to 256 instead of 96 to 768, and one Mamba layer per scan direction"
+Segmentation,H-vmunet-style,wurenkai/H-vmunet,f255cb446da8e1703a249a6294836f91788353e0,8.97,4.58,"One second-order term per block instead of gated products of order two to five, four stages instead of six"
+Segmentation,MC-SSM-style,zymissy/CCViM,10df1059bc023939b020f99df51684a0b3804e69,32.16,3.43,"Clusters over the whole map around eight learned centres instead of clusters inside windows, widths 32 to 256"
+Segmentation,SegFormer-B2 + boundary,NVlabs/SegFormer,65fa8cfa9b52b6ee7e8897a98705abf8570f9e32,27.35,24.83,"Our assembly. Same encoder, decoder width 256 instead of 768, boundary head added"
+Segmentation and landmarks,DANN,training principle,,-,47.91,"Same gradient reversal and schedule, on our own encoder and decoders"
+Segmentation and landmarks,DTNet-style,none found,,-,26.51,"Built from the paper, which is for 3D scans"
+Segmentation and landmarks,SkullEngine-style,qinliuliuqin/Medical-Detection3d-Toolkit (landmark detector only),e3bd47d382d41517dc28f4f61b916b63400b27d0,0.55 (3D),15.18,"Mask, landmark and refinement stages in one 2D network"
+Segmentation and landmarks,Hard-sharing multi-task,training principle,,-,66.14,"Our assembly. Shared encoder, one decoder per task"
+Segmentation and landmarks,Swin multi-task,microsoft/Swin-Transformer (encoder),f82860bfb5225915aca09c3227159ee9e1df874d,-,10.04,"Our assembly. Encoder of width 48, two decoders with the cross-task attention of DTNet-style"
+Landmarks,HRNet-style,leoxiaobin/deep-high-resolution-net.pytorch,6f69e4676ad8d43d0d61b64b1b9726f0c369e7b1,28.54,12.12,"Same four resolutions at width 32. One set of units per stage instead of one, four and three, no bottleneck stage"
+Landmarks,SimCC-style,leeyegy/SimCC,aa6e089af29718e889680b6226eb7cac107aa21a,38.19 (ResNet-50),38.28,"Same two one-dimensional outputs, from a plain convolutional encoder, trained with our landmark loss"
+Landmarks,TokenPose-style,leeyegy/TokenPose,ac939fa02289bfb23b73321213fd49d1cd292476,6.67 (S),8.05,"Four cross-attention layers instead of 12 joint ones, and each token gives a coordinate instead of a heatmap"
+Landmarks,ViTPose-style,ViTAE-Transformer/ViTPose,c050ed29112da7704797cc1a65af0234b525010d,24.31 (S),3.26,Plain transformer with 6 layers of width 192 instead of 12 of width 384
+Landmarks,PHD-Net-style,schobs/MediMarker,63e0e3da6596179bde45152ba4f833cafccd25c4,0.06 per landmark,18.50,"Heatmap and displacement branches on a residual encoder with a feature pyramid, instead of a six-layer patch network"
+Landmarks,Separable U-Net + prior,MIRACLE-Center/YOLO_Universal_Anatomical_Landmark_Detection,872530bb6e17aa40f2edf48850cd6a32096bffcf,2.73,1.18,"Our assembly. The separable local network of GU2Net, with a learned position prior instead of its global network"
+Landmarks,U-Net heatmap regression,christianpayer/MedicalDataAugmentationTool-HeatmapRegression,20560277bc4f2ed94f0fb49ad786e840bf0bf585,-,31.01,"U-Net of widths 64 to 1,024 instead of 128 throughout, heatmaps at 32 x 32 instead of 256 x 256"

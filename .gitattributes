@@ -1,0 +1,7 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+*.gz binary
+*.zip binary
+*.npz binary
+*.png binary
+*.csv -text

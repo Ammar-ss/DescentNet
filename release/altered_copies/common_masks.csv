@@ -1,0 +1,4 @@
+images,n,mean_dice_gap,highest_r
+all common mask images,156,-0.02042,0.94709
+below 0.95 with changes undone,156,-0.02042,0.94709
+below 0.90 with changes undone,132,-0.02159,0.89761

@@ -1,0 +1,10 @@
+{
+  "tag": "hrnet_w32",
+  "best_val": 38.41279477675756,
+  "mre_mm_mean": 36.48220447772543,
+  "sdr_2mm_mean": 0.0,
+  "sdr_2p5mm_mean": 0.0,
+  "sdr_3mm_mean": 0.0,
+  "sdr_4mm_mean": 0.0,
+  "split_seed": 42
+}

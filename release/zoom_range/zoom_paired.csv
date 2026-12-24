@@ -1,0 +1,37 @@
+metric,zoom,inside_training_range,comparison,images,first,second,difference,ci_low,ci_high,resampled
+aop_abs_error,0.60000,False,A4 + scale aug. minus A4,501,11.15314,36.27162,-25.11848,-27.30463,-22.89198,images
+aop_abs_error,0.60000,False,A4 + scale aug. minus DescentNet,501,11.15314,28.13636,-16.98322,-18.70261,-15.23086,images
+aop_abs_error,0.60000,False,DescentNet minus A4,501,28.13636,36.27162,-8.13526,-10.21723,-6.09124,images
+aop_abs_error,0.70000,False,A4 + scale aug. minus A4,501,7.15845,18.18186,-11.02341,-12.47072,-9.64893,images
+aop_abs_error,0.70000,False,A4 + scale aug. minus DescentNet,501,7.15845,13.78933,-6.63088,-7.70065,-5.55797,images
+aop_abs_error,0.70000,False,DescentNet minus A4,501,13.78933,18.18186,-4.39253,-5.56355,-3.28465,images
+aop_abs_error,0.80000,True,A4 + scale aug. minus A4,501,5.96776,16.56646,-10.59870,-12.04257,-9.27769,images
+aop_abs_error,0.80000,True,A4 + scale aug. minus DescentNet,501,5.96776,15.87468,-9.90692,-11.37053,-8.48578,images
+aop_abs_error,0.80000,True,DescentNet minus A4,501,15.87468,16.56646,-0.69178,-1.49950,0.09401,images
+aop_abs_error,1.25000,True,A4 + scale aug. minus A4,466,6.92681,17.69839,-10.77159,-12.81226,-8.81110,images
+aop_abs_error,1.25000,True,A4 + scale aug. minus DescentNet,466,6.92681,14.27390,-7.34709,-8.90682,-5.86332,images
+aop_abs_error,1.25000,True,DescentNet minus A4,466,14.27390,17.69839,-3.42449,-4.82057,-2.09997,images
+aop_abs_error,1.35000,False,A4 + scale aug. minus A4,247,10.11094,21.44773,-11.33680,-13.84480,-8.81402,images
+aop_abs_error,1.35000,False,A4 + scale aug. minus DescentNet,247,10.11094,17.48085,-7.36991,-9.72180,-4.93423,images
+aop_abs_error,1.35000,False,DescentNet minus A4,247,17.48085,21.44773,-3.96688,-6.39033,-1.74426,images
+aop_abs_error,1.50000,False,A4 + scale aug. minus A4,45,11.18155,16.92432,-5.74278,-11.61592,1.68081,images
+aop_abs_error,1.50000,False,A4 + scale aug. minus DescentNet,45,11.18155,15.86066,-4.67912,-9.84022,1.03810,images
+aop_abs_error,1.50000,False,DescentNet minus A4,45,15.86066,16.92432,-1.06366,-5.99234,3.72265,images
+dice,0.60000,False,A4 + scale aug. minus A4,1911,0.87002,0.64946,0.22055,0.17354,0.26372,recordings
+dice,0.60000,False,A4 + scale aug. minus DescentNet,1911,0.87002,0.67009,0.19993,0.15610,0.24224,recordings
+dice,0.60000,False,DescentNet minus A4,1911,0.67009,0.64946,0.02062,0.00612,0.03393,recordings
+dice,0.70000,False,A4 + scale aug. minus A4,1911,0.91060,0.81871,0.09189,0.06612,0.11872,recordings
+dice,0.70000,False,A4 + scale aug. minus DescentNet,1911,0.91060,0.82833,0.08227,0.06090,0.10410,recordings
+dice,0.70000,False,DescentNet minus A4,1911,0.82833,0.81871,0.00962,0.00188,0.01778,recordings
+dice,0.80000,True,A4 + scale aug. minus A4,1911,0.91980,0.88693,0.03287,0.02192,0.04429,recordings
+dice,0.80000,True,A4 + scale aug. minus DescentNet,1911,0.91980,0.89020,0.02960,0.01991,0.03924,recordings
+dice,0.80000,True,DescentNet minus A4,1911,0.89020,0.88693,0.00327,-0.00070,0.00744,recordings
+dice,1.25000,True,A4 + scale aug. minus A4,1911,0.92523,0.89930,0.02593,0.01825,0.03556,recordings
+dice,1.25000,True,A4 + scale aug. minus DescentNet,1911,0.92523,0.89900,0.02623,0.01823,0.03603,recordings
+dice,1.25000,True,DescentNet minus A4,1911,0.89900,0.89930,-0.00030,-0.00316,0.00213,recordings
+dice,1.35000,False,A4 + scale aug. minus A4,1911,0.92334,0.88778,0.03556,0.02409,0.05077,recordings
+dice,1.35000,False,A4 + scale aug. minus DescentNet,1911,0.92334,0.88623,0.03711,0.02538,0.05317,recordings
+dice,1.35000,False,DescentNet minus A4,1911,0.88623,0.88778,-0.00155,-0.00516,0.00184,recordings
+dice,1.50000,False,A4 + scale aug. minus A4,1911,0.91302,0.85254,0.06048,0.04666,0.07794,recordings
+dice,1.50000,False,A4 + scale aug. minus DescentNet,1911,0.91302,0.84902,0.06400,0.04981,0.08094,recordings
+dice,1.50000,False,DescentNet minus A4,1911,0.84902,0.85254,-0.00352,-0.00973,0.00326,recordings

@@ -1,0 +1,13 @@
+{
+ "dn_dice_lead": 0.0007,
+ "dn_lmk_lead_px": 0.35,
+ "floor_all_exact": 0.9487331178983744,
+ "models_below_floor": [
+  "abl_C4",
+  "abl_D1",
+  "abl_D3",
+  "joint_swinmt",
+  "seg_mcssm"
+ ],
+ "hd95_rank_spearman": 0.34
+}

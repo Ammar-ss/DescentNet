@@ -1,0 +1,8 @@
+{
+  "held_out": "PSFHS",
+  "test_dice_mean": 0.9232465664308488,
+  "test_mre_mean": NaN,
+  "n_seg": 1358,
+  "n_lmk": 0,
+  "split_seed": 42
+}

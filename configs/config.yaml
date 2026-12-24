@@ -1,0 +1,43 @@
+# ============================================================
+# DescentNet - SINGLE CONFIG (edit this one file)
+# Everything (paths + training protocol) is read from here.
+# Environment variables (PSFHS_PATH, JNU_PATH, IUGC_PATH,
+# MFVIDEO_PATH, SAVE_ROOT) override these values.
+# ============================================================
+
+# ---- dataset paths (.zip or extracted folder both work) ----
+paths:
+  PSFHS:   ../data/PSFHS_10969427.zip
+  JNU:     ../data/JNU_IFM_dataset.zip
+  IUGC:    ../data/IUGC_Ultrasound_Dataset.zip
+  MFVIDEO: ../data/MF_Video.zip
+
+# where checkpoints + metrics are written
+save_root: ./runs
+
+# ---- shared training protocol (identical for EVERY model) ----
+lr: 1.0e-4
+wd: 1.0e-4
+epochs: 100
+warmup: 10
+patience: 15
+batch: 8
+accum: 2            # effective batch = 16
+ema_decay: 0.999
+grad_clip: 1.0
+lmk_ramp: 20
+lam_aux: 0.3
+lam_dom: 0.05
+
+# ---- data split ----
+# paper     : the split of the paper's runs (recording groups of each release drawn with split_seed).
+#             Use it to reproduce the paper.
+# benchmark : the de-duplicated benchmark split of release/split/benchmark_split.csv, with near-copies
+#             grouped across the releases and the official IUGC 2025 test set as test. Use it for new work.
+#             Results then go to runs_benchmark/. The environment variable DN_SPLIT overrides this line.
+split: paper
+benchmark_split: release/split/benchmark_split.csv
+
+# paper split only. null : each training seed also gets its own train/val/test split
+#                   42   : ONE fixed split for every seed; seeds then only change training randomness
+split_seed: 42

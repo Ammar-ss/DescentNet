@@ -1,0 +1,72 @@
+~/fetal/DescentNet-2/src/descentnet/engine.py:887: RuntimeWarning: Mean of empty slice.
+  print(f"  FINAL Dice={dice_a.mean():.4f}±{dice_a.std(ddof=1):.4f}  "f"MRE={mre_a.mean():.2f}±{mre_a.std(ddof=1):.2f}mm  "f"(N_seg={len(dice_a)} N_lmk={len(mre_a)})")
+~/miniconda3/envs/descentnet/lib/python3.10/site-packages/numpy/_core/_methods.py:145: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+~/miniconda3/envs/descentnet/lib/python3.10/site-packages/numpy/_core/_methods.py:223: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+~/miniconda3/envs/descentnet/lib/python3.10/site-packages/numpy/_core/_methods.py:181: RuntimeWarning: invalid value encountered in divide
+  arrmean = um.true_divide(arrmean, div, out=arrmean,
+~/miniconda3/envs/descentnet/lib/python3.10/site-packages/numpy/_core/_methods.py:215: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[lodo_IUGC2024] seed=42 smoke=False
+Found already-extracted folder: ../data/MF_Video
+Found already-extracted folder: ../data/PSFHS_10969427
+Found already-extracted folder: ../data/JNU_IFM_dataset
+JNU-IFM patient split: 62 train, 15 val
+==== PSFHS ====
+Loaded: 1358 samples
+==== JNU-IFM ====
+Total rows:           6224
+Filtered (class):     1345
+Skipped (patient split): 947
+Missing images:       0
+Missing masks:        0
+Loaded samples:       3932
+Found already-extracted folder: ../data/IUGC_Ultrasound_Dataset
+==== IUGC 2025 ====
+  base: ../data/IUGC_Ultrasound_Dataset/Dataset
+  IUGC CSV: label.csv (300 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'fh1', 'aop']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=fh1 aop=aop
+  Training/Labeled cases          images:   300  with_lm:   300  unreadable: 0
+  IUGC CSV: landmarks_data.csv (100 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'aop tangency']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=None aop=None
+  Validation                      images:   100  with_lm:   100  unreadable: 0
+  Testing                         images:   501  with_lm:     0  unreadable: 0
+  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─
+  TOTAL: 901  |  with landmarks: 400
+====== MF-Video [train] ======
+  videos/: 434  |  lm JSON: 2575 entries
+  seg tree: 266 subjects, 2569 labeled frames
+  video map: 266/266 matched
+  extracted: 2569  failed: 0
+  loaded: 2569  |  seg: 2569  |  landmarks: 2569
+====== MF-Video [val] ======
+  videos/: 40  |  lm JSON: 40 entries
+  info CSV: val_info.csv (40 rows)
+  extracted: 40  failed: 0
+  loaded: 40  |  seg: 40  |  landmarks: 40
+====== MF-Video [test] ======
+  videos/: 300  |  lm JSON: 300 entries
+  info CSV: test_info.csv (300 rows)
+  extracted: 300  failed: 0
+  loaded: 300  |  seg: 300  |  landmarks: 300
+  PSFHS: 1358 samples
+  JNU-IFM: 3932 samples
+  IUGC2024: 901 samples
+  MF-Video: 2909 samples
+  split seed = 42 (training seed = 42)
+  split: train=7768 val=475 test=857
+────────────────────────────────────────────────────────────
+  LODO: hold out=IUGC2024
+  Train: 8199 samples from {'JNU-IFM', 'PSFHS', 'MF-Video'}
+  Test:  901 samples from IUGC2024
+  Train batches: 882  Val batches: 48
+    Ep 020  va=0.1130  best=0.1130  pat=0/15
+    Ep 040  va=0.1089  best=0.1017  pat=7/15
+ Early stop ep 48
+  FINAL Dice=nan±nan  MRE=2.02±1.68mm  (N_seg=0 N_lmk=400)
+[lodo_IUGC2024] COMPLETE

@@ -1,0 +1,36 @@
+Model,Params (M),GMACs,CPU ms
+DescentNet (test network),13.44,18.14,6609
+A1,13.33,18.14,6433
+A2,12.01,16.69,4289
+A3,12.99,15.69,3515
+A3b,16.78,19.83,7481
+A4,13.12,16.52,240
+A5,13.30,18.14,6602
+A6,13.44,18.14,6002
+A7,13.51,18.10,6885
+A8,13.30,18.14,7128
+A8b,13.35,18.14,5899
+U-Net,31.04,48.16,406
+Attention U-Net,31.39,49.26,462
+nnU-Net-style U-Net,11.20,13.13,172
+TransUNet-style,47.09,35.14,482
+Swin-Unet-style,48.83,13.31,327
+Swin UNETR-style,7.96,5.36,115
+SegFormer-B0,3.72,1.82,70
+UCTransNet-style,34.69,57.33,1844
+VM-UNet-style,13.35,4.82,3303
+H-vmunet-style,4.58,4.32,2486
+MC-SSM-style,3.43,3.59,1241
+SegFormer-B2 + boundary,24.83,6.16,175
+DANN,47.91,25.79,297
+DTNet-style,26.51,98.70,2043
+SkullEngine-style,15.18,30.91,364
+Hard-sharing multi-task,66.14,101.78,1138
+Swin multi-task,10.04,6.26,144
+HRNet-style,12.12,5.70,121
+SimCC-style,38.28,1.07,27
+TokenPose-style,8.05,1.09,24
+ViTPose-style,3.26,0.82,15
+PHD-Net-style,18.50,10.45,154
+Separable U-Net + prior,1.18,1.53,123
+U-Net heatmap regression,31.01,37.61,576

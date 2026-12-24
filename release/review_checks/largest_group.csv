@@ -1,0 +1,7 @@
+threshold,unit,groups,largest_group,recordings_in_it,jnu_patients_in_it,groups_with_several_jnu_patients
+0.95000,recording groups of the split,861,5970,221,25,2
+0.95000,every IUGC 2025 image alone,1549,1119,6,1,2
+0.99000,recording groups of the split,1301,5433,195,23,1
+0.99000,every IUGC 2025 image alone,2003,1119,6,1,0
+0.99500,recording groups of the split,1425,5409,171,23,1
+0.99500,every IUGC 2025 image alone,2128,1119,6,1,0

@@ -1,0 +1,22 @@
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+opencv-python>=4.8
+scikit-image>=0.21
+scikit-learn>=1.3
+matplotlib>=3.7
+thop>=0.1.1
+tqdm
+pyyaml
+SimpleITK
+pillow
+fvcore            # analysis/cost.py
+pymupdf           # figures/make_supp_panels.py
+pytest
+# install separately (CUDA-specific):
+#   torch  (matching your CUDA)
+#   causal-conv1d>=1.4.0
+#   mamba-ssm==2.2.4
+#   transformers==4.44.2   (newer versions break mamba-ssm 2.2.4)
+# Without mamba-ssm or without a GPU, the Mamba layer runs in plain PyTorch (src/descentnet/mamba_torch.py).
+# Tested versions: requirements-lock.txt / environment.yml (Python 3.10, torch 2.4.0+cu121)

@@ -1,0 +1,78 @@
+[lmk_lunet_lmk] seed=42 smoke=False
+Found already-extracted folder: ../data/MF_Video
+Found already-extracted folder: ../data/PSFHS_10969427
+Found already-extracted folder: ../data/JNU_IFM_dataset
+JNU-IFM patient split: 62 train, 15 val
+==== PSFHS ====
+Loaded: 1358 samples
+==== JNU-IFM ====
+Total rows:           6224
+Filtered (class):     1345
+Skipped (patient split): 947
+Missing images:       0
+Missing masks:        0
+Loaded samples:       3932
+Found already-extracted folder: ../data/IUGC_Ultrasound_Dataset
+==== IUGC 2025 ====
+  base: ../data/IUGC_Ultrasound_Dataset/Dataset
+  IUGC CSV: label.csv (300 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'fh1', 'aop']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=fh1 aop=aop
+  Training/Labeled cases          images:   300  with_lm:   300  unreadable: 0
+  IUGC CSV: landmarks_data.csv (100 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'aop tangency']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=None aop=None
+  Validation                      images:   100  with_lm:   100  unreadable: 0
+  Testing                         images:   501  with_lm:     0  unreadable: 0
+  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─
+  TOTAL: 901  |  with landmarks: 400
+====== MF-Video [train] ======
+  videos/: 434  |  lm JSON: 2575 entries
+  seg tree: 266 subjects, 2569 labeled frames
+  video map: 266/266 matched
+  extracted: 2569  failed: 0
+  loaded: 2569  |  seg: 2569  |  landmarks: 2569
+====== MF-Video [val] ======
+  videos/: 40  |  lm JSON: 40 entries
+  info CSV: val_info.csv (40 rows)
+  extracted: 40  failed: 0
+  loaded: 40  |  seg: 40  |  landmarks: 40
+====== MF-Video [test] ======
+  videos/: 300  |  lm JSON: 300 entries
+  info CSV: test_info.csv (300 rows)
+  extracted: 300  failed: 0
+  loaded: 300  |  seg: 300  |  landmarks: 300
+  PSFHS: 1358 samples
+  JNU-IFM: 3932 samples
+  IUGC2024: 901 samples
+  MF-Video: 2909 samples
+  split seed = 42 (training seed = 42)
+  split: train=7768 val=475 test=857
+
+─────────────────────────────────────────────────────────────────
+  LUNET_LMK: Separable U-Net + prior (Zhu MICCAI 2021)
+  Params: 1.18M
+─────────────────────────────────────────────────────────────────
+  Ep 05/100  va_MRE=38.35mm  best=38.35mm  patience=0/15
+  Ep 10/100  va_MRE=34.72mm  best=34.72mm  patience=0/15
+  Ep 15/100  va_MRE=20.61mm  best=20.61mm  patience=0/15
+  Ep 20/100  va_MRE=10.88mm  best=10.88mm  patience=0/15
+  Ep 25/100  va_MRE=8.43mm  best=7.96mm  patience=1/15
+  Ep 30/100  va_MRE=6.32mm  best=6.32mm  patience=0/15
+  Ep 35/100  va_MRE=6.67mm  best=6.31mm  patience=4/15
+  Ep 40/100  va_MRE=5.16mm  best=5.16mm  patience=0/15
+  Ep 45/100  va_MRE=4.69mm  best=4.69mm  patience=0/15
+  Ep 50/100  va_MRE=4.17mm  best=4.17mm  patience=0/15
+  Ep 55/100  va_MRE=4.03mm  best=4.03mm  patience=0/15
+  Ep 60/100  va_MRE=3.91mm  best=3.80mm  patience=2/15
+  Ep 65/100  va_MRE=3.85mm  best=3.80mm  patience=7/15
+  Ep 70/100  va_MRE=3.68mm  best=3.67mm  patience=3/15
+  Ep 75/100  va_MRE=3.51mm  best=3.51mm  patience=0/15
+  Ep 80/100  va_MRE=3.51mm  best=3.44mm  patience=1/15
+  Ep 85/100  va_MRE=3.40mm  best=3.38mm  patience=1/15
+  Ep 90/100  va_MRE=3.37mm  best=3.26mm  patience=1/15
+  Ep 95/100  va_MRE=3.38mm  best=3.20mm  patience=3/15
+  Ep 100/100  va_MRE=3.38mm  best=3.19mm  patience=2/15
+[lmk_lunet_lmk] COMPLETE

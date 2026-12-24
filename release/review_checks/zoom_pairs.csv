@@ -1,0 +1,17 @@
+zoom,difference,unit,n,mean,lo,hi
+0.80000,DescentNet minus A4,AoP,501,-0.42966,-1.25134,0.36050
+0.80000,DescentNet minus A4,px,501,0.45320,0.06746,0.82037
+0.80000,DescentNet minus HRNet-style,AoP,501,-1.31394,-3.03341,0.47271
+0.80000,DescentNet minus HRNet-style,px,501,-0.43469,-1.11665,0.25664
+0.80000,DescentNet minus A4 + scale aug.,AoP,501,9.24024,7.87563,10.69154
+0.80000,DescentNet minus A4 + scale aug.,px,501,5.41696,4.81051,6.05692
+0.80000,A4 + scale aug. minus A4,AoP,501,-9.66990,-11.06383,-8.41253
+0.80000,A4 + scale aug. minus A4,px,501,-4.96375,-5.58271,-4.39225
+1.25000,DescentNet minus A4,AoP,466,-3.13543,-4.52188,-1.81535
+1.25000,DescentNet minus A4,px,466,-0.17329,-0.58699,0.22654
+1.25000,DescentNet minus HRNet-style,AoP,466,-0.30473,-2.02658,1.51873
+1.25000,DescentNet minus HRNet-style,px,466,-2.97273,-3.50218,-2.42439
+1.25000,DescentNet minus A4 + scale aug.,AoP,466,6.70489,5.22551,8.27261
+1.25000,DescentNet minus A4 + scale aug.,px,466,7.44539,6.90217,7.99679
+1.25000,A4 + scale aug. minus A4,AoP,466,-9.84032,-11.86185,-7.92102
+1.25000,A4 + scale aug. minus A4,px,466,-7.61868,-8.32625,-6.93126

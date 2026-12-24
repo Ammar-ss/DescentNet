@@ -1,0 +1,9 @@
+{
+  "tag": "uctransnet",
+  "best_val": 0.49854742363095284,
+  "dice_mean": 1.1732096104938122e-09,
+  "iou_mean": 1.1732096104938122e-09,
+  "hd95_mean": 256.0,
+  "bf1_mean": 0.0,
+  "split_seed": 42
+}

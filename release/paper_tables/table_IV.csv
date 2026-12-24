@@ -1,0 +1,6 @@
+Name,Images,Which images,Main use
+In-split,857,test part of the earlier split,duplicates
+Clean in-split,345,"in-split, labelled, no duplicate",masks
+Held-out,501,official IUGC 2025 test images,"landmarks, AoP"
+Common masks,156,"in both tests, no duplicate",comparing splits
+De-duplicated,"2,830",test part of the new split,leakage

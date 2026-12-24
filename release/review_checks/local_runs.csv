@@ -1,0 +1,10 @@
+split,network,runs,local_minus_trained,lo,hi
+de-duplicated,A4,3,0.58653,0.22531,0.94561
+de-duplicated,A4 + scale aug.,3,-0.13049,-0.27491,0.01453
+de-duplicated,HRNet-style,3,7.42016,6.45137,8.35408
+de-duplicated,PHD-Net-style,3,4.89983,4.49382,5.29946
+de-duplicated,DescentNet,3,0.24853,-0.05817,0.58397
+earlier,A4,2,0.05854,-0.18509,0.31314
+earlier,HRNet-style,2,7.64495,6.76717,8.49037
+earlier,PHD-Net-style,2,6.27470,5.85438,6.68352
+"earlier, cut",PHD-Net-style,2,7.79852,7.40796,8.18973

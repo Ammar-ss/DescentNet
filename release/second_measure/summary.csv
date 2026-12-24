@@ -1,0 +1,4 @@
+measure,twin_threshold,near_threshold,different_patients_at_twin,different_patients_at_near,insplit_twin,insplit_near,insplit_twin_other_release,dedup_test_twin,dedup_test_near,time_twin_matches,time_twin_same,time_twin_over_1h,groups_twin,largest_twin,cross_release_images_twin,time_near_matches,time_near_same,time_near_over_1h,groups_near,largest_near,cross_release_images_near,twin_bits,near_bits
+corr,0.99,0.95,0.0,0.002570694087403599,0.5309218203033839,0.704784130688448,444,0,0,2639,0.9837059492231907,0,1295,5433,8671,3131,0.9779623123602683,0,774,5970,8904,,
+phash,0.9688,0.9688,0.0,0.0,0.40840140023337224,0.40840140023337224,324,4,4,1847,0.9794260963724959,0,1261,5402,8616,1847,0.9794260963724959,0,1261,5402,8616,1,1
+embed,0.9419,0.8711,0.0,0.002570694087403599,0.18436406067677946,0.4177362893815636,157,0,16,797,0.9949811794228356,0,1557,4656,6325,1958,0.982635342185904,0,1172,6125,8799,,

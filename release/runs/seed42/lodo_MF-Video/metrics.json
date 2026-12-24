@@ -1,0 +1,8 @@
+{
+  "held_out": "MF-Video",
+  "test_dice_mean": 0.9567740992392886,
+  "test_mre_mean": 6.168682991823162,
+  "n_seg": 2909,
+  "n_lmk": 2909,
+  "split_seed": 42
+}

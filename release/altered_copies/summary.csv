@@ -1,0 +1,10 @@
+search,n,duplicate_as_is,duplicate_any,near_copy_as_is,near_copy_any,highest_as_is,highest_any,median_any,note
+"earlier split, test against training",857,455,455,604,606,1.0,1.0,0.9922,7768 training images
+held-out images against the labelled training images of the earlier split,501,0,0,0,1,0.945,0.9522,0.7968,7380 training images
+"de-duplicated split, test against training and validation",2830,0,0,0,5,0.95,0.9631,0.8457,8562 training and validation images
+"different patients, JNU-IFM videos three or more days apart",6224,0,0,16,18,0.9631,0.9631,0.8401,
+"made copies, mirrored",240,0,240,0,240,0.854,1.0,1.0,
+"made copies, cropped by 2% per side",240,0,177,54,240,0.9728,0.9974,0.9919,
+"made copies, cropped by 5% per side",240,0,177,0,240,0.9221,0.9981,0.992,
+"made copies, shifted by 3%",240,0,240,0,240,0.9034,0.9996,0.9988,
+"made copies, mirrored and cropped by 2%",240,0,177,0,240,0.822,0.9974,0.9919,

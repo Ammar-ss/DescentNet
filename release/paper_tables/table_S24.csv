@@ -1,0 +1,16 @@
+Network,Head point,Validation error (°),Held-out error (°),Change of the mean (°),Largest error (°),Errors above 20°,"Bias, highest third (°)",Sensitivity at 120°
+DescentNet,"heatmap, as trained",2.78,5.11 ± 6.39,-,70.9,9,-6.0,0.61
+,nearest outline pixel,2.75,5.51 ± 7.47,"+0.40 (0.07, 0.72)",100.1,6,-7.0,0.53
+,"tangent, far side (reported)",2.59,4.83 ± 4.04,"-0.28 (-0.83, 0.17)",25.8,2,-5.4,0.57
+,"tangent, side nearer the heatmap point",2.59,5.31 ± 7.54,"+0.20 (-0.17, 0.55)",102.0,5,-6.5,0.55
+,"tangent to a fitted ellipse, far side",3.25,5.17 ± 4.19,"+0.06 (-0.48, 0.53)",26.7,2,-6.3,0.49
+A4,"heatmap, as trained",2.75,4.79 ± 5.08,-,43.7,8,-5.9,0.55
+,nearest outline pixel,2.75,4.83 ± 4.50,"+0.04 (-0.23, 0.27)",37.3,5,-5.9,0.55
+,"tangent, far side (reported)",2.52,4.63 ± 4.20,"-0.16 (-0.51, 0.14)",25.9,5,-5.0,0.60
+,"tangent, side nearer the heatmap point",2.52,4.63 ± 4.20,"-0.16 (-0.51, 0.14)",25.9,5,-5.0,0.60
+,"tangent to a fitted ellipse, far side",3.20,4.96 ± 4.33,"+0.17 (-0.17, 0.46)",24.5,5,-6.1,0.45
+DTNet-style,"heatmap, as trained",3.35,4.97 ± 4.57,-,34.3,6,-4.7,0.69
+,nearest outline pixel,2.98,5.23 ± 4.13,"+0.26 (-0.02, 0.54)",28.6,1,-5.7,0.61
+,"tangent, far side (reported)",2.92,5.02 ± 3.85,"+0.05 (-0.28, 0.36)",23.3,1,-4.5,0.64
+,"tangent, side nearer the heatmap point",2.92,5.02 ± 3.85,"+0.05 (-0.28, 0.36)",23.3,1,-4.5,0.64
+,"tangent to a fitted ellipse, far side",3.53,5.31 ± 3.98,"+0.34 (-0.01, 0.67)",24.4,2,-5.6,0.54

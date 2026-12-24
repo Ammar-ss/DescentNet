@@ -1,0 +1,8 @@
+Network,"Dice, Earlier split, Own","Dice, Earlier split, Diff.","Dice, De-duplicated split, Own","Dice, De-duplicated split, Diff.","Dice, De-duplicated split, Strict",Network,"Landmark error (px), Earlier split, Own","Landmark error (px), Earlier split, Diff.","Landmark error (px), De-duplicated split, Own","Landmark error (px), De-duplicated split, Diff.","Landmark error (px), De-duplicated split, Strict"
+DescentNet,0.9594 ± 0.0386,+0.039,0.9211 ± 0.0401,+0.024,0.9150,DescentNet,3.34 ± 3.16,-2.92,6.93 ± 3.44,-0.60,6.99
+A4,0.9583 ± 0.0433,+0.043,0.9186 ± 0.0425,+0.019,0.9129,A4,2.97 ± 3.35,-3.27,6.89 ± 3.27,-0.74,6.98
+A4 + scale aug.,-,-,0.9239 ± 0.0398,+0.017,0.9189,A4 + scale aug.,-,-,6.52 ± 3.13,-0.69,6.58
+U-Net,0.9574 ± 0.0438,+0.036,0.9195 ± 0.0528,+0.014,0.9142,PHD-Net-style,3.37 ± 3.09,-3.27,7.60 ± 3.58,-0.67,7.62
+nnU-Net-style,0.9586 ± 0.0378,+0.036,0.9209 ± 0.0402,+0.017,0.9158,HRNet-style,4.36 ± 3.92,-3.34,8.88 ± 4.57,-1.28,8.97
+TransUNet-style,0.9587 ± 0.0380,+0.034,0.9191 ± 0.0441,+0.020,0.9135,,,,,,
+VM-UNet-style,0.9579 ± 0.0377,+0.038,0.9099 ± 0.0546,+0.014,0.9038,,,,,,

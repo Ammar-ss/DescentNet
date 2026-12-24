@@ -1,0 +1,10 @@
+{
+  "tag": "lunet_lmk",
+  "best_val": 39.00166807572047,
+  "mre_mm_mean": 36.81492206883166,
+  "sdr_2mm_mean": 0.0,
+  "sdr_2p5mm_mean": 0.0,
+  "sdr_3mm_mean": 0.0,
+  "sdr_4mm_mean": 0.0,
+  "split_seed": 42
+}

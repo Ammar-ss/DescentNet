@@ -1,0 +1,78 @@
+[joint_dann] seed=42 smoke=False
+Found already-extracted folder: ../data/MF_Video
+Found already-extracted folder: ../data/PSFHS_10969427
+Found already-extracted folder: ../data/JNU_IFM_dataset
+JNU-IFM patient split: 62 train, 15 val
+==== PSFHS ====
+Loaded: 1358 samples
+==== JNU-IFM ====
+Total rows:           6224
+Filtered (class):     1345
+Skipped (patient split): 947
+Missing images:       0
+Missing masks:        0
+Loaded samples:       3932
+Found already-extracted folder: ../data/IUGC_Ultrasound_Dataset
+==== IUGC 2025 ====
+  base: ../data/IUGC_Ultrasound_Dataset/Dataset
+  IUGC CSV: label.csv (300 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'fh1', 'aop']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=fh1 aop=aop
+  Training/Labeled cases          images:   300  with_lm:   300  unreadable: 0
+  IUGC CSV: landmarks_data.csv (100 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'aop tangency']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=None aop=None
+  Validation                      images:   100  with_lm:   100  unreadable: 0
+  Testing                         images:   501  with_lm:     0  unreadable: 0
+  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─
+  TOTAL: 901  |  with landmarks: 400
+====== MF-Video [train] ======
+  videos/: 434  |  lm JSON: 2575 entries
+  seg tree: 266 subjects, 2569 labeled frames
+  video map: 266/266 matched
+  extracted: 2569  failed: 0
+  loaded: 2569  |  seg: 2569  |  landmarks: 2569
+====== MF-Video [val] ======
+  videos/: 40  |  lm JSON: 40 entries
+  info CSV: val_info.csv (40 rows)
+  extracted: 40  failed: 0
+  loaded: 40  |  seg: 40  |  landmarks: 40
+====== MF-Video [test] ======
+  videos/: 300  |  lm JSON: 300 entries
+  info CSV: test_info.csv (300 rows)
+  extracted: 300  failed: 0
+  loaded: 300  |  seg: 300  |  landmarks: 300
+  PSFHS: 1358 samples
+  JNU-IFM: 3932 samples
+  IUGC2024: 901 samples
+  MF-Video: 2909 samples
+  split seed = 42 (training seed = 42)
+  split: train=7768 val=475 test=857
+
+─────────────────────────────────────────────────────────────────
+  DANN: DANN (Ganin JMLR 2016)
+  Params: 47.91M  | DANN=True
+─────────────────────────────────────────────────────────────────
+  Ep 05/100  va_seg=0.2997  va_mre=29.83mm  comb=1.6416  λ_grl=0.24  patience=0/15
+  Ep 10/100  va_seg=0.1004  va_mre=18.11mm  comb=0.9556  λ_grl=0.46  patience=0/15
+  Ep 15/100  va_seg=0.0838  va_mre=11.25mm  comb=0.6044  λ_grl=0.64  patience=2/15
+  Ep 20/100  va_seg=0.0540  va_mre=5.93mm  comb=0.3235  λ_grl=0.76  patience=0/15
+  Ep 25/100  va_seg=0.0460  va_mre=4.10mm  comb=0.2280  λ_grl=0.85  patience=0/15
+  Ep 30/100  va_seg=0.0440  va_mre=3.40mm  comb=0.1922  λ_grl=0.91  patience=0/15
+  Ep 35/100  va_seg=0.0421  va_mre=2.96mm  comb=0.1693  λ_grl=0.94  patience=0/15
+  Ep 40/100  va_seg=0.0417  va_mre=2.63mm  comb=0.1525  λ_grl=0.96  patience=1/15
+  Ep 45/100  va_seg=0.0435  va_mre=2.43mm  comb=0.1430  λ_grl=0.98  patience=2/15
+  Ep 50/100  va_seg=0.0403  va_mre=2.25mm  comb=0.1328  λ_grl=0.99  patience=1/15
+  Ep 55/100  va_seg=0.0399  va_mre=2.27mm  comb=0.1333  λ_grl=0.99  patience=3/15
+  Ep 60/100  va_seg=0.0403  va_mre=1.97mm  comb=0.1185  λ_grl=1.00  patience=0/15
+  Ep 65/100  va_seg=0.0400  va_mre=1.86mm  comb=0.1131  λ_grl=1.00  patience=0/15
+  Ep 70/100  va_seg=0.0405  va_mre=1.82mm  comb=0.1111  λ_grl=1.00  patience=0/15
+  Ep 75/100  va_seg=0.0414  va_mre=1.74mm  comb=0.1078  λ_grl=1.00  patience=1/15
+  Ep 80/100  va_seg=0.0405  va_mre=1.71mm  comb=0.1060  λ_grl=1.00  patience=0/15
+  Ep 85/100  va_seg=0.0415  va_mre=1.70mm  comb=0.1059  λ_grl=1.00  patience=0/15
+  Ep 90/100  va_seg=0.0416  va_mre=1.69mm  comb=0.1051  λ_grl=1.00  patience=0/15
+  Ep 95/100  va_seg=0.0416  va_mre=1.68mm  comb=0.1047  λ_grl=1.00  patience=0/15
+  Ep 100/100  va_seg=0.0421  va_mre=1.67mm  comb=0.1048  λ_grl=1.00  patience=1/15
+[joint_dann] COMPLETE

@@ -1,0 +1,14 @@
+{
+  "tag": "skullengine",
+  "best_val": 2.1802973384658495,
+  "dice_mean": 1.1732096104938122e-09,
+  "iou_mean": 1.1732096104938122e-09,
+  "hd95_mean": 256.0,
+  "bf1_mean": 0.0,
+  "mre_mm_mean": 36.280406723163225,
+  "sdr_2mm_mean": 0.0,
+  "sdr_2p5mm_mean": 0.0,
+  "sdr_3mm_mean": 0.0,
+  "sdr_4mm_mean": 0.0,
+  "split_seed": 42
+}

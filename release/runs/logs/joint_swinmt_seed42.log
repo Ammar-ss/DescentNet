@@ -1,0 +1,78 @@
+[joint_swinmt] seed=42 smoke=False
+Found already-extracted folder: ../data/MF_Video
+Found already-extracted folder: ../data/PSFHS_10969427
+Found already-extracted folder: ../data/JNU_IFM_dataset
+JNU-IFM patient split: 62 train, 15 val
+==== PSFHS ====
+Loaded: 1358 samples
+==== JNU-IFM ====
+Total rows:           6224
+Filtered (class):     1345
+Skipped (patient split): 947
+Missing images:       0
+Missing masks:        0
+Loaded samples:       3932
+Found already-extracted folder: ../data/IUGC_Ultrasound_Dataset
+==== IUGC 2025 ====
+  base: ../data/IUGC_Ultrasound_Dataset/Dataset
+  IUGC CSV: label.csv (300 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'fh1', 'aop']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=fh1 aop=aop
+  Training/Labeled cases          images:   300  with_lm:   300  unreadable: 0
+  IUGC CSV: landmarks_data.csv (100 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'aop tangency']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=None aop=None
+  Validation                      images:   100  with_lm:   100  unreadable: 0
+  Testing                         images:   501  with_lm:     0  unreadable: 0
+  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─
+  TOTAL: 901  |  with landmarks: 400
+====== MF-Video [train] ======
+  videos/: 434  |  lm JSON: 2575 entries
+  seg tree: 266 subjects, 2569 labeled frames
+  video map: 266/266 matched
+  extracted: 2569  failed: 0
+  loaded: 2569  |  seg: 2569  |  landmarks: 2569
+====== MF-Video [val] ======
+  videos/: 40  |  lm JSON: 40 entries
+  info CSV: val_info.csv (40 rows)
+  extracted: 40  failed: 0
+  loaded: 40  |  seg: 40  |  landmarks: 40
+====== MF-Video [test] ======
+  videos/: 300  |  lm JSON: 300 entries
+  info CSV: test_info.csv (300 rows)
+  extracted: 300  failed: 0
+  loaded: 300  |  seg: 300  |  landmarks: 300
+  PSFHS: 1358 samples
+  JNU-IFM: 3932 samples
+  IUGC2024: 901 samples
+  MF-Video: 2909 samples
+  split seed = 42 (training seed = 42)
+  split: train=7768 val=475 test=857
+
+─────────────────────────────────────────────────────────────────
+  SWINMT: Swin multi-task (Liu ICCV 2021)
+  Params: 10.04M  | DANN=False
+─────────────────────────────────────────────────────────────────
+  Ep 05/100  va_seg=0.1606  va_mre=20.88mm  comb=1.1245  λ_grl=0.00  patience=0/15
+  Ep 10/100  va_seg=0.0860  va_mre=9.13mm  comb=0.4997  λ_grl=0.00  patience=0/15
+  Ep 15/100  va_seg=0.0727  va_mre=4.89mm  comb=0.2807  λ_grl=0.00  patience=0/15
+  Ep 20/100  va_seg=0.0694  va_mre=4.13mm  comb=0.2411  λ_grl=0.00  patience=1/15
+  Ep 25/100  va_seg=0.0663  va_mre=3.54mm  comb=0.2103  λ_grl=0.00  patience=0/15
+  Ep 30/100  va_seg=0.0647  va_mre=3.31mm  comb=0.1980  λ_grl=0.00  patience=2/15
+  Ep 35/100  va_seg=0.0622  va_mre=3.14mm  comb=0.1879  λ_grl=0.00  patience=0/15
+  Ep 40/100  va_seg=0.0592  va_mre=2.88mm  comb=0.1735  λ_grl=0.00  patience=0/15
+  Ep 45/100  va_seg=0.0583  va_mre=2.72mm  comb=0.1651  λ_grl=0.00  patience=0/15
+  Ep 50/100  va_seg=0.0563  va_mre=2.56mm  comb=0.1563  λ_grl=0.00  patience=0/15
+  Ep 55/100  va_seg=0.0551  va_mre=2.53mm  comb=0.1540  λ_grl=0.00  patience=0/15
+  Ep 60/100  va_seg=0.0546  va_mre=2.40mm  comb=0.1471  λ_grl=0.00  patience=0/15
+  Ep 65/100  va_seg=0.0548  va_mre=2.37mm  comb=0.1458  λ_grl=0.00  patience=0/15
+  Ep 70/100  va_seg=0.0542  va_mre=2.28mm  comb=0.1412  λ_grl=0.00  patience=0/15
+  Ep 75/100  va_seg=0.0538  va_mre=2.19mm  comb=0.1365  λ_grl=0.00  patience=0/15
+  Ep 80/100  va_seg=0.0536  va_mre=2.17mm  comb=0.1355  λ_grl=0.00  patience=2/15
+  Ep 85/100  va_seg=0.0537  va_mre=2.14mm  comb=0.1336  λ_grl=0.00  patience=0/15
+  Ep 90/100  va_seg=0.0534  va_mre=2.11mm  comb=0.1324  λ_grl=0.00  patience=0/15
+  Ep 95/100  va_seg=0.0535  va_mre=2.09mm  comb=0.1314  λ_grl=0.00  patience=0/15
+  Ep 100/100  va_seg=0.0534  va_mre=2.10mm  comb=0.1315  λ_grl=0.00  patience=1/15
+[joint_swinmt] COMPLETE

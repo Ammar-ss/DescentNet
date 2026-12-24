@@ -1,0 +1,10 @@
+run,found,images,max_abs_diff_dice,max_abs_diff_landmark_error_px,max_abs_diff_aop_error
+abl_A4 s1,True,2467,0.000000,0.000000,0.000000
+abl_A4 s2,True,2467,0.000000,0.000000,0.000000
+abl_A4 s42,True,2467,0.000000,0.000000,0.000000
+abl_A4_scale s1,True,2467,0.000000,0.000000,0.000000
+abl_A4_scale s2,True,2467,0.000000,0.000000,0.000000
+abl_A4_scale s42,True,2467,0.000000,0.000000,0.000000
+main s1,True,2467,0.000000,0.000000,0.000000
+main s2,True,2467,0.000000,0.000000,0.000000
+main s42,True,2467,0.000000,0.000000,0.000000

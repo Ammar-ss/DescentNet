@@ -1,0 +1,4 @@
+split,release,test_images,test_patients,patients_also_in_training,their_test_images,share
+earlier,JNU-IFM,596,11,9,519,0.87081
+de-duplicated,JNU-IFM,1540,17,3,265,0.17208
+de-duplicated,MF-Video,373,10,1,56,0.15013

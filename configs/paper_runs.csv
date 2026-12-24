@@ -1,0 +1,163 @@
+group,folder,name,seed,split,landmark_order,batchnorm,heatmaps,split_seed,training_set,used_for
+main,runs/seed42/main,main,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/abl_A1,abl_A1,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A2,abl_A2,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A3,abl_A3,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A3b,abl_A3b,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A4,abl_A4,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A5,abl_A5,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A6,abl_A6,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A7,abl_A7,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A8,abl_A8,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_A8b,abl_A8b,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_B1,abl_B1,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_B2,abl_B2,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_B3,abl_B3,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_B4,abl_B4,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_C1,abl_C1,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_C2,abl_C2,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_C3,abl_C3,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_C4,abl_C4,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_D1,abl_D1,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_D2,abl_D2,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/abl_D3,abl_D3,42,paper,anatomical,updated,logits,42,full,"Tables VII, S14 to S16"
+main,runs/seed42/seg_attn_unet,seg_attn_unet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_hvmunet,seg_hvmunet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_mcssm,seg_mcssm,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_nnunet,seg_nnunet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_psfhsnet,seg_psfhsnet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_segformer,seg_segformer,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_swinunet,seg_swinunet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_swinunetr,seg_swinunetr,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_transunet,seg_transunet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_uctransnet,seg_uctransnet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_unet,seg_unet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/seg_vmunet,seg_vmunet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_hrnet_w32,lmk_hrnet_w32,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_lunet_lmk,lmk_lunet_lmk,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_phdnet,lmk_phdnet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_simcc,lmk_simcc,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_tokenpose,lmk_tokenpose,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_unet_hm,lmk_unet_hm,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lmk_vitpose,lmk_vitpose,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/joint_dann,joint_dann,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/joint_dtnet,joint_dtnet,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/joint_hardshare,joint_hardshare,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/joint_skullengine,joint_skullengine,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/joint_swinmt,joint_swinmt,42,paper,anatomical,updated,logits,42,full,"Tables V, S14"
+main,runs/seed42/lodo_IUGC2024,lodo_IUGC2024,42,paper,anatomical,updated,logits,42,full,Table S2
+main,runs/seed42/lodo_JNU-IFM,lodo_JNU-IFM,42,paper,anatomical,updated,logits,42,full,Table S2
+main,runs/seed42/lodo_MF-Video,lodo_MF-Video,42,paper,anatomical,updated,logits,42,full,Table S2
+main,runs/seed42/lodo_PSFHS,lodo_PSFHS,42,paper,anatomical,updated,logits,42,full,Table S2
+main,runs/seed1/main,main,1,paper,anatomical,updated,logits,42,full,"Finding 3, Table S13"
+main,runs/seed1/abl_A1,abl_A1,1,paper,anatomical,updated,logits,42,full,Finding 3
+main,runs/seed2/main,main,2,paper,anatomical,updated,logits,42,full,"Finding 3, Table S13"
+main,runs/seed2/abl_A1,abl_A1,2,paper,anatomical,updated,logits,42,full,Finding 3
+splits,retraining/runs_benchmark/seed42/abl_A4,abl_A4,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/abl_A4,abl_A4,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/abl_A4,abl_A4,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/abl_A4_scale,abl_A4_scale,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/abl_A4_scale,abl_A4_scale,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/abl_A4_scale,abl_A4_scale,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/lmk_hrnet_w32,lmk_hrnet_w32,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/lmk_hrnet_w32,lmk_hrnet_w32,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/lmk_hrnet_w32,lmk_hrnet_w32,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/lmk_phdnet,lmk_phdnet,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/lmk_phdnet,lmk_phdnet,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/lmk_phdnet,lmk_phdnet,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/main,main,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/main,main,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/main,main,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/seg_nnunet,seg_nnunet,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/seg_nnunet,seg_nnunet,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/seg_nnunet,seg_nnunet,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/seg_transunet,seg_transunet,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/seg_transunet,seg_transunet,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/seg_transunet,seg_transunet,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/seg_unet,seg_unet,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/seg_unet,seg_unet,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/seg_unet,seg_unet,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed42/seg_vmunet,seg_vmunet,42,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed1/seg_vmunet,seg_vmunet,1,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_benchmark/seed2/seg_vmunet,seg_vmunet,2,benchmark,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/abl_A4,abl_A4,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/abl_A4,abl_A4,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/lmk_hrnet_w32,lmk_hrnet_w32,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/lmk_hrnet_w32,lmk_hrnet_w32,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/lmk_phdnet,lmk_phdnet,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/lmk_phdnet,lmk_phdnet,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/seg_nnunet,seg_nnunet,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/seg_nnunet,seg_nnunet,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/seg_transunet,seg_transunet,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/seg_transunet,seg_transunet,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/seg_unet,seg_unet,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/seg_unet,seg_unet,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed1/seg_vmunet,seg_vmunet,1,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_paper/seed2/seg_vmunet,seg_vmunet,2,paper,anatomical,updated,logits,42,full,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_papersmall/seed1/lmk_phdnet,lmk_phdnet,1,paper,anatomical,updated,logits,42,cut to the de-duplicated size,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_papersmall/seed2/lmk_phdnet,lmk_phdnet,2,paper,anatomical,updated,logits,42,cut to the de-duplicated size,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_papersmall/seed1/seg_unet,seg_unet,1,paper,anatomical,updated,logits,42,cut to the de-duplicated size,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+splits,retraining/runs_papersmall/seed2/seg_unet,seg_unet,2,paper,anatomical,updated,logits,42,cut to the de-duplicated size,"Finding 2, Tables VI, S13, S20, S21, S25, S27, S28"
+shipped_order,runs_original_landmark_order/seed42/abl_A1,abl_A1,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A2,abl_A2,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A3,abl_A3,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A3b,abl_A3b,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A4,abl_A4,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A5,abl_A5,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A6,abl_A6,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A7,abl_A7,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A8,abl_A8,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_A8b,abl_A8b,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_B1,abl_B1,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_B2,abl_B2,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_B3,abl_B3,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_B4,abl_B4,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_C1,abl_C1,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_C2,abl_C2,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_C3,abl_C3,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_C4,abl_C4,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_D1,abl_D1,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_D2,abl_D2,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/abl_D3,abl_D3,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/joint_dann,joint_dann,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/joint_dtnet,joint_dtnet,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/joint_hardshare,joint_hardshare,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/joint_skullengine,joint_skullengine,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/joint_swinmt,joint_swinmt,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_hrnet_w32,lmk_hrnet_w32,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_lunet_lmk,lmk_lunet_lmk,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_phdnet,lmk_phdnet,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_simcc,lmk_simcc,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_tokenpose,lmk_tokenpose,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_unet_hm,lmk_unet_hm,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lmk_vitpose,lmk_vitpose,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lodo_IUGC2024,lodo_IUGC2024,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lodo_JNU-IFM,lodo_JNU-IFM,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lodo_MF-Video,lodo_MF-Video,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/lodo_PSFHS,lodo_PSFHS,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed42/main,main,42,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed1/abl_A1,abl_A1,1,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed1/main,main,1,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed2/abl_A1,abl_A1,2,paper,shipped,updated,logits,42,full,Finding 3
+shipped_order,runs_original_landmark_order/seed2/main,main,2,paper,shipped,updated,logits,42,full,Finding 3
+second_softmax,runs_second_softmax/seed42/lmk_simcc,lmk_simcc,42,paper,shipped,updated,probabilities,42,full,Section S4.D
+second_softmax,runs_second_softmax/seed42/lmk_tokenpose,lmk_tokenpose,42,paper,shipped,updated,probabilities,42,full,Section S4.D
+other_splits,runs_other_splits/seed1/main,main,1,paper,shipped,updated,logits,follows the seed,full,"Section VI, landmark order"
+other_splits,runs_other_splits/seed2/main,main,2,paper,shipped,updated,logits,follows the seed,full,"Section VI, landmark order"
+stale_batchnorm,runs_stale_batchnorm/seed42/joint_dann,joint_dann,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/joint_dtnet,joint_dtnet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/joint_hardshare,joint_hardshare,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/joint_skullengine,joint_skullengine,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/joint_swinmt,joint_swinmt,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/lmk_hrnet_w32,lmk_hrnet_w32,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/lmk_lunet_lmk,lmk_lunet_lmk,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/lmk_phdnet,lmk_phdnet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/lmk_simcc,lmk_simcc,42,paper,shipped,stale in the averaged copy,probabilities,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/lmk_tokenpose,lmk_tokenpose,42,paper,shipped,stale in the averaged copy,probabilities,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/lmk_unet_hm,lmk_unet_hm,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/seg_attn_unet,seg_attn_unet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/seg_psfhsnet,seg_psfhsnet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/seg_segformer,seg_segformer,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/seg_transunet,seg_transunet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/seg_uctransnet,seg_uctransnet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"
+stale_batchnorm,runs_stale_batchnorm/seed42/seg_unet,seg_unet,42,paper,shipped,stale in the averaged copy,logits,42,full,"errors in our own pipeline, Fig. S7"

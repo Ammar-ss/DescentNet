@@ -1,0 +1,10 @@
+What the paper reports,Methods
+Test set drawn at random by image,7
+Test set split by patient or subject,4
+Official challenge test set,5
+"Split not stated, or text not accessible",12
+Search for images shared between releases (of 20),0
+Leakage named as a possible risk (of 20),2
+Merged head-plus-symphysis Dice,6
+Hausdorff distance (named HD95 in 8),17
+Distances in millimetres,6

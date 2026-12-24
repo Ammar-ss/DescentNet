@@ -1,0 +1,9 @@
+comparison,n,mean,lo95,hi95,lo90,hi90
+"A4 minus DescentNet, landmark error, earlier split, three seeds",501,0.16191753,0.03248188,0.29240801,0.05363933,0.27062955
+"A4 minus DescentNet, landmark error, de-duplicated split, three seeds",501,0.14490781,0.01428738,0.27793140,0.03470969,0.25314039
+"U-Net dice, earlier, cut minus earlier, seeds 1 and 2",156,-0.00155192,-0.00241094,0.00022024,-0.00228586,-0.00016805
+"U-Net dice, de-duplicated minus earlier, cut, seeds 1 and 2",156,-0.01083856,-0.02735695,-0.00102817,-0.02511157,-0.00219726
+"PHD-Net-style landmark_error_px, earlier, cut minus earlier, seeds 1 and 2",501,0.00832355,-0.15857273,0.16502176,-0.13015395,0.13864492
+"PHD-Net-style landmark_error_px, de-duplicated minus earlier, cut, seeds 1 and 2",501,1.49354720,1.26666718,1.71917478,1.30438927,1.68051462
+"PHD-Net-style aop, earlier, cut minus earlier, seeds 1 and 2",501,-0.09112518,-0.42955897,0.22657315,-0.37234030,0.16539976
+"PHD-Net-style aop, de-duplicated minus earlier, cut, seeds 1 and 2",501,1.32775726,0.95634805,1.71832499,1.01188543,1.64527815

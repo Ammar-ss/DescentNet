@@ -1,0 +1,10 @@
+{
+  "tag": "tokenpose",
+  "best_val": 38.26333558162053,
+  "mre_mm_mean": 36.07660705840895,
+  "sdr_2mm_mean": 0.0,
+  "sdr_2p5mm_mean": 0.0,
+  "sdr_3mm_mean": 0.0,
+  "sdr_4mm_mean": 0.0,
+  "split_seed": 42
+}

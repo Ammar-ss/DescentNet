@@ -1,0 +1,8 @@
+{
+  "held_out": "JNU-IFM",
+  "test_dice_mean": 0.9322564785396047,
+  "test_mre_mean": NaN,
+  "n_seg": 3932,
+  "n_lmk": 0,
+  "split_seed": 42
+}

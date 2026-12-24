@@ -1,0 +1,10 @@
+{
+  "tag": "simcc",
+  "best_val": 38.98382303714752,
+  "mre_mm_mean": 36.79733215310917,
+  "sdr_2mm_mean": 0.0,
+  "sdr_2p5mm_mean": 0.0,
+  "sdr_3mm_mean": 0.0,
+  "sdr_4mm_mean": 0.0,
+  "split_seed": 42
+}

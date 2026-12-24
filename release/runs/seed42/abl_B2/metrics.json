@@ -1,0 +1,11 @@
+{
+  "tag": "abl_B2",
+  "test_dice_mean": 0.9581889677936274,
+  "test_dice_std": 0.03879349803377442,
+  "test_mre_mean": 2.156150386317984,
+  "test_mre_std": 1.736039158928556,
+  "best_val": 0.2593252709601075,
+  "n_seg": 763,
+  "n_lmk": 77,
+  "split_seed": 42
+}

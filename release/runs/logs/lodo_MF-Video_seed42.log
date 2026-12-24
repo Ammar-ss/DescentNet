@@ -1,0 +1,63 @@
+[lodo_MF-Video] seed=42 smoke=False
+Found already-extracted folder: ../data/MF_Video
+Found already-extracted folder: ../data/PSFHS_10969427
+Found already-extracted folder: ../data/JNU_IFM_dataset
+JNU-IFM patient split: 62 train, 15 val
+==== PSFHS ====
+Loaded: 1358 samples
+==== JNU-IFM ====
+Total rows:           6224
+Filtered (class):     1345
+Skipped (patient split): 947
+Missing images:       0
+Missing masks:        0
+Loaded samples:       3932
+Found already-extracted folder: ../data/IUGC_Ultrasound_Dataset
+==== IUGC 2025 ====
+  base: ../data/IUGC_Ultrasound_Dataset/Dataset
+  IUGC CSV: label.csv (300 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'fh1', 'aop']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=fh1 aop=aop
+  Training/Labeled cases          images:   300  with_lm:   300  unreadable: 0
+  IUGC CSV: landmarks_data.csv (100 rows)
+    all cols: ['filename', 'ps1', 'ps2', 'aop tangency']
+    split cols : ps1x=None ps1y=None ps2x=None ps2y=None fh1x=None fh1y=None
+    combined   : ps1=ps1 ps2=ps2 fh1=None aop=None
+  Validation                      images:   100  with_lm:   100  unreadable: 0
+  Testing                         images:   501  with_lm:     0  unreadable: 0
+  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─  ─
+  TOTAL: 901  |  with landmarks: 400
+====== MF-Video [train] ======
+  videos/: 434  |  lm JSON: 2575 entries
+  seg tree: 266 subjects, 2569 labeled frames
+  video map: 266/266 matched
+  extracted: 2569  failed: 0
+  loaded: 2569  |  seg: 2569  |  landmarks: 2569
+====== MF-Video [val] ======
+  videos/: 40  |  lm JSON: 40 entries
+  info CSV: val_info.csv (40 rows)
+  extracted: 40  failed: 0
+  loaded: 40  |  seg: 40  |  landmarks: 40
+====== MF-Video [test] ======
+  videos/: 300  |  lm JSON: 300 entries
+  info CSV: test_info.csv (300 rows)
+  extracted: 300  failed: 0
+  loaded: 300  |  seg: 300  |  landmarks: 300
+  PSFHS: 1358 samples
+  JNU-IFM: 3932 samples
+  IUGC2024: 901 samples
+  MF-Video: 2909 samples
+  split seed = 42 (training seed = 42)
+  split: train=7768 val=475 test=857
+────────────────────────────────────────────────────────────
+  LODO: hold out=MF-Video
+  Train: 6191 samples from {'PSFHS', 'JNU-IFM', 'IUGC2024'}
+  Test:  2909 samples from MF-Video
+  Train batches: 612  Val batches: 60
+    Ep 020  va=0.5823  best=0.5823  pat=0/15
+    Ep 040  va=0.5338  best=0.5296  pat=2/15
+    Ep 060  va=0.5171  best=0.5119  pat=6/15
+ Early stop ep 69
+  FINAL Dice=0.9568±0.0334  MRE=6.17±1.72mm  (N_seg=2909 N_lmk=2909)
+[lodo_MF-Video] COMPLETE

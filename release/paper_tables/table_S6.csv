@@ -1,0 +1,4 @@
+Measure,Duplicate threshold,"857 in-split test images, With a duplicate","857 in-split test images, Also r >= 0.95","JNU-IFM matched to MF-Video, Frames","JNU-IFM matched to MF-Video, Same second","De-duplicated, test, duplicates","Dice gain on duplicates, Median (range)","Dice gain on duplicates, Models"
+Thumbnail correlation,r >= 0.99,455 (53.1%),455,"2,640",98.4%,"0 of 2,830",0.034 (0.006 to 0.053),39 of 39
+Perceptual hash,at most 1 of 64 bits differs,350 (40.8%),349,"1,847",97.9%,"4 of 2,830",0.023 (-0.017 to 0.034),38 of 39
+ResNet-50 features,cosine >= 0.942,158 (18.4%),158,797,99.5%,"0 of 2,830",0.012 (-0.011 to 0.021),36 of 39

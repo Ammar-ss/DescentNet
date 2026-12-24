@@ -1,0 +1,8 @@
+"Loaded the 388 images in training, Model","Loaded the 388 images in training, What read them","Loaded the 388 images in training, 113","Loaded the 388 images in training, 388","Loaded the 388 images in training, Difference",,"Never loaded them, Model","Never loaded them, 113","Never loaded them, 388","Never loaded them, Difference"
+DescentNet,domain loss,6.58 ± 4.48,6.17 ± 3.54,-0.41,,HRNet-style,7.61 ± 3.66,7.72 ± 5.06,+0.11
+A4,nothing (no domain loss),6.51 ± 3.31,6.16 ± 3.13,-0.35,,SimCC-style,8.15 ± 3.45,7.80 ± 4.23,-0.35
+DANN,"BatchNorm, domain classifier",6.70 ± 2.39,6.72 ± 3.51,+0.02,,TokenPose-style,8.24 ± 2.99,8.08 ± 3.87,-0.16
+DTNet-style,BatchNorm,6.64 ± 2.46,6.60 ± 3.39,-0.04,,ViTPose-style,14.05 ± 8.35,13.50 ± 7.54,-0.55
+SkullEngine-style,BatchNorm,7.95 ± 3.02,7.93 ± 4.31,-0.02,,PHD-Net-style,6.75 ± 3.42,6.60 ± 4.01,-0.15
+Hard-sharing multi-task,BatchNorm,7.47 ± 2.81,7.82 ± 4.38,+0.35,,Separable U-Net + prior,11.87 ± 6.17,12.23 ± 6.64,+0.36
+Swin multi-task,BatchNorm,8.45 ± 3.28,8.64 ± 4.82,+0.19,,U-Net heatmap regression,7.77 ± 3.04,7.97 ± 5.00,+0.20

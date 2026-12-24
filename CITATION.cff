@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use the de-duplicated split, the lists or the code, please cite the paper below."
+title: "DescentNet: code, de-duplicated split and per-image results for an audit of public intrapartum ultrasound datasets"
+type: software
+license: MIT
+repository-code: "https://github.com/Ammar-ss/DescentNet"
+authors:
+  - given-names: Ammar
+    family-names: Bhilwarawala
+    affiliation: "Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar, India"
+keywords:
+  - intrapartum ultrasound
+  - angle of progression
+  - data leakage
+  - dataset audit
+  - near-duplicate images
+  - landmark detection
+  - segmentation
+preferred-citation:
+  type: unpublished
+  title: "Effects of Shared Images and Differing Landmark Conventions Across Public Intrapartum Ultrasound Datasets on Deep Learning for Angle of Progression Measurement"
+  authors:
+    - given-names: Ammar
+      family-names: Bhilwarawala
+    - given-names: Samuel
+      family-names: Faluyi
+    - given-names: Mainak
+      family-names: Bandyopadhyay
+    - given-names: Jérémie
+      family-names: Sublime
+  year: 2026

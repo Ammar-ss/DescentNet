@@ -1,0 +1,11 @@
+{
+  "tag": "abl_A8b",
+  "test_dice_mean": 0.9594366346308428,
+  "test_dice_std": 0.04006729100848788,
+  "test_mre_mean": 2.0738294412950418,
+  "test_mre_std": 1.6006430636642353,
+  "best_val": 0.2751934664921524,
+  "n_seg": 763,
+  "n_lmk": 77,
+  "split_seed": 42
+}

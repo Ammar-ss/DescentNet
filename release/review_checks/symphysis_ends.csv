@@ -1,0 +1,28 @@
+split,network,seed,images,share_beyond_quarter,mean_length_px
+de-duplicated,abl_A4,1,501,0.04591,71.79304
+de-duplicated,abl_A4,2,501,0.05788,71.79304
+de-duplicated,abl_A4,42,501,0.05389,71.79304
+de-duplicated,abl_A4_scale,1,501,0.04591,71.79304
+de-duplicated,abl_A4_scale,2,501,0.03393,71.79304
+de-duplicated,abl_A4_scale,42,501,0.04192,71.79304
+de-duplicated,lmk_hrnet_w32,1,501,0.09381,71.79304
+de-duplicated,lmk_hrnet_w32,2,501,0.08982,71.79304
+de-duplicated,lmk_hrnet_w32,42,501,0.09780,71.79304
+de-duplicated,lmk_phdnet,1,501,0.04990,71.79304
+de-duplicated,lmk_phdnet,2,501,0.05389,71.79304
+de-duplicated,lmk_phdnet,42,501,0.03593,71.79304
+de-duplicated,main,1,501,0.04391,71.79304
+de-duplicated,main,2,501,0.04790,71.79304
+de-duplicated,main,42,501,0.03792,71.79304
+earlier,abl_A4,1,501,0.02395,71.79304
+earlier,abl_A4,2,501,0.03194,71.79304
+earlier,lmk_hrnet_w32,1,501,0.03792,71.79304
+earlier,lmk_hrnet_w32,2,501,0.04591,71.79304
+earlier,lmk_phdnet,1,501,0.03992,71.79304
+earlier,lmk_phdnet,2,501,0.02595,71.79304
+"earlier, reduced",lmk_phdnet,1,501,0.04192,71.79304
+"earlier, reduced",lmk_phdnet,2,501,0.03393,71.79304
+earlier,abl_A4,42,501,0.01996,71.79304
+earlier,joint_dtnet,42,501,0.03593,71.79304
+earlier,lmk_phdnet,42,501,0.03393,71.79304
+earlier,main,42,501,0.02994,71.79304

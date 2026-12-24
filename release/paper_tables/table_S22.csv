@@ -1,0 +1,12 @@
+,DescentNet,A4,DTNet-style,PHD-Net-style
+Mean (°),5.11,4.79,4.97,5.45
+Median (°),3.57,3.56,3.84,4.22
+Quartiles (°),"1.76, 6.32","1.55, 6.28","1.70, 6.83","2.14, 7.31"
+95th percentile (°),13.15,13.37,13.03,13.34
+Largest (°),70.87,43.67,34.30,59.09
+"Median, AoP >= 120°",7.07,7.10,6.77,8.44
+"Median, AoP < 120°",3.18,3.05,3.55,3.58
+Errors above 20°,9,8,6,6
+corrected by true head point,8,6,5,6
+corrected by true symphysis,3,4,4,3
+ends swapped,0,0,0,0

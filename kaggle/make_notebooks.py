@@ -162,6 +162,69 @@ def zoom_notebook(nb):
     return md, code
 
 
+WEIGHTS_MD = '''# DescentNet weights, notebook W
+
+It takes the trained weights out of the outputs of the training notebooks (A1 to F1) of this Kaggle account, checks that
+each one belongs to a run of the paper, and uploads one file per run to the draft release of the GitHub repository. It
+trains nothing. Run it once in every account that holds training notebooks.
+
+1. Settings: Accelerator **None**, Internet **on**.
+2. Add Input, Your Work, Notebooks: add **every training notebook** of this account (A1 to F1, not the zoom notebooks).
+3. Add-ons, Secrets: add a secret named **GITHUB_TOKEN** and tick it for this notebook. The token needs read and write
+   access to the contents of the repository and nothing else. Without a token the files stay in the output for download.
+4. Save Version, Save & Run All (Commit). The last lines of the log say which runs were uploaded.
+'''
+
+WEIGHTS_CELL = '''# DescentNet weights, notebook W: pack the weights of the attached training notebooks and upload them
+import base64, os, subprocess, sys
+
+REPO = 'Ammar-ss/DescentNet'
+try:
+    from kaggle_secrets import UserSecretsClient
+    TOKEN = UserSecretsClient().get_secret('GITHUB_TOKEN').strip()
+except Exception as e:
+    TOKEN = ''
+    print('no secret GITHUB_TOKEN, so nothing is uploaded and the files stay in the output:', type(e).__name__)
+
+
+def run(cmd, env=None, must=True):
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        print(line, end='', flush=True)
+    if p.wait() and must:
+        raise SystemExit('stopped: ' + ' '.join(cmd))
+    return p.returncode
+
+
+env = dict(os.environ)
+if TOKEN:                                      # the repository may still be private; the token stays out of the log
+    login = base64.b64encode(f'x-access-token:{TOKEN}'.encode()).decode()
+    env.update(GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraHeader',
+               GIT_CONFIG_VALUE_0='Authorization: Basic ' + login)
+if not os.path.isdir('/tmp/DescentNet'):
+    run(['git', 'clone', '--quiet', '--depth', '1', f'https://github.com/{REPO}.git', '/tmp/DescentNet'], env)
+run([sys.executable, '-m', 'pip', 'install', '-q', 'SimpleITK', 'thop', 'pyyaml', 'scikit-image', 'einops'], must=False)
+script, out = '/tmp/DescentNet/scripts/weights.py', '/kaggle/working/weights'
+packed = run([sys.executable, script, 'pack', '--from', '/kaggle/input', '--out', out], must=False)
+if TOKEN and os.path.isdir(out) and os.listdir(out):
+    run([sys.executable, script, 'upload', out, '--repo', REPO], dict(os.environ, GITHUB_TOKEN=TOKEN))
+print('Some runs were not packed, see the lines above.' if packed else 'Every run that was found is packed.')
+'''
+
+
+def weights_notebook():
+    return {
+        'cells': [
+            {'cell_type': 'markdown', 'metadata': {}, 'source': WEIGHTS_MD.splitlines(keepends=True)},
+            {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': WEIGHTS_CELL.splitlines(keepends=True)},
+        ],
+        'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
+                     'language_info': {'name': 'python'},
+                     'kaggle': {'accelerator': 'none', 'isGpuEnabled': False, 'isInternetEnabled': True}},
+        'nbformat': 4, 'nbformat_minor': 5,
+    }
+
+
 def notebook(nb):
     if nb in ZOOM:
         md, code = zoom_notebook(nb)
@@ -234,7 +297,7 @@ Make these datasets on Kaggle and keep them private. Any dataset names work.
   and `PSFHS_10969427`. If PSFHS or MF-Video is missing from it, each session downloads that release from Zenodo and
   checks its md5.
 - **descentnet-weights** is optional and used by E2 only. It holds the checkpoints of the main runs, as
-  `descentnet_weights.zip` from `python scripts/pack_weights.py --from /path/to/runs --all`. E2 then scores these runs in
+  `descentnet_weights.zip` from the Releases page or from `python scripts/pack_weights.py --from /path/to/runs --all`. E2 then scores these runs in
   the same way as the new ones, which checks the stored numbers. It skips the runs whose weights are not attached.
 
 Add no other copy of a release. With two copies attached, the runner takes whichever it finds first.
@@ -293,6 +356,13 @@ python scripts/zoom_range.py --results release/zoom_range/results --reference re
 `--reference` is optional. With the zips of the training runs it checks that the unzoomed scores of each run are the same as
 when it was first scored, which shows that the right checkpoint was taken.
 
+## The weights of these runs
+
+Each training notebook keeps the best weights of its runs in its output. `W.ipynb` takes them from the outputs that are
+attached to it, checks each one against the stored `metrics.json` of the run, and uploads one file per run to a draft release
+of the repository (`scripts/weights.py pack` and `upload`). `python3 scripts/weights.py get --groups splits` brings the released
+ones back into `retraining/`, where `scripts/train_paper.py --groups splits` finds them and scores them without training.
+
 ## If a session fails
 
 - If `STATUS.md` says that data is missing, it names the release and what to add.
@@ -309,9 +379,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     for nb in list(PLAN) + list(CONTROL) + list(ZOOM):
         json.dump(notebook(nb), open(os.path.join(out, f'{nb}.ipynb'), 'w'), indent=1)
+    json.dump(weights_notebook(), open(os.path.join(out, 'W.ipynb'), 'w'), indent=1)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, 'docs', 'KAGGLE.md'), 'w').write(guide())
-    print(f'{len(PLAN)} notebooks for {n} runs, {len(CONTROL)} control notebook and {len(ZOOM)} zoom notebooks written '
+    print(f'{len(PLAN)} notebooks for {n} runs, {len(CONTROL)} control notebook, {len(ZOOM)} zoom notebooks and W written '
           f'to {out}; guide in docs/KAGGLE.md')
 
 

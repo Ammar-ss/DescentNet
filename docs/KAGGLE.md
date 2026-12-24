@@ -18,7 +18,7 @@ Make these datasets on Kaggle and keep them private. Any dataset names work.
   and `PSFHS_10969427`. If PSFHS or MF-Video is missing from it, each session downloads that release from Zenodo and
   checks its md5.
 - **descentnet-weights** is optional and used by E2 only. It holds the checkpoints of the main runs, as
-  `descentnet_weights.zip` from `python scripts/pack_weights.py --from /path/to/runs --all`. E2 then scores these runs in
+  `descentnet_weights.zip` from the Releases page or from `python scripts/pack_weights.py --from /path/to/runs --all`. E2 then scores these runs in
   the same way as the new ones, which checks the stored numbers. It skips the runs whose weights are not attached.
 
 Add no other copy of a release. With two copies attached, the runner takes whichever it finds first.
@@ -89,6 +89,13 @@ python scripts/zoom_range.py --results release/zoom_range/results --reference re
 
 `--reference` is optional. With the zips of the training runs it checks that the unzoomed scores of each run are the same as
 when it was first scored, which shows that the right checkpoint was taken.
+
+## The weights of these runs
+
+Each training notebook keeps the best weights of its runs in its output. `W.ipynb` takes them from the outputs that are
+attached to it, checks each one against the stored `metrics.json` of the run, and uploads one file per run to a draft release
+of the repository (`scripts/weights.py pack` and `upload`). `python3 scripts/weights.py get --groups splits` brings the released
+ones back into `retraining/`, where `scripts/train_paper.py --groups splits` finds them and scores them without training.
 
 ## If a session fails
 

@@ -90,7 +90,8 @@ class Runner:
     def train_stage(self):
         if self.a.released_weights:
             print('\ntrain: left out, the released weights are used')
-            self.run(PY, 'scripts/pack_weights.py', '--check')
+            self.run(PY, 'scripts/weights.py', 'get')
+            self.run(PY, 'scripts/weights.py', 'check')
             return
         self.run(PY, 'scripts/train_paper.py', '--gpus', self.a.gpus)
 
@@ -132,8 +133,9 @@ class Runner:
         own, o = not self.a.released_weights, os.path.join(self.work, 'out')
         thumbs, split = os.path.join(o, 'step6', 'thumbs.npz'), 'release/split'
         self.run(PY, 'audit/step2.py')
-        self.run(PY, 'audit/step3.py', *([] if own else ['--skip', 'bn']))
-        self.run(PY, 'audit/step4.py', *([] if own else ['--skip', 'seeds']))
+        here = lambda *d: own or bool(glob.glob(os.path.join(ROOT, *d, '*_best.pth')))      # weights.py get --groups brings them
+        self.run(PY, 'audit/step3.py', *([] if here('runs_stale_batchnorm', 'seed42', '*') else ['--skip', 'bn']))
+        self.run(PY, 'audit/step4.py', *([] if here('runs_other_splits', 'seed*', 'main') else ['--skip', 'seeds']))
         self.run(PY, 'audit/step5.py', must=own)
         for k in (6, 7, 8, 9, 10):
             self.run(PY, f'audit/step{k}.py', must=k == 6)

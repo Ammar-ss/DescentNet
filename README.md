@@ -194,10 +194,28 @@ GMACs are counted with fvcore at 256 x 256 and leave out the selective scan insi
 
 ## Trained weights
 
-The weights of the four models analysed in detail (DescentNet, A4, DTNet-style and PHD-Net-style, training seed 42) are in `descentnet_weights.zip` on the [Releases](../../releases) page. They are released under CC BY-NC 4.0, like the data they were trained on. Unzip the file in this folder and check it.
+The weights are on the [Releases](../../releases) page, under CC BY-NC 4.0 like the data they were trained on. This command downloads the four networks that the paper analyses in detail (DescentNet, A4, DTNet-style and PHD-Net-style, training seed 42, 273 MB) and puts them where the scripts look for them.
 
 ```bash
-python scripts/pack_weights.py --check
+python3 scripts/weights.py get
+```
+
+The page also holds single files for further runs, among them the 17 baselines with stale BatchNorm statistics, DescentNet on two other splits and the networks trained on both splits for Finding 2. This prints all 162 runs of the paper and marks those with released weights.
+
+```bash
+python3 scripts/weights.py get --list
+```
+
+Take the runs of one group, of one network (`--only abl_A4`) or everything (`--all`).
+
+```bash
+python3 scripts/weights.py get --groups splits
+```
+
+For the runs without released weights, `release/` holds the scores on every test image and `scripts/train_paper.py` trains them again. This checks the files that you have. Each is compared with the stored record of its run and loaded into its network.
+
+```bash
+python3 scripts/weights.py check
 ```
 
 Run a model on your own images. Each image gives a mask, an overlay and one line of JSON with the four landmarks and the AoP.
@@ -218,7 +236,7 @@ There are three ways, from a few minutes to weeks. Each is one command. A comman
 python3 reproduce.py
 ```
 
-**From the images and the released weights.** A CPU is enough. Unzip `descentnet_weights.zip` from the [Releases](../../releases) page in this folder first. Downloads the data, repeats the search for shared images, builds the split again, and runs the checks on the four networks that the paper analyses in detail. On a MacBook Air these checks took from a few minutes to several hours each, so plan for a day or two.
+**From the images and the released weights.** A CPU is enough. Downloads the weights and the data, repeats the search for shared images, builds the split again, and runs the checks on the four networks that the paper analyses in detail. On a MacBook Air these checks took from a few minutes to several hours each, so plan for a day or two.
 
 ```bash
 python3 reproduce.py --all --released-weights
@@ -240,7 +258,7 @@ python3 reproduce.py --all --gpus 0,1
 |---|---|
 | `src/descentnet/` | the models (DescentNet, its ablations and the 24 baselines), data loading, losses, metrics and the plain PyTorch Mamba layer |
 | `reproduce.py` | runs the whole chain, or any part of it |
-| `scripts/` | the download of the data, training, evaluation, prediction on your own images, packing the weights and scoring new predictions |
+| `scripts/` | the download of the data and the weights, training, evaluation, prediction on your own images and scoring new predictions |
 | `configs/` | data paths, the training protocol and the list of the 162 training runs |
 | `audit/` | the scripts of the data and model audit (`step2.py` to `step10.py` and the later checks) |
 | `analysis/` | the analyses behind the findings, and `paper_tables.py`, which builds the tables |

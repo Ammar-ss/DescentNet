@@ -61,6 +61,18 @@ trains one group, and `--only main --seeds 42` one network. The networks of the 
 (`requirements-lock.txt`), the group `splits` on Kaggle with the notebooks of [KAGGLE.md](KAGGLE.md). GPU training is not deterministic, so new runs
 differ from the stored ones by about as much as two seeds differ (Table S13).
 
+## With the released weights
+
+`python3 scripts/weights.py get` brings the four networks analysed in detail. More runs are on the Releases page as single files (`get --list`), and the scripts do not train a run again whose weights are in its folder.
+
+| Weights | Command | What they let you repeat without training |
+|---|---|---|
+| four networks, seed 42 | `python3 scripts/weights.py get` | `python3 reproduce.py --all --released-weights` |
+| stale BatchNorm, two other splits | `python3 scripts/weights.py get --groups stale_batchnorm,other_splits` | the parts `bn` of `audit/step3.py` and `seeds` of `audit/step4.py`, which `reproduce.py --released-weights` runs when these files are there |
+| both splits (Finding 2) | `python3 scripts/weights.py get --groups splits` | `python3 scripts/train_paper.py --groups splits --gpus 0`, which then only scores them. Compare `retraining/eval/<run>/per_image.csv` with the same file in `release/retraining/*.zip` |
+
+A run whose weights are not on the page is trained again by the same command.
+
 ## What has been tested
 
 - `python3 reproduce.py` runs from this repository and gives every stored file and every printed number again.

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Checks on how far the two pipeline errors, single recordings and single sessions reach into the results.
+"""Checks on how far the two pipeline errors, single recordings and single batches reach into the results.
 
     python3 -I analysis/evidence_checks.py . release/retraining OUT
 
 Reads only released files and writes one CSV per check to OUT.
 
-  untouched_images   landmark error of the 13 landmark networks and DescentNet on all 501 held-out images, on the 388 that
+  untouched_images   landmark error of DescentNet and the 12 re-implemented landmark networks on all 501 held-out images, on the 388 that
                      entered the earlier training part without labels and on the 113 that did not, and the rank correlation
                      of the two orders (Section VI-D)
   largest_group      what holds the largest merged group of the de-duplicated split together (Section III-D). Groups are

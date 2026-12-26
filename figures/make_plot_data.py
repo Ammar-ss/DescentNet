@@ -45,11 +45,11 @@ COPIES = {
     'xai_sanity.csv': 'explain/sanity.csv',
     'xai_faithfulness.csv': 'explain/faithfulness.csv',
 }
-WHAT = {'A1': 'no dataset routing (CDFR)', 'A2': 'plain skip connections (no DPAF)', 'A3': 'one-direction scan everywhere',
+WHAT = {'A1': 'no dataset routing (CDFR)', 'A2': 'plain skip connections (no DPAF or mask-decoder Mamba)', 'A3': 'one-direction scan everywhere',
         'A3b': 'four-direction scan everywhere', 'A4': 'no Mamba, D-RAS, CDFR or DPAF (fully convolutional)',
-        'A5': 'no squeeze-and-excitation', 'A6': 'no auxiliary heads', 'A7': 'one shared decoder', 'A8': 'no D-RAS',
+        'A5': 'no squeeze-and-excitation, static D-RAS', 'A6': 'no auxiliary heads', 'A7': 'one shared decoder', 'A8': 'no D-RAS',
         'A8b': 'static D-RAS (spacing only)', 'B1': 'no Wing loss', 'B2': 'Dice loss only', 'B3': 'no domain loss',
-        'B4': 'no auxiliary loss', 'C1': 'no weight averaging (EMA)', 'C2': 'no flip test-time augmentation in validation',
+        'B4': 'no auxiliary loss', 'C1': 'no weight averaging (EMA)', 'C2': 'repeat run of the full model',
         'C3': 'no landmark-weight ramp', 'C4': 'no augmentation', 'D1': 'without IUGC and MF-Video',
         'D2': 'without IUGC', 'D3': 'without MF-Video'}
 

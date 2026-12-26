@@ -2,7 +2,7 @@
 # Runs experiments one after another on the single GPU. Safe to stop and re-run:
 # finished experiments are skipped, unfinished ones resume.
 #   bash wsl/run_all.sh main            -> only the main model
-#   bash wsl/run_all.sh all             -> all 50 experiments, seed 42
+#   bash wsl/run_all.sh all             -> all 51 experiments, seed 42
 #   bash wsl/run_all.sh all 42,1,2      -> all experiments, 3 seeds
 cd "$(dirname "$0")/.."
 source "$HOME/miniconda3/etc/profile.d/conda.sh"; conda activate descentnet

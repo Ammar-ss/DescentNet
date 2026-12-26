@@ -38,7 +38,7 @@ How to use it. We suggest training a method on this split in addition to its usu
 2. If you use the unlabelled IUGC 2025 pool, drop the 4,327 near-copies of test images listed in
    [`unlabelled_pool_near_copies_of_test.csv`](../release/split/unlabelled_pool_near_copies_of_test.csv).
 3. Read the landmarks in the order of [`LANDMARK_CONVENTION.md`](../release/LANDMARK_CONVENTION.md).
-4. Report distances in pixels and give the image size they refer to. No release states a physical pixel spacing.
+4. Report distances in pixels and give the image size they refer to. No release gives a pixel size that is valid for all of its images.
 5. Go through the ten checks below.
 
 [`scripts/score_benchmark.py`](../scripts/score_benchmark.py) scores a CSV of predicted points and a folder of
@@ -47,23 +47,23 @@ releases. Any model of this repository trains on the split with `split: benchmar
 
 ### Ten checks for studies on these datasets
 
-The checks are grouped by the origin of the problem, which is the datasets, a choice that every evaluation has to make, or our own code. Each row gives a problem that we found, the recommended check, its effect on the results in this study, and the matching CLAIM 2024 reporting item. MR marks items that Metrics Reloaded also covers.
+Table VIII of the paper. The checks are grouped by the origin of the problem, which is the datasets, a choice that every evaluation has to make, or our own code. Each row gives a problem that we found with its finding or section in the paper, the recommended check, its effect on the results in this study, and the matching item of the CLAIM 2024 checklist. MR marks items that Metrics Reloaded also covers.
 
-| Problem | Recommended check | Effect in this audit | CLAIM item |
-|---|---|---|---|
-| **In the datasets** | | | |
-| 1. Copies of test images in training | Search all releases for near-copies of each test image, also when a whole release is left out, keep each patient in one part where the release identifies them, and report an independent test set first | 53.1% of the test images had a near-identical copy in training, and Dice on them was 0.034 higher. Trained on the de-duplicated split, networks scored 0.016 to 0.025 lower Dice and 1.3 to 2.5 px higher landmark error on the same images | Data partitions |
-| 2. Landmarks stored in different orders | Check how each file is read against the dataset's own AoP values | For models not told the dataset, landmark error fell from 30.6 to 5.7 px once the files were read in one order | Reference standard |
-| 3. No real pixel size | Report pixels and degrees, and vary any pixel-size input to examine how the model uses it | Giving DescentNet a different pixel size for the same images changed Dice by 0.0085, which no real calibration can explain | Preprocessing (MR) |
-| **In choices that the evaluation leaves open** | | | |
-| 4. One Dice for head and symphysis together | Report the Dice of a mask that holds only the head, and count missed symphyses | A head-only mask already scores 0.949. DescentNet missed the symphysis 39 times and A4 13 times, with the same Dice. Most of the misses were linked to one component | Metrics (MR) |
-| 5. Hausdorff code | Compute HD95 on the outlines of the masks and name the code used | The common all-pixel code gave values 2.2 to 5.4 times too small and changed the ranking (Spearman 0.34) | Metrics, code (MR) |
-| 6. Domain label given at test time | Score the model with the true label, no label, its own prediction and a wrong label | Dice changed by at most 0.0005, and DescentNet can be scored without the label | Model inputs |
-| 7. AoP judged by its mean error | Report the bias, limits of agreement, slope, ICC and agreement at 120° | All 27 training runs underestimated wide angles, by 4.2 to 11.2° in the widest third, which the mean error hides | Statistics (MR) |
-| 8. Unreported heatmap reading | State how points are read from the heatmaps, keep the reading used in training, flag wide heatmaps, and compare the head point with the outline of the predicted head | Reading the same heatmaps from their peak more than doubled the AoP error of two of the four networks. The 5% of images with the widest heatmaps held 41% of the errors above 20° | Failure analysis |
-| 9. Unchecked explanation maps | Check that maps change when the weights are randomised, and run deletion, pointing and overlay checks | Integrated Gradients maps barely changed with random weights (ρ = 0.92) and reveal little about the model | Explainability |
-| **In our own pipeline** | | | |
-| 10. Averaged weights with stale BatchNorm statistics | Copy the BatchNorm statistics into the averaged weights, and test both copies of a checkpoint | With stale statistics, the Dice of the same weights was 0.00 to 0.88 instead of 0.90 to 0.95 | Model selection |
+| # | Problem | Recommended check | Effect in this audit | CLAIM item |
+|---:|---|---|---|---|
+| | **In the datasets** | | | |
+| 1 | Copies of test images in training (1, 2) | Search all releases for near-copies of each test image, also when a whole release is left out, keep each patient in one part where the release identifies them, and report a separate test set first | 53.1% of the test images had a near-identical copy in training, and Dice on them was 0.034 higher. Trained on the de-duplicated split, networks scored 0.016 to 0.025 lower Dice (33 recordings) and 1.27 to 2.46 px higher landmark error (501 images) on the same images | Data partitions (19, 20) |
+| 2 | Landmarks stored in different orders (3) | Check how each file is read against the dataset's own AoP values | For models not told the dataset, landmark error fell from 30.6 to 5.7 px once the files were read in one order | Reference standard (14) |
+| 3 | No real pixel size (4) | Report pixels and degrees, and vary any pixel-size input to examine how the model uses it | Giving DescentNet a different pixel size for the same images changed Dice by 0.0085, which no real calibration can explain | Preprocessing (9, MR) |
+| | **In choices that the evaluation leaves open** | | | |
+| 4 | One Dice for head and symphysis together (5) | Report the Dice of a mask that holds only the head, and count missed symphyses | A head-only mask already scores 0.949. DescentNet missed the symphysis 39 times and A4 13 times, with the same Dice. One video held 29 of the 39 | Metrics (28, MR) |
+| 5 | Hausdorff code (6) | Compute HD95 on the outlines of the masks and name the code used | The common all-pixel code gave values 2.2 to 5.4 times too small and changed the ranking (Spearman 0.34) | Metrics, code (28, 43, MR) |
+| 6 | Domain label given at test time (Section VI-E) | Score the model with the true label, no label, its own prediction and a wrong label | Dice changed by at most 0.0005, and DescentNet can be scored without the label | Model (22) |
+| 7 | AoP judged by its mean error (7) | Report the bias, limits of agreement, slope, ICC and agreement at 120° | All 27 training runs underestimated wide angles, by 4.2 to 11.2° in the widest third, which the mean error hides | Statistics (29, MR) |
+| 8 | Unreported heatmap reading (8) | State how points are read from the heatmaps, keep the reading used in training, flag wide heatmaps, and compare the head point with the outline of the predicted head | Reading the same heatmaps from their peak more than doubled the AoP error of two of the four networks. The 5% of images with the widest heatmaps held 41% of the errors above 20° | Failure analysis (39) |
+| 9 | Unchecked explanation maps (Section S4.G) | Check that maps change when the weights are randomised, and run deletion, pointing and overlay checks | Integrated Gradients maps barely changed with random weights (ρ = 0.92) and reveal little about the model | Explainability (31) |
+| | **In our own pipeline** | | | |
+| 10 | Averaged weights with stale BatchNorm statistics (Section VI-D) | Copy the BatchNorm statistics into the averaged weights, and test both copies of a checkpoint | With stale statistics, the Dice of the same weights was 0.00 to 0.88 instead of 0.90 to 0.95 | Model selection (26) |
 
 ## Results of the paper
 
@@ -73,129 +73,131 @@ the 501 held-out IUGC 2025 test images, which are all in the test part of the de
 
 ### The networks in the audit (Table V)
 
-DescentNet against 24 re-implemented methods. Dice on the in-split test images without a duplicate in training (JNU-IFM 218, PSFHS 104), and on all 40 MF-Video test images, as only 12 have no duplicate. Outline HD95 on all 763 in-split images. Landmark error, share of landmarks within 4 px and AoP error on the 501 held-out images, the AoP for the four models with final checkpoints. No best score is marked, because the table shows how close the networks lie and ranks none of them.
+DescentNet, its plain version A4 and the 24 re-implemented methods, as mean ± SD over the test images. The numbers of images are in brackets. Dice on the in-split test images without a duplicate in training (JNU-IFM, PSFHS), and on all 40 MF-Video test images, as only 12 have no duplicate. Outline HD95 on all 763 in-split masks. Missed symphyses (less than half covered, among the 659 images that contain one) were counted for DescentNet and A4 only. Landmark error, share of landmarks within 4 px and AoP error on the 501 held-out images, the AoP for the four models with final checkpoints. No best score is marked, because the table shows how close the networks lie and ranks none of them.
 
-| Method | Dice JNU-IFM | Dice PSFHS | Dice MF-Video | HD95 (px) | Error (px) | Within 4 px | AoP error (°) | Params (M) | GMACs |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| DescentNet (test network) | 0.9307 | 0.9627 | 0.9051 | 7.39 | 6.26 | 0.446 | 5.11 | 13.44 | 18.14 |
-| *Segmentation* | | | | | | | | | |
-| U-Net | 0.9294 | 0.9559 | 0.8985 | 7.12 | - | - | - | 31.04 | 48.16 |
-| Attention U-Net | 0.9278 | 0.9556 | 0.9021 | 7.29 | - | - | - | 31.39 | 49.26 |
-| SegFormer-B0 | 0.9283 | 0.9538 | 0.9010 | 7.37 | - | - | - | 3.72 | 1.82 |
-| nnU-Net-style U-Net | 0.9320 | 0.9592 | 0.9053 | 6.97 | - | - | - | 11.20 | 13.13 |
-| TransUNet-style | 0.9314 | 0.9607 | 0.9026 | 7.04 | - | - | - | 47.09 | 35.14 |
-| Swin-Unet-style | 0.9244 | 0.9554 | 0.8961 | 7.38 | - | - | - | 48.83 | 13.31 |
-| Swin UNETR-style | 0.9306 | 0.9553 | 0.8986 | 7.14 | - | - | - | 7.96 | 5.36 |
-| UCTransNet-style | 0.9287 | 0.9584 | 0.8969 | 7.29 | - | - | - | 34.69 | 57.33 |
-| VM-UNet-style | 0.9299 | 0.9577 | 0.9034 | 6.78 | - | - | - | 13.35 | 4.82 |
-| H-vmunet-style | 0.9328 | 0.9587 | 0.9018 | 7.06 | - | - | - | 4.58 | 4.32 |
-| MC-SSM-style | 0.8630 | 0.9150 | 0.8631 | 14.19 | - | - | - | 3.43 | 3.59 |
-| SegFormer-B2 + boundary | 0.9297 | 0.9530 | 0.9036 | 7.20 | - | - | - | 24.83 | 6.16 |
-| *Segmentation and landmarks* | | | | | | | | | |
-| DANN | 0.9278 | 0.9555 | 0.9043 | 7.18 | 6.71 | 0.346 | - | 47.91 | 25.79 |
-| DTNet-style | 0.9239 | 0.9459 | 0.9023 | 9.07 | 6.61 | 0.399 | 4.97 | 26.51 | 98.70 |
-| SkullEngine-style | 0.9246 | 0.9455 | 0.9100 | 8.00 | 7.93 | 0.244 | - | 15.18 | 30.91 |
-| Hard-sharing multi-task | 0.9276 | 0.9563 | 0.9012 | 7.14 | 7.74 | 0.261 | - | 66.14 | 101.78 |
-| Swin multi-task | 0.9251 | 0.9384 | 0.8962 | 8.29 | 8.60 | 0.220 | - | 10.04 | 6.26 |
-| *Landmarks* | | | | | | | | | |
-| HRNet-style | - | - | - | - | 7.70 | 0.293 | - | 12.12 | 5.70 |
-| SimCC-style | - | - | - | - | 7.88 | 0.260 | - | 38.28 | 1.07 |
-| TokenPose-style | - | - | - | - | 8.12 | 0.226 | - | 8.05 | 1.09 |
-| ViTPose-style | - | - | - | - | 13.63 | 0.089 | - | 3.26 | 0.82 |
-| PHD-Net-style | - | - | - | - | 6.64 | 0.389 | 5.45 | 18.50 | 10.45 |
-| Separable U-Net + prior | - | - | - | - | 12.15 | 0.147 | - | 1.18 | 1.53 |
-| U-Net heatmap regression | - | - | - | - | 7.93 | 0.279 | - | 31.01 | 37.61 |
+| Method | Dice JNU-IFM (218) | Dice PSFHS (104) | Dice MF-Video (40) | HD95 px (763) | Missed (659) | Error px (501) | Within 4 px | AoP error ° (501) | Params (M) | GMACs | CPU (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DescentNet (test network) | 0.9307 ± 0.0429 | 0.9627 ± 0.0306 | 0.9051 ± 0.0347 | 7.39 ± 11.21 | 39 | 6.26 ± 3.77 | 0.446 | 5.11 ± 6.39 | 13.44 | 18.14 | 6,609 |
+| A4 (plain convolutional) | 0.9265 ± 0.0466 | 0.9582 ± 0.0469 | 0.9032 ± 0.0343 | 6.90 ± 10.65 | 13 | 6.24 ± 3.17 | 0.426 | 4.79 ± 5.08 | 13.12 | 16.52 | 240 |
+| *Segmentation* | | | | | | | | | | | |
+| U-Net | 0.9294 ± 0.0414 | 0.9559 ± 0.0651 | 0.8985 ± 0.0340 | 7.12 ± 10.88 | - | - | - | - | 31.04 | 48.16 | 406 |
+| Attention U-Net | 0.9278 ± 0.0406 | 0.9556 ± 0.0684 | 0.9021 ± 0.0302 | 7.29 ± 11.07 | - | - | - | - | 31.39 | 49.26 | 462 |
+| SegFormer-B0 | 0.9283 ± 0.0434 | 0.9538 ± 0.0553 | 0.9010 ± 0.0309 | 7.37 ± 10.46 | - | - | - | - | 3.72 | 1.82 | 70 |
+| nnU-Net-style U-Net | 0.9320 ± 0.0402 | 0.9592 ± 0.0426 | 0.9053 ± 0.0295 | 6.97 ± 10.59 | - | - | - | - | 11.20 | 13.13 | 172 |
+| TransUNet-style | 0.9314 ± 0.0412 | 0.9607 ± 0.0405 | 0.9026 ± 0.0284 | 7.04 ± 10.73 | - | - | - | - | 47.09 | 35.14 | 482 |
+| Swin-Unet-style | 0.9244 ± 0.0432 | 0.9554 ± 0.0289 | 0.8961 ± 0.0379 | 7.38 ± 10.53 | - | - | - | - | 48.83 | 13.31 | 327 |
+| Swin UNETR-style | 0.9306 ± 0.0386 | 0.9553 ± 0.0379 | 0.8986 ± 0.0349 | 7.14 ± 10.28 | - | - | - | - | 7.96 | 5.36 | 115 |
+| UCTransNet-style | 0.9287 ± 0.0419 | 0.9584 ± 0.0601 | 0.8969 ± 0.0361 | 7.29 ± 11.18 | - | - | - | - | 34.69 | 57.33 | 1,844 |
+| VM-UNet-style | 0.9299 ± 0.0389 | 0.9577 ± 0.0357 | 0.9034 ± 0.0320 | 6.78 ± 10.33 | - | - | - | - | 13.35 | 4.82 | 3,303 |
+| H-vmunet-style | 0.9328 ± 0.0368 | 0.9587 ± 0.0411 | 0.9018 ± 0.0332 | 7.06 ± 10.42 | - | - | - | - | 4.58 | 4.32 | 2,486 |
+| MC-SSM-style | 0.8630 ± 0.0870 | 0.9150 ± 0.0504 | 0.8631 ± 0.0608 | 14.19 ± 16.57 | - | - | - | - | 3.43 | 3.59 | 1,241 |
+| SegFormer-B2 + boundary | 0.9297 ± 0.0399 | 0.9530 ± 0.0827 | 0.9036 ± 0.0323 | 7.20 ± 10.71 | - | - | - | - | 24.83 | 6.16 | 175 |
+| *Segmentation and landmarks* | | | | | | | | | | | |
+| DANN | 0.9278 ± 0.0437 | 0.9555 ± 0.0652 | 0.9043 ± 0.0314 | 7.18 ± 11.12 | - | 6.71 ± 3.29 | 0.346 | - | 47.91 | 25.79 | 297 |
+| DTNet-style | 0.9239 ± 0.0398 | 0.9459 ± 0.0472 | 0.9023 ± 0.0276 | 9.07 ± 11.63 | - | 6.61 ± 3.20 | 0.399 | 4.97 ± 4.57 | 26.51 | 98.70 | 2,043 |
+| SkullEngine-style | 0.9246 ± 0.0421 | 0.9455 ± 0.0717 | 0.9100 ± 0.0308 | 8.00 ± 10.93 | - | 7.93 ± 4.05 | 0.244 | - | 15.18 | 30.91 | 364 |
+| Hard-sharing multi-task | 0.9276 ± 0.0416 | 0.9563 ± 0.0604 | 0.9012 ± 0.0309 | 7.14 ± 10.91 | - | 7.74 ± 4.08 | 0.261 | - | 66.14 | 101.78 | 1,138 |
+| Swin multi-task | 0.9251 ± 0.0394 | 0.9384 ± 0.0441 | 0.8962 ± 0.0327 | 8.29 ± 9.83 | - | 8.60 ± 4.51 | 0.220 | - | 10.04 | 6.26 | 144 |
+| *Landmarks* | | | | | | | | | | | |
+| HRNet-style | - | - | - | - | - | 7.70 ± 4.78 | 0.293 | - | 12.12 | 5.70 | 121 |
+| SimCC-style | - | - | - | - | - | 7.88 ± 4.07 | 0.260 | - | 38.28 | 1.07 | 27 |
+| TokenPose-style | - | - | - | - | - | 8.12 ± 3.69 | 0.226 | - | 8.05 | 1.09 | 24 |
+| ViTPose-style | - | - | - | - | - | 13.63 ± 7.72 | 0.089 | - | 3.26 | 0.82 | 15 |
+| PHD-Net-style | - | - | - | - | - | 6.64 ± 3.88 | 0.389 | 5.45 ± 5.37 | 18.50 | 10.45 | 154 |
+| Separable U-Net + prior | - | - | - | - | - | 12.15 ± 6.53 | 0.147 | - | 1.18 | 1.53 | 123 |
+| U-Net heatmap regression | - | - | - | - | - | 7.93 ± 4.63 | 0.279 | - | 31.01 | 37.61 | 576 |
 
-### Ablations (Table VII)
+### Ablations (Tables VII and S15)
 
-All 21 ablations. Each row removes the listed part(s) and retrains in the same way. Dice on the 334 in-split images without a duplicate in training and its difference from the full model, outline HD95 on all 763 in-split images, the change in held-out landmark error (501 images) with 95% bootstrap interval and Holm-corrected Wilcoxon p, and parameters. The full DescentNet has Dice 0.9399, HD95 7.39 px, held-out error 6.26 px, 13.44 M parameters. A positive Δpx means the ablation is worse. All ten architecture ablations are equivalent to DescentNet on held-out landmarks within ±0.5 px (the supplement).
+All 21 ablations. Each row removes the listed parts and retrains in the same way. C2 removes nothing and is a repeat run with the same seed. Dice on the 334 in-split images without a duplicate in training and its difference from the full model, outline HD95 on all 763 in-split masks, held-out landmark error (501 images) and its change with the 95% bootstrap interval and the Holm-corrected Wilcoxon p, and parameters. A positive Δpx means that the network performed worse without the part. All ten architecture ablations are equivalent to DescentNet on held-out landmarks within ±0.5 px (Table S16).
 
-| Tag | Removed | Dice | ΔDice | HD95 | Δpx held out [95% CI] | Holm p | Params (M) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| *Architecture* | | | | | | | |
-| A1 | CDFR and its domain loss | 0.9374 | -0.0025 | 7.04 | +0.06 [-0.11, +0.23] | 1.00 | 13.33 |
-| A2 | DPAF and decoder Mamba (plain concatenation) | 0.9412 | +0.0013 | 6.97 | -0.08 [-0.29, +0.10] | 1.00 | 12.01 |
-| A3 | four-direction scans (one direction everywhere) | 0.9420 | +0.0021 | 6.70 | +0.04 [-0.10, +0.19] | 1.00 | 12.99 |
-| A3b | two-stage scan design (four directions in every stage) | 0.9409 | +0.0010 | 7.60 | -0.10 [-0.29, +0.09] | 1.00 | 16.78 |
-| A4 | all Mamba blocks, D-RAS, CDFR and DPAF (fully convolutional) | 0.9358 | -0.0041 | 6.90 | -0.02 [-0.21, +0.15] | 0.94 | 13.12 |
-| A5 | squeeze-and-excitation | 0.9392 | -0.0007 | 7.55 | +0.16 [-0.04, +0.38] | 1.00 | 13.30 |
-| A6 | auxiliary deep-supervision heads | 0.9396 | -0.0003 | 7.27 | +0.02 [-0.16, +0.21] | 1.00 | 13.44 |
-| A7 | separate landmark decoder (one shared decoder) | 0.9403 | +0.0004 | 7.14 | -0.21 [-0.45, +0.04] | 1.00 | 13.51 |
-| A8 | D-RAS | 0.9386 | -0.0013 | 6.98 | -0.01 [-0.21, +0.16] | 1.00 | 13.30 |
-| A8b | dynamic D-RAS (static spacing-only modulation) | 0.9405 | +0.0006 | 7.35 | -0.07 [-0.28, +0.14] | 1.00 | 13.35 |
-| *Losses* | | | | | | | |
-| B1 | Wing loss | 0.9399 | 0.0000 | 6.91 | +3.32 [+2.96, +3.68] | <0.001 | 13.44 |
-| B2 | focal and boundary terms (Dice only) | 0.9381 | -0.0018 | 8.24 | +0.07 [-0.11, +0.24] | 1.00 | 13.44 |
-| B3 | domain-classification loss | 0.9383 | -0.0016 | 7.16 | +0.17 [+0.01, +0.33] | 0.26 | 13.44 |
-| B4 | auxiliary loss | 0.9411 | +0.0012 | 7.31 | +0.07 [-0.12, +0.27] | 0.26 | 13.44 |
-| *Training* | | | | | | | |
-| C1 | weight averaging (EMA) | 0.9369 | -0.0030 | 7.53 | -0.03 [-0.21, +0.15] | 1.00 | 13.44 |
-| C2 | flip TTA in validation during training | 0.9395 | -0.0004 | 7.94 | +0.05 [-0.12, +0.21] | 1.00 | 13.44 |
-| C3 | landmark-weight ramp | 0.9409 | +0.0010 | 7.49 | +0.16 [-0.06, +0.38] | 1.00 | 13.44 |
-| C4 | augmentation | 0.8978 | -0.0421 | 22.14 | +0.70 [+0.44, +0.96] | <0.001 | 13.44 |
-| *Training data* | | | | | | | |
-| D1 | IUGC and MF-Video training data | 0.9340 | -0.0059 | 10.11 | +72.63 [+71.89, +73.37] | <0.001 | 13.44 |
-| D2 | IUGC training data | 0.9363 | -0.0036 | 8.31 | +0.83 [+0.61, +1.05] | <0.001 | 13.44 |
-| D3 | MF-Video training data | 0.9329 | -0.0070 | 10.58 | +0.04 [-0.18, +0.25] | 1.00 | 13.44 |
-
-### Every model (supplement)
-
-Every model. Dice and HD95 on the 763 in-split images with masks, HD95 from all mask pixels (the earlier code) and from outlines, each with its rank among 39 models (1 = best), and landmark error on the 37 in-split IUGC 2025 images and on the 501 held-out images. Pixels of the 256×256 grid. A dash means not applicable.
-
-| Model | Group | Dice | HD95 all pixels px | HD95 all pixels rank | HD95 outline px | HD95 outline rank | Landmark error (px) in-split | Landmark error (px) held out |
+| Tag | Removed | Dice (334) | ΔDice | HD95 (px) | Held-out px | Δpx [95% CI] | Holm p | Params (M) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| DescentNet | Testbed | 0.9594 | 1.65 | 15 | 7.39 | 25 | 3.34 | 6.26 |
-| U-Net | Segmentation | 0.9574 | 1.88 | 28 | 7.12 | 11 | - | - |
-| Attention U-Net | Segmentation | 0.9567 | 2.17 | 35 | 7.29 | 19 | - | - |
-| nnU-Net-style U-Net | Segmentation | 0.9586 | 1.72 | 18 | 6.97 | 6 | - | - |
-| TransUNet-style | Segmentation | 0.9587 | 1.56 | 9 | 7.04 | 9 | - | - |
-| Swin-Unet-style | Segmentation | 0.9541 | 1.40 | 2 | 7.38 | 24 | - | - |
-| Swin UNETR-style | Segmentation | 0.9567 | 1.35 | 1 | 7.14 | 13 | - | - |
-| SegFormer-B0 | Segmentation | 0.9527 | 1.46 | 4 | 7.37 | 23 | - | - |
-| UCTransNet-style | Segmentation | 0.9578 | 1.94 | 30 | 7.29 | 20 | - | - |
-| VM-UNet-style | Segmentation | 0.9579 | 1.70 | 17 | 6.78 | 2 | - | - |
-| H-vmunet-style | Segmentation | 0.9586 | 1.42 | 3 | 7.06 | 10 | - | - |
-| MC-SSM-style | Segmentation | 0.9092 | 4.66 | 38 | 14.19 | 38 | - | - |
-| SegFormer-B2 + boundary | Segmentation | 0.9554 | 1.50 | 6 | 7.20 | 17 | - | - |
-| DANN | Joint | 0.9582 | 1.97 | 32 | 7.18 | 16 | 3.70 | 6.71 |
-| DTNet-style | Joint | 0.9487 | 1.82 | 24 | 9.07 | 35 | 4.38 | 6.61 |
-| SkullEngine-style | Joint | 0.9503 | 2.10 | 34 | 8.00 | 31 | 4.73 | 7.93 |
-| Hard-sharing multi-task | Joint | 0.9575 | 1.98 | 33 | 7.14 | 12 | 4.45 | 7.74 |
-| Swin multi-task | Joint | 0.9454 | 1.55 | 8 | 8.29 | 33 | 5.73 | 8.60 |
-| HRNet-style | Landmark | - | - | - | - | - | 4.36 | 7.70 |
-| SimCC-style | Landmark | - | - | - | - | - | 4.34 | 7.88 |
-| TokenPose-style | Landmark | - | - | - | - | - | 4.34 | 8.12 |
-| ViTPose-style | Landmark | - | - | - | - | - | 8.24 | 13.63 |
-| PHD-Net-style | Landmark | - | - | - | - | - | 3.37 | 6.64 |
-| Separable U-Net + prior | Landmark | - | - | - | - | - | 7.54 | 12.15 |
-| U-Net heatmap regression | Landmark | - | - | - | - | - | 4.83 | 7.93 |
-| A1 (no CDFR or its domain loss) | Ablation | 0.9596 | 1.94 | 31 | 7.04 | 8 | 3.15 | 6.32 |
-| A2 (no DPAF or decoder Mamba) | Ablation | 0.9595 | 1.52 | 7 | 6.97 | 5 | 3.52 | 6.18 |
-| A3 (one-direction scan everywhere) | Ablation | 0.9606 | 1.47 | 5 | 6.70 | 1 | 3.57 | 6.30 |
-| A3b (four-direction scan everywhere) | Ablation | 0.9597 | 1.62 | 13 | 7.60 | 29 | 3.46 | 6.16 |
-| A4 (no Mamba, D-RAS, CDFR or DPAF) | Ablation | 0.9583 | 1.84 | 25 | 6.90 | 3 | 2.97 | 6.24 |
-| A5 (no squeeze-and-excitation) | Ablation | 0.9591 | 1.70 | 16 | 7.55 | 28 | 3.33 | 6.42 |
-| A6 (no auxiliary heads) | Ablation | 0.9593 | 1.76 | 20 | 7.27 | 18 | 3.25 | 6.28 |
-| A7 (one shared decoder) | Ablation | 0.9590 | 1.58 | 10 | 7.14 | 14 | 3.01 | 6.05 |
-| A8 (no D-RAS) | Ablation | 0.9582 | 1.87 | 27 | 6.98 | 7 | 3.31 | 6.25 |
-| A8b (static RAS, spacing only) | Ablation | 0.9594 | 1.63 | 14 | 7.35 | 22 | 3.04 | 6.19 |
-| B1 (no Wing loss) | Ablation | 0.9577 | 1.81 | 22 | 6.91 | 4 | 6.79 | 9.58 |
-| B2 (Dice-only mask loss) | Ablation | 0.9582 | 1.85 | 26 | 8.24 | 32 | 3.33 | 6.33 |
-| B3 (no domain-classification loss) | Ablation | 0.9586 | 1.78 | 21 | 7.16 | 15 | 3.19 | 6.43 |
-| B4 (no auxiliary mask loss) | Ablation | 0.9601 | 1.58 | 11 | 7.31 | 21 | 3.46 | 6.33 |
-| C1 (no weight averaging (EMA)) | Ablation | 0.9585 | 1.82 | 23 | 7.53 | 27 | 3.27 | 6.23 |
-| C2 (flip TTA in validation during training) | Ablation | 0.9591 | 1.59 | 12 | 7.94 | 30 | 3.31 | 6.31 |
-| C3 (no landmark-weight ramp) | Ablation | 0.9598 | 1.73 | 19 | 7.49 | 26 | 3.43 | 6.42 |
-| C4 (no augmentation) | Ablation | 0.9043 | 10.27 | 39 | 22.14 | 39 | 2.56 | 6.96 |
-| D1 (train on PSFHS and JNU-IFM only) | Ablation | 0.9376 | 2.35 | 36 | 10.11 | 36 | 75.65 | 78.89 |
-| D2 (train without IUGC) | Ablation | 0.9553 | 1.92 | 29 | 8.31 | 34 | 4.55 | 7.09 |
-| D3 (train without MF-Video) | Ablation | 0.9363 | 2.48 | 37 | 10.58 | 37 | 5.59 | 6.30 |
+|  | nothing (DescentNet) | 0.9399 ± 0.0423 | - | 7.39 ± 11.21 | 6.26 ± 3.77 | - | - | 13.44 |
+| *Architecture* | | | | | | | | |
+| A1 | CDFR and its domain loss | 0.9374 ± 0.0456 | -0.0025 | 7.04 ± 11.10 | 6.32 ± 3.87 | +0.06 [-0.11, +0.23] | 1.00 | 13.33 |
+| A2 | DPAF and Mamba in the mask decoder (plain concatenation) | 0.9412 ± 0.0421 | +0.0013 | 6.97 ± 10.57 | 6.18 ± 3.31 | -0.08 [-0.28, +0.10] | 1.00 | 12.01 |
+| A3 | four-direction scans (one direction everywhere) | 0.9420 ± 0.0407 | +0.0021 | 6.70 ± 10.33 | 6.30 ± 3.75 | +0.04 [-0.10, +0.19] | 1.00 | 12.99 |
+| A3b | two-stage scan design (four directions in every stage) | 0.9409 ± 0.0414 | +0.0010 | 7.60 ± 11.59 | 6.16 ± 3.35 | -0.10 [-0.29, +0.09] | 1.00 | 16.78 |
+| A4 | all Mamba blocks, D-RAS, CDFR and DPAF (fully convolutional) | 0.9358 ± 0.0487 | -0.0041 | 6.90 ± 10.65 | 6.24 ± 3.17 | -0.02 [-0.21, +0.15] | 0.94 | 13.12 |
+| A5 | squeeze-and-excitation in the encoder, dynamic D-RAS (static kept) | 0.9392 ± 0.0450 | -0.0007 | 7.55 ± 11.40 | 6.42 ± 3.87 | +0.16 [-0.05, +0.38] | 1.00 | 13.30 |
+| A6 | auxiliary deep-supervision heads | 0.9396 ± 0.0452 | -0.0003 | 7.27 ± 11.17 | 6.28 ± 3.77 | +0.02 [-0.16, +0.20] | 1.00 | 13.44 |
+| A7 | separate landmark decoder (one shared decoder) | 0.9403 ± 0.0404 | +0.0004 | 7.14 ± 10.56 | 6.05 ± 3.71 | -0.21 [-0.45, +0.05] | 1.00 | 13.51 |
+| A8 | D-RAS | 0.9386 ± 0.0441 | -0.0013 | 6.98 ± 10.39 | 6.25 ± 3.44 | -0.01 [-0.20, +0.16] | 1.00 | 13.30 |
+| A8b | dynamic D-RAS (static spacing-only modulation) | 0.9405 ± 0.0454 | +0.0006 | 7.35 ± 11.37 | 6.19 ± 3.39 | -0.07 [-0.28, +0.14] | 1.00 | 13.35 |
+| *Losses* | | | | | | | | |
+| B1 | Wing loss | 0.9399 ± 0.0424 | 0.0000 | 6.91 ± 10.40 | 9.58 ± 5.10 | +3.32 [+2.97, +3.69] | <0.001 | 13.44 |
+| B2 | focal and boundary terms (Dice only) | 0.9381 ± 0.0437 | -0.0018 | 8.24 ± 12.31 | 6.33 ± 3.66 | +0.07 [-0.10, +0.24] | 1.00 | 13.44 |
+| B3 | domain-classification loss | 0.9383 ± 0.0434 | -0.0016 | 7.16 ± 10.77 | 6.43 ± 3.91 | +0.17 [+0.01, +0.34] | 0.26 | 13.44 |
+| B4 | auxiliary loss | 0.9411 ± 0.0404 | +0.0012 | 7.31 ± 11.12 | 6.33 ± 3.71 | +0.07 [-0.12, +0.25] | 0.26 | 13.44 |
+| *Training* | | | | | | | | |
+| C1 | weight averaging (EMA) | 0.9369 ± 0.0482 | -0.0030 | 7.53 ± 11.40 | 6.23 ± 3.45 | -0.03 [-0.21, +0.15] | 1.00 | 13.44 |
+| C2 | nothing (repeat run with the same seed) | 0.9395 ± 0.0434 | -0.0004 | 7.94 ± 11.99 | 6.31 ± 3.63 | +0.05 [-0.11, +0.22] | 1.00 | 13.44 |
+| C3 | landmark-weight ramp | 0.9409 ± 0.0427 | +0.0010 | 7.49 ± 11.38 | 6.42 ± 4.02 | +0.16 [-0.06, +0.38] | 1.00 | 13.44 |
+| C4 | augmentation | 0.8978 ± 0.0823 | -0.0421 | 22.14 ± 26.02 | 6.96 ± 3.32 | +0.70 [+0.45, +0.96] | <0.001 | 13.44 |
+| *Training data* | | | | | | | | |
+| D1 | IUGC and MF-Video training data | 0.9340 ± 0.0447 | -0.0059 | 10.11 ± 11.48 | 78.89 ± 7.22 | +72.63 [+71.90, +73.38] | <0.001 | 13.44 |
+| D2 | IUGC training data | 0.9363 ± 0.0462 | -0.0036 | 8.31 ± 11.95 | 7.09 ± 3.89 | +0.83 [+0.61, +1.05] | <0.001 | 13.44 |
+| D3 | MF-Video training data | 0.9329 ± 0.0448 | -0.0070 | 10.58 ± 11.61 | 6.30 ± 3.68 | +0.04 [-0.18, +0.25] | 1.00 | 13.44 |
 
-### Cost (supplement)
+### Every model (Table S14)
 
-Cost of all models, measured as in Table V of the main paper (CPU latency as the median of 10 batch-1 passes after 2 warm-up passes, 2-vCPU Xeon at 2.3 GHz, plain PyTorch Mamba scan). Ablations B1 to D3 change only the loss, the training or the data, so they share the architecture and cost of DescentNet and are not listed. Timing the same architecture 12 times gave 5808 to 6609 ms, so CPU latencies differ by chance by up to 14%.
+Every model. Dice on the 763 in-split images with masks and on the 334 of them without a duplicate in training. HD95 from all mask pixels (the earlier code) and from outlines, each with its rank among the 39 mask models (1 = best). Landmark error on the 37 in-split IUGC 2025 images and on the 501 held-out images. Mean ± SD in pixels of the 256 x 256 grid. A dash means not applicable.
 
-| Model | Params (M) | GMACs | CPU ms |
+| Model | Group | Dice, all (763) | Dice, clean (334) | HD95 all pixels | Rank | HD95 outline | Rank | Error px, in-split (37) | Error px, held out (501) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DescentNet | Test network | 0.9594 ± 0.0386 | 0.9399 ± 0.0423 | 1.65 ± 4.69 | 15 | 7.39 ± 11.21 | 25 | 3.34 ± 3.16 | 6.26 ± 3.77 |
+| U-Net | Segmentation | 0.9574 ± 0.0438 | 0.9369 ± 0.0513 | 1.88 ± 5.58 | 28 | 7.12 ± 10.88 | 11 | - | - |
+| Attention U-Net | Segmentation | 0.9567 ± 0.0438 | 0.9360 ± 0.0521 | 2.17 ± 6.12 | 35 | 7.29 ± 11.07 | 19 | - | - |
+| nnU-Net-style U-Net | Segmentation | 0.9586 ± 0.0378 | 0.9399 ± 0.0425 | 1.72 ± 5.00 | 18 | 6.97 ± 10.59 | 6 | - | - |
+| TransUNet-style | Segmentation | 0.9587 ± 0.0380 | 0.9397 ± 0.0430 | 1.56 ± 4.68 | 9 | 7.04 ± 10.73 | 9 | - | - |
+| Swin-Unet-style | Segmentation | 0.9541 ± 0.0391 | 0.9334 ± 0.0415 | 1.40 ± 3.59 | 2 | 7.38 ± 10.53 | 24 | - | - |
+| Swin UNETR-style | Segmentation | 0.9567 ± 0.0372 | 0.9376 ± 0.0399 | 1.35 ± 3.96 | 1 | 7.14 ± 10.28 | 13 | - | - |
+| SegFormer-B0 | Segmentation | 0.9527 ± 0.0398 | 0.9357 ± 0.0485 | 1.46 ± 4.65 | 4 | 7.37 ± 10.46 | 23 | - | - |
+| UCTransNet-style | Segmentation | 0.9578 ± 0.0432 | 0.9373 ± 0.0500 | 1.94 ± 5.46 | 30 | 7.29 ± 11.18 | 20 | - | - |
+| VM-UNet-style | Segmentation | 0.9579 ± 0.0377 | 0.9381 ± 0.0397 | 1.70 ± 4.91 | 17 | 6.78 ± 10.33 | 2 | - | - |
+| H-vmunet-style | Segmentation | 0.9586 ± 0.0372 | 0.9403 ± 0.0398 | 1.42 ± 4.30 | 3 | 7.06 ± 10.42 | 10 | - | - |
+| MC-SSM-style | Segmentation | 0.9092 ± 0.0650 | 0.8794 ± 0.0804 | 4.66 ± 9.22 | 38 | 14.19 ± 16.57 | 38 | - | - |
+| SegFormer-B2 + boundary | Segmentation | 0.9554 ± 0.0460 | 0.9365 ± 0.0575 | 1.50 ± 4.83 | 6 | 7.20 ± 10.71 | 17 | - | - |
+| DANN | Joint | 0.9582 ± 0.0455 | 0.9360 ± 0.0525 | 1.97 ± 5.51 | 32 | 7.18 ± 11.12 | 16 | 3.70 ± 2.85 | 6.71 ± 3.29 |
+| DTNet-style | Joint | 0.9487 ± 0.0375 | 0.9302 ± 0.0431 | 1.82 ± 4.84 | 24 | 9.07 ± 11.63 | 35 | 4.38 ± 3.26 | 6.61 ± 3.20 |
+| SkullEngine-style | Joint | 0.9503 ± 0.0429 | 0.9309 ± 0.0534 | 2.10 ± 5.85 | 34 | 8.00 ± 10.93 | 31 | 4.73 ± 3.78 | 7.93 ± 4.05 |
+| Hard-sharing multi-task | Joint | 0.9575 ± 0.0432 | 0.9358 ± 0.0498 | 1.98 ± 5.75 | 33 | 7.14 ± 10.91 | 12 | 4.45 ± 3.81 | 7.74 ± 4.08 |
+| Swin multi-task | Joint | 0.9454 ± 0.0365 | 0.9285 ± 0.0411 | 1.55 ± 3.88 | 8 | 8.29 ± 9.83 | 33 | 5.73 ± 4.43 | 8.60 ± 4.51 |
+| HRNet-style | Landmark | - | - | - | - | - | - | 4.36 ± 3.92 | 7.70 ± 4.78 |
+| SimCC-style | Landmark | - | - | - | - | - | - | 4.34 ± 4.35 | 7.88 ± 4.07 |
+| TokenPose-style | Landmark | - | - | - | - | - | - | 4.34 ± 3.84 | 8.12 ± 3.69 |
+| ViTPose-style | Landmark | - | - | - | - | - | - | 8.24 ± 6.14 | 13.63 ± 7.72 |
+| PHD-Net-style | Landmark | - | - | - | - | - | - | 3.37 ± 3.09 | 6.64 ± 3.88 |
+| Separable U-Net + prior | Landmark | - | - | - | - | - | - | 7.54 ± 4.80 | 12.15 ± 6.53 |
+| U-Net heatmap regression | Landmark | - | - | - | - | - | - | 4.83 ± 3.84 | 7.93 ± 4.63 |
+| A1 (no CDFR or its domain loss) | Ablation | 0.9596 ± 0.0419 | 0.9374 ± 0.0456 | 1.94 ± 5.42 | 31 | 7.04 ± 11.10 | 8 | 3.15 ± 2.85 | 6.32 ± 3.87 |
+| A2 (no DPAF or mask-decoder Mamba) | Ablation | 0.9595 ± 0.0375 | 0.9412 ± 0.0421 | 1.52 ± 4.65 | 7 | 6.97 ± 10.57 | 5 | 3.52 ± 3.40 | 6.18 ± 3.31 |
+| A3 (one-direction scan everywhere) | Ablation | 0.9606 ± 0.0376 | 0.9420 ± 0.0407 | 1.47 ± 4.52 | 5 | 6.70 ± 10.33 | 1 | 3.57 ± 3.42 | 6.30 ± 3.75 |
+| A3b (four-direction scan everywhere) | Ablation | 0.9597 ± 0.0380 | 0.9409 ± 0.0414 | 1.62 ± 4.78 | 13 | 7.60 ± 11.59 | 29 | 3.46 ± 3.25 | 6.16 ± 3.35 |
+| A4 (no Mamba, D-RAS, CDFR or DPAF) | Ablation | 0.9583 ± 0.0433 | 0.9358 ± 0.0487 | 1.84 ± 5.21 | 25 | 6.90 ± 10.65 | 3 | 2.97 ± 3.35 | 6.24 ± 3.17 |
+| A5 (no squeeze-and-excitation, static D-RAS) | Ablation | 0.9591 ± 0.0404 | 0.9392 ± 0.0450 | 1.70 ± 4.78 | 16 | 7.55 ± 11.40 | 28 | 3.33 ± 2.97 | 6.42 ± 3.87 |
+| A6 (no auxiliary heads) | Ablation | 0.9593 ± 0.0400 | 0.9396 ± 0.0452 | 1.76 ± 5.22 | 20 | 7.27 ± 11.17 | 18 | 3.25 ± 3.08 | 6.28 ± 3.77 |
+| A7 (one shared decoder) | Ablation | 0.9590 ± 0.0360 | 0.9403 ± 0.0404 | 1.58 ± 4.81 | 10 | 7.14 ± 10.56 | 14 | 3.01 ± 3.33 | 6.05 ± 3.71 |
+| A8 (no D-RAS) | Ablation | 0.9582 ± 0.0400 | 0.9386 ± 0.0441 | 1.87 ± 5.22 | 27 | 6.98 ± 10.39 | 7 | 3.31 ± 3.03 | 6.25 ± 3.44 |
+| A8b (static RAS, spacing only) | Ablation | 0.9594 ± 0.0401 | 0.9405 ± 0.0454 | 1.63 ± 4.97 | 14 | 7.35 ± 11.37 | 22 | 3.04 ± 2.76 | 6.19 ± 3.39 |
+| B1 (no Wing loss) | Ablation | 0.9577 ± 0.0369 | 0.9399 ± 0.0424 | 1.81 ± 5.41 | 22 | 6.91 ± 10.40 | 4 | 6.79 ± 3.56 | 9.58 ± 5.10 |
+| B2 (Dice-only mask loss) | Ablation | 0.9582 ± 0.0388 | 0.9381 ± 0.0437 | 1.85 ± 5.13 | 26 | 8.24 ± 12.31 | 32 | 3.33 ± 3.29 | 6.33 ± 3.66 |
+| B3 (no domain-classification loss) | Ablation | 0.9586 ± 0.0393 | 0.9383 ± 0.0434 | 1.78 ± 5.08 | 21 | 7.16 ± 10.77 | 15 | 3.19 ± 2.89 | 6.43 ± 3.91 |
+| B4 (no auxiliary mask loss) | Ablation | 0.9601 ± 0.0372 | 0.9411 ± 0.0404 | 1.58 ± 4.73 | 11 | 7.31 ± 11.12 | 21 | 3.46 ± 3.13 | 6.33 ± 3.71 |
+| C1 (no weight averaging (EMA)) | Ablation | 0.9585 ± 0.0419 | 0.9369 ± 0.0482 | 1.82 ± 5.12 | 23 | 7.53 ± 11.40 | 27 | 3.27 ± 3.19 | 6.23 ± 3.45 |
+| C2 (repeat run of DescentNet) | Ablation | 0.9591 ± 0.0390 | 0.9395 ± 0.0434 | 1.59 ± 4.73 | 12 | 7.94 ± 11.99 | 30 | 3.31 ± 2.93 | 6.31 ± 3.63 |
+| C3 (no landmark-weight ramp) | Ablation | 0.9598 ± 0.0385 | 0.9409 ± 0.0427 | 1.73 ± 5.13 | 19 | 7.49 ± 11.38 | 26 | 3.43 ± 3.35 | 6.42 ± 4.02 |
+| C4 (no augmentation) | Ablation | 0.9043 ± 0.0816 | 0.8978 ± 0.0823 | 10.27 ± 19.57 | 39 | 22.14 ± 26.02 | 39 | 2.56 ± 3.88 | 6.96 ± 3.32 |
+| D1 (train on PSFHS and JNU-IFM only) | Ablation | 0.9376 ± 0.0356 | 0.9340 ± 0.0447 | 2.35 ± 5.35 | 36 | 10.11 ± 11.48 | 36 | 75.65 ± 7.54 | 78.89 ± 7.22 |
+| D2 (train without IUGC) | Ablation | 0.9553 ± 0.0395 | 0.9363 ± 0.0462 | 1.92 ± 5.36 | 29 | 8.31 ± 11.95 | 34 | 4.55 ± 2.95 | 7.09 ± 3.89 |
+| D3 (train without MF-Video) | Ablation | 0.9363 ± 0.0366 | 0.9329 ± 0.0448 | 2.48 ± 5.34 | 37 | 10.58 ± 11.61 | 37 | 5.59 ± 3.02 | 6.30 ± 3.68 |
+
+### Cost (Table S11)
+
+Cost of all architectures. GMACs are counted with fvcore at 256 x 256 and leave out the selective scan inside each Mamba block. CPU time is the median of 10 batch-1 passes after 2 warm-up passes on a 2-vCPU Xeon at 2.3 GHz with the plain PyTorch Mamba scan. Ablations B1 to D3 change only the loss, the training or the data, so they share the architecture and cost of DescentNet and are not listed. Timing the same architecture 12 times gave 5,808 to 6,609 ms, so CPU times differ by chance by up to 14%.
+
+| Model | Params (M) | GMACs | CPU (ms) |
 |---|---:|---:|---:|
 | DescentNet (test network) | 13.44 | 18.14 | 6609 |
 | A1 | 13.33 | 18.14 | 6433 |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Compare the two training protocols on the same independent test images, from the scores of the Kaggle runs.
+"""Compare the two training protocols on the same test images, from the scores of the Kaggle runs.
 
     python scripts/compare_protocols.py --results /path/to/results_zips --out protocol_comparison
 
@@ -10,9 +10,9 @@ from release/runs/ unless E2 scored them again on Kaggle, and count as seeds of 
 per image is stored only for DescentNet and A4 (seed 42).
 
 The common test images (from release/overlap/twins_exact.csv and release/split/benchmark_split.csv):
-  masks_independent      156 images with masks that are in the test split of the benchmark and have no near-copy
-                         (r >= 0.99) among the training images of the paper's split, so neither protocol trained on them
-  masks_independent_r095 the 107 of them without even a looser match (r >= 0.95)
+  masks_independent      156 images with masks that are in the test split of the benchmark and have no duplicate
+                         (r >= 0.99) among the training images of the paper's split (the common masks of the paper)
+  masks_independent_r095 the 107 of them without a near-copy there either (r >= 0.95)
   landmarks_heldout      the 501 IUGC 2025 test images; 388 of them were unlabelled training images of the paper's split
   landmarks_never_seen   the 113 of them that were not
   paper_test_masks       the 763 test images of the paper's split with masks (the in-split test the paper reported),

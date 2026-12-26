@@ -219,7 +219,7 @@ def report(top, sources):
             sizes = ', '.join('%s (%d)' % (fmt(k), v) for k, v in src.png_sizes.most_common(6))
             lines.append('- PNG: %d files, %d headers read; sizes (width x height): %s' % (
                 src.png_total, src.png_read, sizes or 'none readable'))
-            lines.append('  - PNG files carry no physical pixel spacing for ultrasound')
+            lines.append('  - PNG files give no pixel size in mm for the ultrasound image')
         for note in src.notes[:10]:
             lines.append('- note: %s' % note)
         if len(src.notes) > 10:

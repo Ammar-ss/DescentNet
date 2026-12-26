@@ -8,7 +8,7 @@ Code, a de-duplicated split and per-image results for the paper **Effects of Sha
 <img src="assets/teaser.png" width="860" alt="Five line charts, one line per network, with each evaluation problem on the left and without it on the right. Shared images, the training split, the landmark order, the Hausdorff code and stale BatchNorm statistics each moved scores by more than the gap between the two best networks">
 </p>
 
-The angle of progression (AoP) on transperineal ultrasound tracks the descent of the fetal head during labour. Deep learning methods for it are compared on four public datasets, PSFHS, JNU-IFM, MF-Video and IUGC 2025. These datasets share many images and store the same landmarks in different orders. No published method whose full text we could read searched for images shared between them. Each line in the figure is one network, scored with a problem (left) and without it (right). "Change" is how far the scores moved and "gap" is the difference between the two best of 25 networks.
+The angle of progression (AoP) on transperineal ultrasound tracks the descent of the fetal head during labour. Deep learning methods for it are compared on four public datasets, PSFHS, JNU-IFM, MF-Video and IUGC 2025. These datasets share many images and store the same landmarks in different orders. None of the 20 published methods that we could read in full describes a search for shared images. Each line in the figure is one network, scored with a problem (left) and without it (right). "Change" is how far the scores moved and "gap" is the difference between the two best of 25 networks.
 
 This repository holds everything needed to repeat the paper except the images, which stay with their providers. A script downloads them. The rest is here: the code of the 25 compared networks and the 21 ablations, the settings of all 162 training runs, the scripts of the audit, the de-duplicated split, the scores of every model on every test image, and the code of every table and graph.
 
@@ -20,10 +20,10 @@ This one command needs no images and no GPU. It rebuilds the tables and graphs f
 
 ## What we found
 
-- When each dataset was split separately, 53.1% of our test images had a near-identical duplicate in training, and all 39 segmentation models scored higher on them. Networks trained on that split also scored higher on the same test images than networks trained on the de-duplicated split, in all 39 pairs of runs with the same seed.
-- One release lists the two ends of the pubic symphysis in the opposite order. For models without a dataset input, reading the files as stored raised the landmark error from 5.7 to 30.6 pixels.
+- Our earlier split kept the frames of a video together wherever a dataset names its videos. Even so, 53.1% of its test images had a near-identical duplicate in training, almost always in another dataset, and all 39 segmentation models scored higher on them. Networks trained on that split also scored higher on the same test images than networks trained on the de-duplicated split, in all 39 pairs of runs with the same seed.
+- IUGC 2025 lists the two ends of the pubic symphysis in the opposite order to MF-Video, even on the 345 labelled images that both contain. For models that are not told the dataset of an image, reading the files as stored raised the landmark error from 5.7 to 30.6 pixels.
 - The code behind the Hausdorff distance and stale statistics in averaged weights each changed the results by more than the gap between the two best models, and a merged mask can hide a missed symphysis.
-- DescentNet is the test network of this audit and not a new method. It is a plain convolutional network (ablation A4) with four recent design components added, so that each can be removed and tested. Without MF-Video, the release that holds most duplicates of the JNU-IFM test images, its Dice fell from 0.982 to 0.941 on the images with a duplicate there and from 0.931 to 0.921 on those without one. On the held-out images A4 located the landmarks within 0.16 pixels of the full DescentNet on average over three runs. Most of the tolerance to a change of image scale came from scale augmentation. It removed 55 to 97% of the AoP error that zooms of 0.6 to 1.35 added to A4, over all three runs. The components gave a smaller gain that did not hold in every run.
+- DescentNet is the test network of this audit and not a new method. It is a plain convolutional network (ablation A4) with four recent design components added, so that each can be removed and tested. Without MF-Video, the release that holds most duplicates of the JNU-IFM test images, its Dice fell from 0.982 to 0.941 on the images with a duplicate there and from 0.931 to 0.921 on those without one. On the held-out images the landmark error of A4 was 0.16 pixels higher than that of the full DescentNet, averaged over three runs of each. Most of the tolerance to a change of image scale came from scale augmentation. It removed 55 to 97% of the AoP error that zooms of 0.6 to 1.35 added to A4, in each of three runs. The components gave a smaller gain that did not hold in every run.
 - All 27 training runs that we checked underestimated wide angles, by 4.2 to 11.2 degrees in the widest third of the test images, where the AoP guides decisions about delivery.
 
 <p align="center">
@@ -148,7 +148,7 @@ Every test label of the split is public, so these rules are the only guard.
 1. Fit on train, choose settings on val, and score test once at the end. Do not merge val into train and retrain.
 2. Do not train on a test image or on its copy in another release. If you use the unlabelled IUGC 2025 pool, drop the 4,327 images in `unlabelled_pool_near_copies_of_test.csv`.
 3. Read the landmarks in the order of [`LANDMARK_CONVENTION.md`](release/LANDMARK_CONVENTION.md).
-4. Report distances in pixels of a stated image size. No release gives a physical pixel spacing.
+4. Report distances in pixels of a stated image size. No release gives a pixel size that is valid for all of its images.
 5. Report HD95 on mask outlines and say how merged masks were scored. The [ten checks](docs/BENCHMARK.md#ten-checks-for-studies-on-these-datasets) of the paper list the rest.
 
 Any model of this repository trains and evaluates on the split with one setting, `split: benchmark` in [`configs/config.yaml`](configs/config.yaml) or `DN_SPLIT=benchmark`. Results then go to `runs_benchmark/`.
@@ -163,7 +163,7 @@ For your own model, write its predictions as a CSV of points on the 256 x 256 gr
 python scripts/score_benchmark.py --landmarks my_points.csv --masks my_masks/ --out my_scores/
 ```
 
-Eight networks were trained on both splits with seeds 42, 1 and 2, and A4 with scale augmentation on the de-duplicated split, with the notebooks in `kaggle/` ([docs/KAGGLE.md](docs/KAGGLE.md)). Every run was scored on images common to both splits, the 501 held-out IUGC 2025 test images and the 156 test images with masks that have no duplicate in the earlier training set. Trained on the de-duplicated split, the networks scored 0.016 to 0.025 lower Dice and 1.3 to 2.5 pixels higher landmark error on these images, and a same-size control showed that the smaller training set does not explain it (Finding 2 of the paper). Every table of the paper reports one run per network, the one with seed 42. The per-image scores of the 45 new runs are in `release/retraining/`. The first command rebuilds the tables of the paper from them and lists every run by itself, and the second gives means over the seeds:
+Eight networks were trained on both splits with seeds 42, 1 and 2, and A4 with scale augmentation on the de-duplicated split, with the notebooks in `kaggle/` ([docs/KAGGLE.md](docs/KAGGLE.md)). Every run was scored on images common to both splits, the 501 held-out IUGC 2025 test images and the 156 test images with masks that have no duplicate in the earlier training set. Trained on the de-duplicated split, the networks scored 0.016 to 0.025 lower Dice and 1.27 to 2.46 pixels higher landmark error on these images, and a control with a similar number of training images showed that the smaller training set does not explain it (Finding 2 of the paper). Every table of the paper reports one run per network, the one with seed 42. The per-image scores of the 45 new runs are in `release/retraining/`. The first command rebuilds the tables of the paper from them and lists every run by itself, and the second gives means over the seeds:
 
 ```bash
 python -I analysis/single_run.py . release/retraining single_run
@@ -177,6 +177,7 @@ Landmark error, share of points within 4 pixels and AoP error on the 501 held-ou
 | Method | Error (px) | Within 4 px | AoP error (°) | Params (M) | GMACs |
 |---|---:|---:|---:|---:|---:|
 | DescentNet (test network) | 6.26 | 0.446 | 5.11 | 13.44 | 18.14 |
+| A4 (plain convolutional) | 6.24 | 0.426 | 4.79 | 13.12 | 16.52 |
 | DANN | 6.71 | 0.346 | - | 47.91 | 25.79 |
 | DTNet-style | 6.61 | 0.399 | 4.97 | 26.51 | 98.70 |
 | SkullEngine-style | 7.93 | 0.244 | - | 15.18 | 30.91 |
@@ -194,7 +195,7 @@ GMACs are counted with fvcore at 256 x 256 and leave out the selective scan insi
 
 ## Trained weights
 
-The weights are on the [Releases](../../releases) page, under CC BY-NC 4.0 like the data they were trained on. This command downloads the four networks that the paper analyses in detail (DescentNet, A4, DTNet-style and PHD-Net-style, training seed 42, 273 MB) and puts them where the scripts look for them.
+The weights are on the [Releases](../../releases) page, under CC BY-NC 4.0, because IUGC 2025, one of the releases they were trained on, has this licence. This command downloads the four networks that the paper analyses in detail (DescentNet, A4, DTNet-style and PHD-Net-style, training seed 42, 273 MB) and puts them where the scripts look for them.
 
 ```bash
 python3 scripts/weights.py get
@@ -273,11 +274,11 @@ python3 reproduce.py --all --gpus 0,1
 
 - A "twin" in the code and file names is what the paper calls a duplicate, a pair of images with r >= 0.99.
 - Three patients of JNU-IFM have images in both the training and the test part of the de-duplicated split. `release/split/test_same_patient.csv` lists their 321 test images, for scores without them.
-- The search for duplicates behind the split correlates aligned 64 x 64 thumbnails. A second search with crops of up to 5% per side, shifts of up to 3% and mirroring undone found five more test images with a near-copy and no further duplicate (`release/altered_copies/`). Larger crops and rotations were not searched. PSFHS has no patient identifiers, so frames of one patient below the threshold may sit on both sides of the split.
+- The search for duplicates behind the split correlates aligned 64 x 64 thumbnails. A second search with crops of up to 5% per side, shifts of up to 3% and mirroring undone found five more test images with a near-copy and no further duplicate (`release/altered_copies/`). Larger crops and rotations were not searched. Only JNU-IFM identifies its patients, so images of one patient of another release may sit on both sides of the split when they lie below the threshold.
 - Most networks were trained once, on the split made before the audit. Eight networks, and A4 with scale augmentation, were also trained three times each on the de-duplicated split.
 - The baselines are re-implementations trained without pretraining. [docs/OFFICIAL_CODE.md](docs/OFFICIAL_CODE.md) compares each one with its authors' public code. The suffix "-style" marks networks that keep the central idea of a method but are smaller or built differently.
 - 388 of the 501 held-out IUGC 2025 test images entered that earlier training split without labels. The held-out set is independent of training in its labels but not in its pixels.
-- No release states a physical pixel spacing, so no result here is in millimetres. Columns named `_mm` in the stored results multiply pixels by an assumed spacing.
+- No release gives a pixel size that is valid for all of its images, so no result here is in millimetres. Columns named `_mm` in the stored results multiply pixels by an assumed spacing.
 - This is research code. It is not a medical device and is not meant for clinical use.
 
 ## Licences

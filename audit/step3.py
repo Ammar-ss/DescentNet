@@ -192,7 +192,7 @@ def find_data():
 
 
 def find_cpu_mamba():
-    """folder that holds the kit's plain-PyTorch mamba_ssm package"""
+    """folder of audit/cpu_mamba, the plain PyTorch stand-in for the mamba_ssm package"""
     cands = [os.path.join(KIT, 'cpu_mamba')]
     cands += [os.path.dirname(os.path.dirname(p))
               for p in sorted(glob.glob(os.path.join(KIT, '**', 'mamba_ssm', '__init__.py'), recursive=True))]
@@ -220,7 +220,7 @@ def bootstrap(state):
         say(f'  {key:8s} {path}')
     cm = find_cpu_mamba()
     if cm is None:
-        raise SystemExit(f'the plain-PyTorch mamba_ssm of the kit was not found under {KIT}')
+        raise SystemExit(f'the plain PyTorch stand-in for mamba_ssm (cpu_mamba) was not found under {KIT}')
     sys.path[:0] = [cm, os.path.join(RES, 'src'), os.path.join(RES, 'scripts')]
     warnings.filterwarnings('ignore')
     import mamba_ssm

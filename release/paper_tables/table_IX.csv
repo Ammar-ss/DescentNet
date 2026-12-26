@@ -1,0 +1,15 @@
+Result,Evidence
+[Follows from the files or from fixed predictions],
+1. Shared images,"recording times, identical labels, 39 mask and 33 landmark models, D1 and D3"
+3. Landmark orders,"AoP of each release, 345 shared images, 31 networks trained twice"
+5. Merged masks,"head-only floor from the true masks, 39 networks"
+6. Hausdorff code,same masks of 39 networks scored twice
+[Repeated over training runs],
+2. Training split,"39 of 39 pairs of runs, eight networks"
+7. Wide angles,"27 of 27 runs, five networks"
+"Four components, zoom",three runs of DescentNet and of A4
+[Describes single runs or few recordings],
+4. Pixel-size input,"one network, one run"
+Missed symphyses,"two networks, 29 of 39 misses in one video"
+8. Heatmap reading,"near the peak in 27 runs, from the mask in three"
+Other ablations,one run each

@@ -13,7 +13,7 @@ Each measure gets its thresholds in the same way, from JNU-IFM frames of differe
 days apart): "twin" is the loosest value that no such pair reaches, "near-copy" the loosest value that at most 0.26% of
 the frames reach, the rate of the correlation at r = 0.95.
 
-Writes second_measure.zip next to this script. Send that file.
+Writes summary.csv, insplit_test.csv and dedup_test.csv to --out and packs them as second_measure.zip next to this script.
 """
 import argparse, collections, csv, datetime as dt, glob, os, re, sys, time, zipfile
 import numpy as np

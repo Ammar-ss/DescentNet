@@ -31,7 +31,8 @@ def wing_loss(pred_coords, gt_coords, w=10.0, eps_w=2.0):
 
 def soft_argmax(heatmaps):
     """Differentiable argmax via expectation under softmax distribution.
-    heatmaps: (B, N, H, W) - raw logits or probabilities, both work.
+    heatmaps: (B, N, H, W) - raw logits. Probabilities would pass a second softmax here, which flattens the maps
+    (the earlier error of SimCC-style and TokenPose-style).
     Returns: (B, N, 2) as [x, y] = [col, row] in heatmap pixel units.
     """
     B, N, H, W = heatmaps.shape

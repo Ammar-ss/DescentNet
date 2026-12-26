@@ -1,5 +1,5 @@
 Release,Images,Hospitals and scanners,Size,Labels,Grouping key,Pixel size stated,Earlier test
 PSFHS,"1,358 of 1,124 patients","two, Esaote MyLab and ObEye",256x256,symphysis and head masks,none,none (header placeholder 1x1),127
 JNU-IFM,"6,224 frames from 78 videos of 51 patients","one, Youkey D8",1295x1026,symphysis and head masks,"video, patient","scanner resolution only (""less than 2 mm"")",596
-MF-Video,"2,569, 40 and 300 labelled frames (train, val, test)","three, ObEye, Voluson P8 and Esaote MyLab",512x512,"symphysis and head masks, four landmarks stored as (y,x)",recording time stamp,0.33 and 0.30 mm in different passages,40
-IUGC 2025,"300 labelled and 33,466 unlabelled training images, 100 validation, 501 test","24 centres, the three above and Youkey Q7 among others",512x512,three landmarks,session number,none,94
+MF-Video,"2,575 (2,569 used), 40 and 300 labelled frames (train, val, test)","three, ObEye, Voluson P8 and Esaote MyLab",512x512,"symphysis and head masks, four landmarks stored as (y,x)",recording time stamp,0.33 and 0.30 mm in different passages,40
+IUGC 2025,"300 labelled and 33,466 unlabelled training images, 100 validation, 501 test","24 centres, the three above and Youkey Q7",512x512,three landmarks,batch number in the file name,none,94

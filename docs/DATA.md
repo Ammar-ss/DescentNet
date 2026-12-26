@@ -62,7 +62,7 @@ The first lines of any training or evaluation run print how many images each rel
 
 ## Units
 
-All errors in this repository and in the paper are in pixels of the 256 x 256 grid the models see. No release states a physical pixel spacing (the PSFHS headers hold a placeholder of 1 x 1), so the paper reports pixels. Columns named `_mm` in the stored results multiply pixels by the spacing the code assumes (0.5 mm per pixel, and 1.0 for PSFHS from its headers). They are not physical distances.
+All errors in this repository and in the paper are in pixels of the 256 x 256 grid the models see. No release gives a pixel size that is valid for all of its images. JNU-IFM states only the resolution of the scanner, the PSFHS headers hold a placeholder of 1 x 1, MF-Video gives two values that disagree (0.33 and 0.30 mm per pixel) and IUGC 2025 gives none. The paper therefore reports pixels. Columns named `_mm` in the stored results multiply pixels by the spacing the code assumes (0.5 mm per pixel, and 1.0 for PSFHS from its headers). They are not physical distances.
 
 ## Stated origin of the shared recordings
 

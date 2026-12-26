@@ -18,7 +18,7 @@ Some files keep the ground-truth AoP or landmark coordinates of test images next
 
 ## retraining/
 
-The scores of the 45 runs retrained on Kaggle for Finding 2 of the paper: nine networks on the de-duplicated split (seeds 42, 1 and 2), seven of them on the earlier split (seeds 1 and 2), and the same-size control (U-Net and PHD-Net-style, seeds 1 and 2). One `results_<notebook>.zip` per notebook of `docs/KAGGLE.md`, holding per-image scores (`eval/<job>/per_image.csv`, `per_image_paper_test.csv`, `zoom.csv`, `summary.json`), training logs and `STATUS.md`, without weights or predicted masks. Every table of Section VI-D comes from
+The scores of the 45 runs retrained on Kaggle for Finding 2 of the paper: nine networks on the de-duplicated split (seeds 42, 1 and 2), seven of them on the earlier split (seeds 1 and 2), and the same-size control (U-Net and PHD-Net-style, seeds 1 and 2). One `results_<notebook>.zip` per notebook of `docs/KAGGLE.md`, holding per-image scores (`eval/<job>/per_image.csv`, `per_image_paper_test.csv`, `zoom.csv`, `summary.json`), training logs and `STATUS.md`, without weights or predicted masks. The tables of the paper that compare the two splits (Tables VI, S13, S17 and S28) come from `analysis/single_run.py`, one run per network (see `single_run/` below). This command gives the same comparison averaged over the seeds.
 
 ```
 python scripts/compare_protocols.py --results release/retraining --strict release/split/test_closest_train.csv --out protocol_comparison
@@ -38,7 +38,7 @@ The search for shared images with a perceptual hash and with ResNet-50 features.
 
 ## explain/
 
-From `scripts/explain.py`. `domain_label.csv` has the scores of DescentNet on the 857 in-split test images with the true label, no label, its own predicted label and a wrong one, and `cdfr.csv` how often CDFR recognises the release (Section VI-E of the paper). `sanity.csv` (randomised weights) and `faithfulness.csv` (deletion test) hold the checks of the explanation maps on 40 images (Fig. S10), and `dras.csv` how strongly each D-RAS block changes its features.
+From `scripts/explain.py`. `domain_label.csv` has the scores of DescentNet on the 857 in-split test images with the true label, no label, its own predicted label and a wrong one, and `cdfr.csv` how often CDFR recognises the release (Section VI-E of the paper). `sanity.csv` (randomised weights), `faithfulness.csv` (deletion test) and `pointing.csv` (does the peak of a map lie within 12 pixels of a true landmark, and which share of a mask map lies inside the true mask) hold the checks of the explanation maps on 40 in-split images (Fig. S10 and Section S4.G), and `dras.csv` how strongly each D-RAS block changes its features. The randomisation check that was repeated on 40 held-out images is in `audit_out/step9/`.
 
 ## altered_copies/
 
@@ -102,7 +102,7 @@ What the audit steps wrote (`audit/README.md`), one folder per step. Each folder
 
 ## paper_tables/
 
-The tables of the paper and the supplement as printed, one CSV per table (`table_V.csv`, `table_S13b.csv`). `analysis/paper_tables.py` computes them from the files above and compares every number with these.
+The tables of the paper and the supplement as printed, one CSV per table (`table_V.csv`), with the two halves of Table S13 in `table_S13.csv` and `table_S13b.csv`. `analysis/paper_tables.py` computes the numeric tables from the files above and compares every number with these. Tables I, II, VIII, IX and S9 hold text and counts read from papers and are not computed.
 
 ## patients_and_cutoff/
 
@@ -114,7 +114,7 @@ Smaller checks behind single statements of the paper, all rebuilt from released 
 
 | File | Contents | Script |
 |---|---|---|
-| `untouched_images.csv` | landmark error of DescentNet and the 12 landmark baselines on the 501 held-out images, on the 388 that entered the earlier training part without labels and on the 113 that did not | `analysis/evidence_checks.py` |
+| `untouched_images.csv` | landmark error of DescentNet and the 12 re-implemented landmark networks on the 501 held-out images, on the 388 that entered the earlier training part without labels and on the 113 that did not | `analysis/evidence_checks.py` |
 | `largest_group.csv` | the largest merged group of the de-duplicated split at three thresholds, with the recording groups of the split and with every IUGC 2025 image as a group of its own | `analysis/evidence_checks.py` |
 | `gain_by_release.csv` | Dice of the 39 mask models on in-split images with and without a duplicate, per release | `analysis/evidence_checks.py` |
 | `symphysis_ends.csv` | share of held-out images with a symphysis end more than a quarter of the symphysis length from the truth, per run | `analysis/evidence_checks.py` |
@@ -126,4 +126,4 @@ Smaller checks behind single statements of the paper, all rebuilt from released 
 
 ## single_run/
 
-Output of `analysis/single_run.py`, the source of every table of the paper that compares the two splits. `split_comparison.csv` (Table VI), `every_run.csv`, `angle_every_run.csv` and `zoom_every_run.csv` (each training run by itself), `split_difference_every_seed.csv` (the 39 pairs of runs with the same seed), `dice_gap.csv`, `own_test.csv`, `sessions.csv`, `cutoff_every_seed.csv`, `zoom_pairs.csv`, and `runs_averaged.csv` for the few averages over runs that the text quotes.
+Output of `analysis/single_run.py`, the source of the tables of the paper that compare the two splits. `split_comparison.csv` (Table VI), `every_run.csv`, `angle_every_run.csv` and `zoom_every_run.csv` (each training run by itself), `split_difference_every_seed.csv` (the 39 pairs of runs with the same seed), `dice_gap.csv`, `own_test.csv`, `batches.csv` (the landmark gap on each of the two IUGC 2025 batches of the held-out images), `cutoff_every_seed.csv`, `zoom_pairs.csv`, and `runs_averaged.csv` for the few averages over runs that the text quotes.

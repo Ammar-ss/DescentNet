@@ -108,13 +108,13 @@ A run whose weights are not on the page is trained again by the same command.
 | Finding | Run | Numbers in |
 |---|---|---|
 | **In the datasets** | | |
-| 1. Duplicates in training | `audit/step4.py` (twins), then `analysis/clean_subset.py release/runs/eval/per_image.csv release/overlap/twins_exact.csv out` | `release/overlap/twins_exact.csv` |
+| 1. Every network scores higher on images with a duplicate in training | `audit/step4.py` (twins), then `analysis/clean_subset.py release/runs/eval/per_image.csv release/overlap/twins_exact.csv out` | `release/overlap/twins_exact.csv` |
 | 1, with a whole dataset left out of training | `python3 -I audit/left_out_release.py THUMBS.npz release/split/paper_split.csv OUT.csv` | `release/left_out_release/overlap.csv`, `release/runs/seed42/lodo_*/metrics.json` |
 | 1, copies that were cropped, shifted or mirrored | `python3 audit/altered_copies.py THUMBS.npz release/split OUT DATA` | `release/altered_copies/` |
 | 1, the same search on the 156 common mask images | `python3 -I analysis/altered_copies_common.py . release/retraining OUT.csv` | `release/altered_copies/common_masks.csv` |
 | 2. Networks trained without the duplicates score lower on the same images | `python3 -I analysis/single_run.py . release/retraining OUT` | `release/single_run/`, `release/retraining/` |
 | 3. Mixed landmark orders | `scripts/train_paper.py --groups shipped_order`, `scripts/check_aop.py` | `release/runs_original_landmark_order/`, `figures/plot_data/old_vs_harmonised_labels.csv` |
-| 4. The pixel-spacing input as a dataset tag | `audit/dataset_header_check.py`, `audit/step5.py` (probes), `audit/step8.py` (encoder maps) | `release/audit_out/step5/probes_per_image.csv` |
+| 4. The pixel-spacing input as a dataset identifier | `audit/dataset_header_check.py`, `audit/step5.py` (probes), `audit/step8.py` (encoder maps) | `release/audit_out/step5/probes_per_image.csv` |
 | **In choices that the evaluation leaves open** | | |
 | 5. Merged masks | `audit/step3.py` (masks), `audit/step4.py` (coverage), `audit/step10.py` (part C) | `release/audit_out/step3/mask_values.csv`, `release/audit_out/step4/coverage_per_image.csv`, `release/audit_out/step10/C_mask_thresholds_per_image.csv` |
 | 6. The code behind HD95 | `scripts/hd95_tables.py`, `tests/test_hd95.py` | `release/tables_out/` |
@@ -122,7 +122,7 @@ A run whose weights are not on the page is trained again by the same command.
 | 7, for the networks trained on the de-duplicated split | `python3 -I analysis/agreement_deduplicated.py release/retraining release/outline_reading/per_image.csv OUT.csv` | `release/review_checks/agreement_deduplicated.csv` |
 | 8. How a heatmap is read | `audit/step10.py` (part A), `analysis/step10_stats.py` | `release/audit_out/step10/A_decoders_per_image.csv` |
 | 8, the head point from the predicted mask (Fig. 13) | `audit/tangent_from_mask.py`, `analysis/outline_failures.py`, `figures/make_outline_figure.py` | `release/outline_reading/` |
-| Explanation maps (supplement) | `scripts/explain.py`, `audit/step8.py`, `audit/step9.py` | `release/audit_out/step9/` |
+| Explanation maps (supplement) | `scripts/explain.py`, `audit/step8.py`, `audit/step9.py` | `release/explain/`, `release/audit_out/step9/` |
 
 ## Errors in our own pipeline and the domain label
 
@@ -145,7 +145,7 @@ images and the trained weights.
 | S4 | the correlation on pairs of known origin | `audit/leak_check.py` | `release/audit_out/leak_check/known_pairs.csv` |
 | S5 | crops, shifts and mirroring undone | `audit/altered_copies.py` | `release/altered_copies/summary.csv` |
 | S6 | perceptual hash and ResNet-50 features | `audit/second_measure.py`, `analysis/second_measure_effect.py` | `release/second_measure/summary.csv`, `effect.csv` |
-| S7, S8 | recording times, merged groups | `python3 -I analysis/review_checks.py . release/retraining OUT` | `release/review_checks/times.csv`, `groups.csv`, `largest_group.csv` |
+| S7, S8 | recording times, merged groups | `python3 -I analysis/review_checks.py . release/retraining OUT`, `analysis/evidence_checks.py` (largest group) | `release/review_checks/times.csv`, `groups.csv`, `largest_group.csv` |
 | S9 | the 28 published methods (also Table I) | read from the papers by hand | `release/paper_tables/table_S9.csv` |
 | S10 | the authors' code | `analysis/official_params.py` | [`official_code.csv`](official_code.csv) |
 | S11 | cost of the networks and the ablations | `python analysis/cost.py . audit/cpu_mamba cost.csv` | `figures/plot_data/cost.csv` |
@@ -154,7 +154,7 @@ images and the trained weights.
 | S14 | every model on both tests | `scripts/evaluate.py`, `scripts/evaluate_iugc_test.py`, `scripts/hd95_tables.py`, `analysis/clean_subset.py` | `release/runs/`, `release/tables_out/` |
 | S15 | the 21 ablations | `python3 figures/make_plot_data.py . OUT`, and `extra_analyses.py` for the intervals | `figures/plot_data/ablations.csv`, `OUT/equivalence.csv` |
 | S16 | equivalence of each ablation | `python3 -I analysis/extra_analyses.py figures/plot_data OUT` | `OUT/equivalence.csv` |
-| S17 | the Dice gap by release, similarity and patient | `analysis/review_checks.py`, `analysis/patients_and_cutoff.py` | `release/review_checks/dice_gap.csv`, `release/patients_and_cutoff/dice_gap_patients.csv` |
+| S17 | the Dice gap by release, similarity and patient | `python3 -I analysis/single_run.py . release/retraining OUT` | `release/single_run/dice_gap.csv` (averaged over three runs in `release/review_checks/dice_gap.csv` and `release/patients_and_cutoff/dice_gap_patients.csv`) |
 | S18 | test-time probes | `audit/step5.py`, `python3 figures/make_plot_data.py . OUT` | `release/audit_out/step5/probes_per_image.csv`, `figures/plot_data/probes_summary.csv` |
 | S19 | degraded images | `audit/step10.py`, `python3 analysis/step10_stats.py release/audit_out/step10 OUT` | `OUT/step10_robustness.csv` |
 | S20, S21 | zoom in every training run | `python3 -I analysis/single_run.py . release/retraining OUT`, `scripts/zoom_change.py` | `release/single_run/zoom_every_run.csv`, `release/zoom_range/` |
@@ -162,7 +162,7 @@ images and the trained weights.
 | S23 | the same heatmaps read in five ways | `audit/step10.py`, `python3 analysis/step10_stats.py release/audit_out/step10 OUT` | `OUT/step10_decoders.csv` |
 | S24 | the head point from the predicted mask | `audit/tangent_from_mask.py`, `analysis/outline_failures.py` | `release/outline_reading/` |
 | S25 | agreement of the AoP | `analysis/extra_analyses.py`, `analysis/agreement_deduplicated.py` | `OUT/aop_agreement.csv`, `release/review_checks/agreement_deduplicated.csv` |
-| S26, S27 | the linear correction, wide angles in every run | `python3 -I analysis/review_checks.py . release/retraining OUT` | `release/review_checks/recal.csv`, `angle_runs.csv` |
+| S26, S27 | the linear correction, wide angles in every run | `python3 -I analysis/review_checks.py . release/retraining OUT` | `release/review_checks/recal.csv`, `angle_runs.csv` (also `release/single_run/angle_every_run.csv`) |
 | S28 | each split's own test set | `python3 -I analysis/single_run.py . release/retraining OUT` | `release/single_run/own_test.csv` |
 | S29 | training without the release that holds the duplicates | `python3 -I analysis/evidence_checks.py . release/retraining OUT` | `release/review_checks/release_removed.csv` |
 

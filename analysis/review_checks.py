@@ -11,7 +11,7 @@ Writes one CSV per check to OUT_DIR and prints what the paper quotes.
   dice_gap   Dice gap between the splits by dataset and by similarity to the earlier training images
   zoom       zoom test over three runs per network
   wide       bias at wide angles and agreement at 120 degrees in every run
-  recal      straight-line correction fitted on one IUGC 2025 session, applied to the other
+  recal      straight-line correction fitted on one IUGC 2025 batch, applied to the other
   flag       heatmap spread as a flag for failures in every run
   local      local decoder against the trained decoder in every run
   grid       what rounding the points to whole pixels does to the angle
@@ -221,7 +221,7 @@ for k in A[['split', 'network']].drop_duplicates().itertuples(index=False):
         e, lo, hi = boot(d); rows.append({'split': k[0], 'network': k[1], 'runs': len(xs), 'local_minus_trained': e, 'lo': lo, 'hi': hi})
 save(pd.DataFrame(rows), 'local_runs')
 
-# ---------------------------------------------------------------- the four models analysed in detail: correction across sessions
+# ---------------------------------------------------------------- the four models analysed in detail: correction across batches
 rows = []
 for n in ('main', 'abl_A4', 'joint_dtnet', 'lmk_phdnet'):
     x = one[one.model == n].reset_index(drop=True); t_, q_ = x.aop_true.to_numpy(), x.aop_pred.to_numpy(); ses = x.id.map(lambda i: i.split('_')[0]).to_numpy(); o = np.empty_like(q_); co = {}
@@ -232,7 +232,7 @@ for n in ('main', 'abl_A4', 'joint_dtnet', 'lmk_phdnet'):
         k1, k0 = int((y[hi] >= 120).sum()), int((y[~hi] < 120).sum()); a_, b_ = wilson(k1, hi.sum()); c_, d_ = wilson(k0, (~hi).sum())
         r.update({tag + '_mae': np.abs(y - t_).mean(), tag + '_sd': np.abs(y - t_).std(ddof=1), tag + '_high_third': (y - t_)[ut].mean(), tag + '_sens': k1 / hi.sum(), tag + '_sens_lo': a_, tag + '_sens_hi': b_, tag + '_spec': k0 / (~hi).sum(), tag + '_spec_lo': c_, tag + '_spec_hi': d_})
     e, lo, up = boot(np.abs(o - t_) - np.abs(q_ - t_)); r.update({'mae_change': e, 'lo': lo, 'hi': up, **co}); rows.append(r)
-save(pd.DataFrame(rows).T.reset_index(), 'recal'); print('sessions', pd.Series(ses).value_counts().to_dict(), 'at least 120:', pd.Series(ses[hi]).value_counts().to_dict())
+save(pd.DataFrame(rows).T.reset_index(), 'recal'); print('batches', pd.Series(ses).value_counts().to_dict(), 'at least 120:', pd.Series(ses[hi]).value_counts().to_dict())
 
 # ---------------------------------------------------------------- grid
 x = pd.read_csv(PD + 'aop_per_image.csv'); x = x[(x.model == x.model.iloc[0]) & (x.set.str.contains('held'))]

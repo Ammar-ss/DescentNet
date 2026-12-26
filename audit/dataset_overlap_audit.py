@@ -2,8 +2,8 @@
 
 Two checks, both on a CPU:
   1. pictures: every image of every dataset is compared with every image of every other dataset (and, with
-     --within, with the other images of its own dataset) on small grey thumbnails. Same measure as the final
-     pipeline (DescentNet-final, ffc/dedup.py): 64 x 64 area-averaged thumbnail, mean removed, unit length,
+     --within, with the other images of its own dataset) on small grey thumbnails, as in the
+     rest of the audit: 64 x 64 area-averaged thumbnail, mean removed, unit length,
      so the dot product of two thumbnails is their correlation (1 = the same picture).
   2. recording times: file and folder names that hold a recording time (JNU-IFM and IUGC 2024 use names such as
      20191129T105514) are compared across datasets: same second, within 10 minutes, same day.

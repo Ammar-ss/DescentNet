@@ -46,10 +46,10 @@ class RASPositionalEncoding(nn.Module):
     """
     Resolution-Aware Scanning (RAS) encoding.
 
-    Maps the per-sample physical pixel spacing (mm/px) to a
+    Maps the pixel size that is given for each sample (mm/px) to a
     per-channel affine modulation  (1 + α) · seq + β  of the
-    SSM input sequence, letting the Mamba scanner calibrate its
-    context window to the actual tissue scale.
+    SSM input sequence. The idea is that the Mamba scanner can
+    adapt to the scale of the image.
 
     Initialised to identity (zero weights) so training begins
     identically to a model without RAS and gradually learns the
@@ -63,7 +63,7 @@ class RASPositionalEncoding(nn.Module):
         super().__init__()
         self.d_model = d_model
         self.n_freqs = n_freqs
-        # log-spaced bands: captures fine (1 rad/log-mm) to coarse (100 rad/log-mm)
+        # log-spaced bands: from coarse (1 rad per log-mm) to fine (100 rad per log-mm)
         freqs = torch.exp(
             torch.linspace(math.log(1.0), math.log(100.0), n_freqs))
         self.register_buffer('freqs', freqs)          # (n_freqs,)  non-trainable
@@ -96,13 +96,13 @@ class DynamicRAS(nn.Module):
     """
     Dynamic Resolution-Aware Scanning (D-RAS).
 
-    Static RAS modulates the SSM input using ONLY the scalar physical pixel
-    spacing. When a dataset ships no spacing (constant fallback), that input is
+    Static RAS modulates the SSM input using ONLY the pixel size given as input.
+    When a dataset gives no pixel size (constant fallback), that input is
     constant across every sample, so static RAS collapses to a learned bias.
 
     D-RAS makes the modulation *dynamic* by conditioning a per-channel affine
     (1+alpha)*seq + beta on three signals:
-        (1) physical pixel spacing         - sinusoidal encoding  [as static RAS]
+        (1) pixel size given as input      - sinusoidal encoding  [as static RAS]
         (2) effective spatial resolution   - log(H*W) encoding    [per-stage]
         (3) per-image content summary      - pooled sequence      [per-image]
     and additionally predicts dynamic gates over the 4 scan directions, so the

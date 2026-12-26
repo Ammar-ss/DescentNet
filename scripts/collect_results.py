@@ -51,7 +51,7 @@ FOLDERS = {'step5/aop': 'audit_out/step5/aop', 'altered_copies': 'altered_copies
            'outline_reading': 'outline_reading'}
 FIXED = ('split/jnu_ifm_patients.csv', 'LANDMARK_CONVENTION.md')
 RUN_FOLDERS = {'runs_original_landmark_order': 'runs_original_landmark_order', 'runs_other_splits': 'runs_other_splits'}
-EXPLAIN = ('sanity', 'faithfulness', 'domain_label', 'cdfr', 'dras')
+EXPLAIN = ('sanity', 'faithfulness', 'pointing', 'domain_label', 'cdfr', 'dras')
 
 
 class Collector:

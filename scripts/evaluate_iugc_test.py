@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""Evaluate every finished model on the official IUGC *Testing* set (501 labelled images that the
-data loader normally ignores). None of these images was ever used with labels during training, so this
-is an independent IUGC landmark / AoP test. No re-training needed.
+"""Evaluate every finished model on the official IUGC 2025 *Testing* set (501 images). No model used the labels of these
+images in training. 388 of the images themselves entered the training part of the earlier split as unlabelled images, an
+error that the paper measures in Section VI-D. No re-training needed.
 
     python scripts/evaluate_iugc_test.py        # -> runs/eval_iugc_test/ (report.md + CSVs)
 

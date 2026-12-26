@@ -1,4 +1,4 @@
-network,session,n,diff,lo,hi
+network,batch,n,diff,lo,hi
 DescentNet,1,84,1.11130104,0.51636332,1.70006777
 DescentNet,4,417,1.29755750,1.04463527,1.53986207
 A4,1,84,0.88529357,0.32611178,1.54171706

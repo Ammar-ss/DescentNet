@@ -7,7 +7,7 @@ CPU only, no models. Run it after step 5 has finished (both use all CPU cores).
 
 What it does (about 20 to 40 minutes, mostly reading 45,000 images):
   1. reads every image of the nine release subsets the same way step 2 did (64 x 64 thumbnails, audit/dataset_overlap_audit.py)
-  2. puts every labelled image in its recording group: JNU-IFM video, MF-Video recording, IUGC 2025 session (the number
+  2. puts every labelled image in its recording group: JNU-IFM video, MF-Video recording, IUGC 2025 batch (the number
      before "_" in the file name), and one group per PSFHS image
   3. links two groups whenever ANY two of their images correlate at r >= 0.95 (all pairs, not only the closest), and
      merges linked groups (union-find), so near-copies can never sit on both sides of the split

@@ -131,12 +131,12 @@ for n in ['main', 'abl_A4', 'abl_A4_scale'] + MASK[2:] + LMK[2:]:
         if len(r) > 2: rows.append(r)
 save(pd.DataFrame(rows), 'own_test')
 
-# ---------------------------------------------------------------- landmark gap by session
+# ---------------------------------------------------------------- landmark gap by IUGC 2025 batch
 rows = []
 for n in LMK:
     d = col(('benchmark', n, SEED), 'landmarks_heldout', 'landmark_error_px') - col(('paper', n, SEED), 'landmarks_heldout', 'landmark_error_px'); s = pd.Series(d.index.get_level_values(1)).str.split('_').str[0].to_numpy()
-    for k in pd.unique(s): a, lo, hi = boot(d[s == k]); rows.append(dict(network=name(n), session=k, n=int((s == k).sum()), diff=a, lo=lo, hi=hi))
-save(pd.DataFrame(rows), 'sessions')
+    for k in pd.unique(s): a, lo, hi = boot(d[s == k]); rows.append(dict(network=name(n), batch=k, n=int((s == k).sum()), diff=a, lo=lo, hi=hi))
+save(pd.DataFrame(rows), 'batches')
 
 # ---------------------------------------------------------------- the angle in every run (Table S27)
 def deming(p, t): sx, sy, sxy = p.var(ddof=1), t.var(ddof=1), np.cov(p, t)[0, 1]; q = (sy - sx + np.sqrt((sy - sx) ** 2 + 4 * sxy ** 2)) / (2 * sxy); return t.mean() - q * p.mean(), q
@@ -166,7 +166,7 @@ for n in LMK:
         rows.append(dict(network=name(n), seed=s, earlier=f(u, hi, True).mean(), new=f(v, hi, True).mean(), change=a, lo=lo, hi=up, spec_change=c[0]))
 save(pd.DataFrame(rows), 'cutoff_every_seed')
 
-# ---------------------------------------------------------------- zoom, run by run (Tables S18 and S19)
+# ---------------------------------------------------------------- zoom, run by run (Tables S20 and S21)
 Z = {}
 for (p, n, s), v in found.items():
     if p == 'benchmark' and v['zoom'] is not None: Z[(n, s)] = [(v['per_image'], v['zoom'])]

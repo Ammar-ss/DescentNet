@@ -4,7 +4,7 @@ from descentnet import config as C
 def build_registry():
     reg = {}
 
-    # 1) main model (the headline; also the ablation baseline)
+    # 1) DescentNet, the test network of the audit, and the reference of the ablations
     reg['main'] = dict(kind='main')
 
     # 2) architecture ablations (A*/B*/C*/D*) - driven by engine.ABLATIONS
@@ -16,7 +16,7 @@ def build_registry():
     # a change of scale that the full design showed)
     reg['abl_A4_scale'] = dict(kind='ablation', tag='A4', aug_scale='0.8,1.25')
 
-    # 3) SOTA baselines
+    # 3) the 24 re-implemented methods
     for tag in ['unet','attn_unet','transunet','swinunet','nnunet','uctransnet',
                 'swinunetr','psfhsnet','hvmunet','mcssm','segformer','vmunet']:
         reg[f'seg_{tag}'] = dict(kind='sota_seg', tag=tag)

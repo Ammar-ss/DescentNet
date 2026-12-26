@@ -1,4 +1,4 @@
-"""sota.py - all SOTA baselines (12 seg + 7 landmark + 5 joint) and their trainers."""
+"""sota.py - the 24 re-implemented methods (12 for masks, 7 for landmarks, 5 for both) and their trainers."""
 import os, math, copy, time
 import numpy as np
 import torch
@@ -1062,7 +1062,7 @@ class VMUNet(nn.Module):
     term to the same SS2D scan) and to DescentNet (which adds a
     parallel CNN-SE branch).
 
-    dims=(32,64,128,256), depth=2 per stage → ~12 M params.
+    dims=(32,64,128,256), depth=2 per stage, 13.35 M parameters.
     """
     def __init__(self, in_c: int = 1,
                  dims: tuple = (32, 64, 128, 256),
@@ -1212,8 +1212,8 @@ class SegFormerB0(nn.Module):
 
     Mix Transformer (MiT-B0) hierarchical encoder with 4 stages of
     overlapping patch embedding and efficient self-attention
-    (sr_ratios 8→4→2→1).  No positional encoding (rotation/scale
-    invariance from Mix-FFN depth-wise conv).
+    (sr_ratios 8→4→2→1).  No positional encoding (the depth-wise
+    convolution of the Mix-FFN takes its place).
 
     All-MLP decoder: projects all 4 scale features to D=256,
     bilinearly upsamples to 1/4 resolution, concatenates, then
@@ -1779,7 +1779,7 @@ class SimCCLmk(nn.Module):
     For training/eval API compatibility the output is a 32×32
     heatmap formed by the outer product of the soft x- and y-
     distributions (factored 2-D probability), compatible with the
-    existing Wing+SSIM loss and soft-argmax evaluator.
+    landmark loss (heatmap MSE and Wing) and the soft-argmax evaluator.
     """
     def __init__(self, in_c: int = 1, base: int = 64,
                  n_lmk: int = N_LMK,
@@ -2605,11 +2605,9 @@ def _joint_loss(out, batch, lmk_lam=1.0, dom_lam=0.05):
 
 class HardShareMTL(nn.Module):
     """
-    Hardest multi-task baseline: encoder weights are fully shared,
+    Plain multi-task baseline: encoder weights are fully shared,
     then each task gets its own independent decoder with no
-    feature exchange between tasks.  If your model does not
-    outperform this, the cross-task interaction modules add no
-    value.
+    feature exchange between tasks.
     """
     def __init__(self, in_c: int = 1, base: int = 64,
                  n_lmk: int = N_LMK_J):

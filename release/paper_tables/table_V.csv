@@ -1,4 +1,4 @@
-Method,"Segmentation (in-split), Dice, JNU- IFM (218)","Segmentation (in-split), Dice, PSFHS (104)","Segmentation (in-split), Dice, MF- Video (40)","Segmentation (in-split), HD95 (px) (763)","Segmentation (in-split), Missed (659)","Landmarks (held out), Error (px) (501)","Landmarks (held out), Within 4 px","Landmarks (held out), AoP error (°) (501)","Cost (CPU only), Params (M)","Cost (CPU only), GMACs","Cost (CPU only), CPU (ms)"
+Method,"Segmentation (in-split), Dice, JNU-IFM (218)","Segmentation (in-split), Dice, PSFHS (104)","Segmentation (in-split), Dice, MF-Video (40)","Segmentation (in-split), HD95 (px) (763)","Segmentation (in-split), Missed (659)","Landmarks (held out), Error (px) (501)","Landmarks (held out), Within 4 px","Landmarks (held out), AoP error (°) (501)","Cost (CPU only), Params (M)","Cost (CPU only), GMACs","Cost (CPU only), CPU (ms)"
 DescentNet (test network),0.9307 ± 0.0429,0.9627 ± 0.0306,0.9051 ± 0.0347,7.39 ± 11.21,39,6.26 ± 3.77,0.446,5.11 ± 6.39,13.44,18.14,"6,609"
 A4 (plain convolutional),0.9265 ± 0.0466,0.9582 ± 0.0469,0.9032 ± 0.0343,6.90 ± 10.65,13,6.24 ± 3.17,0.426,4.79 ± 5.08,13.12,16.52,240
 [Segmentation],,,,,,,,,,,

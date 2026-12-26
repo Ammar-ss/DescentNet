@@ -27,10 +27,10 @@ NAMES = {
     'lmk_tokenpose': 'TokenPose-style', 'lmk_vitpose': 'ViTPose-style', 'lmk_phdnet': 'PHD-Net-style', 'lmk_lunet_lmk': 'Separable U-Net + prior',
     'lmk_unet_hm': 'U-Net heatmap',
 }
-ABL = {'A1': 'no CDFR', 'A2': 'no DPAF skips', 'A3': 'one-direction scans', 'A3b': 'four-direction scans everywhere',
-       'A4': 'fully CNN (no Mamba, no CDFR, no D-RAS)', 'A5': 'no SE', 'A6': 'no auxiliary heads', 'A7': 'shared decoder',
+ABL = {'A1': 'no CDFR', 'A2': 'no DPAF or mask-decoder Mamba', 'A3': 'one-direction scans', 'A3b': 'four-direction scans everywhere',
+       'A4': 'fully CNN (no Mamba, no CDFR, no D-RAS)', 'A5': 'no SE, static D-RAS', 'A6': 'no auxiliary heads', 'A7': 'shared decoder',
        'A8': 'no D-RAS', 'A8b': 'static spacing-only RAS', 'B1': 'no Wing loss', 'B2': 'Dice-only mask loss',
-       'B3': 'no domain loss', 'B4': 'no auxiliary loss', 'C1': 'no EMA', 'C2': 'trained as C2 (no-TTA run)',
+       'B3': 'no domain loss', 'B4': 'no auxiliary loss', 'C1': 'no EMA', 'C2': 'repeat run',
        'C3': 'no landmark-weight ramp', 'C4': 'no augmentation', 'D1': 'PSFHS + JNU-IFM only', 'D2': 'without IUGC',
        'D3': 'without MF-Video'}
 

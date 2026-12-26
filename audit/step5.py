@@ -18,8 +18,9 @@ Parts (in this order):
              About 17 min per Mamba model, 2 to 5 min per CNN model. Models without a checkpoint are listed and skipped.
   probes     DescentNet with one part switched off at test time (no retraining), on the 501 held-out images and 263
              segmentation images: no dataset label, CDFR gate removed, D-RAS off / gates off / scale-shift off /
-             content code off, encoder Mamba off in stages 1-2 or 3-4, decoder Mamba off, DPAF attention off.
-             About 21 min per setting, 12 settings. (--probes NAME,NAME runs a subset)
+             content code off, a pixel size of 0.5 for every image, encoder Mamba off in stages 1-2 or 3-4, decoder
+             Mamba off, DPAF attention off. About 21 min per setting, 12 settings with the unchanged network.
+             (--probes NAME,NAME runs a subset)
   pack       $DESCENTNET_WORK/out/step5.zip
 
 options:  --only PART[,PART]   --skip PART[,PART]   --from FOLDER   --probes NAME[,NAME]
@@ -265,7 +266,7 @@ def find_data():
 
 
 def find_cpu_mamba():
-    """folder that holds the kit's plain-PyTorch mamba_ssm package"""
+    """folder of audit/cpu_mamba, the plain PyTorch stand-in for the mamba_ssm package"""
     cands = [os.path.join(KIT, 'cpu_mamba')]
     cands += [os.path.dirname(os.path.dirname(p))
               for p in sorted(glob.glob(os.path.join(KIT, '**', 'mamba_ssm', '__init__.py'), recursive=True))]
@@ -293,7 +294,7 @@ def bootstrap(state):
         say(f'  {key:8s} {path}')
     cm = find_cpu_mamba()
     if cm is None:
-        raise SystemExit(f'the plain-PyTorch mamba_ssm of the kit was not found under {KIT}')
+        raise SystemExit(f'the plain PyTorch stand-in for mamba_ssm (cpu_mamba) was not found under {KIT}')
     sys.path[:0] = [cm, os.path.join(RES, 'src'), os.path.join(RES, 'scripts')]
     warnings.filterwarnings('ignore')
     import mamba_ssm
@@ -509,7 +510,8 @@ def part_inventory(state, args):
 def part_size(state, args):
     import numpy as np
     iugc = get_iugc(state)
-    rows = []
+    from descentnet.data import iugc_release_aop
+    rows, given = [], {}                      # given: folder -> the AoP values that the release states for its images
     for i, s in enumerate(iugc):
         meta = s.get('metadata') or {}
         h, w = (meta.get('original_shape') or (None, None))[:2]
@@ -518,9 +520,14 @@ def part_size(state, args):
         if lm.get('PS1') is not None and lm.get('PS2') is not None and lm.get('FH2') is not None:
             a256 = aop_deg(lm['PS1'], lm['PS2'], lm['FH2'])
         official = num((s.get('biometry') or {}).get('AoP'))
+        if official is None and s.get('image_path'):
+            folder, name = os.path.split(str(s['image_path']))
+            if folder not in given:
+                given[folder] = iugc_release_aop(folder)
+            official = given[folder].get(os.path.splitext(name)[0])
         rows.append({'id': sample_id(s, i), 'height': h, 'width': w, 'square': int(h == w) if h and w else '',
                      'aop_from_points_256': fmt(a256, 4), 'aop_in_file': fmt(official, 4),
-                     'difference_deg': fmt(a256 - official, 4) if (a256 is not None and official is not None) else ''})
+                     'difference_deg': fmt(round(a256 - official, 4) + 0.0, 4) if (a256 is not None and official is not None) else ''})
     write_csv(os.path.join(S5, 'iugc_test_sizes.csv'), rows)
     shapes = collections.Counter(f'{r["width"]} x {r["height"]}' for r in rows)
     diffs = [abs(num(r['difference_deg'])) for r in rows if num(r['difference_deg']) is not None]

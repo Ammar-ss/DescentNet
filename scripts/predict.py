@@ -13,7 +13,7 @@ of MF-Video's head-symphysis distance; the other releases have no such point).
 
 The image is read and resized to 256 x 256 as in training, and the mask is averaged with the mask of the
 horizontally flipped image as in the evaluation (--no-tta turns this off). --dataset gives DescentNet the label of
-one of the four releases; without it the model averages its routes for the three acquisition sites. The script
+one of the four releases; without it the model averages the gates of its three domains (PSFHS with JNU-IFM, MF-Video, IUGC 2025). The script
 runs on a CPU, where the Mamba layers use the plain PyTorch scan.
 """
 import argparse

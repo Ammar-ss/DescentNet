@@ -103,7 +103,7 @@ class DescentNet_NoDPAF(DescentNet):
 
 
 class DescentNet_UniMamba(DescentNet):
-    """A3: 1-directional Mamba at ALL stages (tests the 'high-res needs 4-dir' half)."""
+    """A3: one scan direction in every stage (the full model scans in four directions in stages 1 and 2)."""
     def __init__(self):
         super().__init__(use_ras=True, dynamic_ras=True)
         self.enc1 = DualPathBlock(32,  64,  n_dirs=1, drop_path=0.1, use_ras=True, dynamic_ras=True)
@@ -111,9 +111,8 @@ class DescentNet_UniMamba(DescentNet):
 
 
 class DescentNet_All4Dir(DescentNet):
-    """A3b: 4-dir at every stage. Full model uses 4-dir only at high-res enc1/enc2;
-    this variant adds 4-dir at low-res enc3/enc4 too. If it does NOT beat the full
-    model (at higher FLOPs), the resolution-adaptive directionality is validated."""
+    """A3b: four scan directions in every stage. The full model uses four only in the
+    high-resolution stages 1 and 2, this variant also in stages 3 and 4, at a higher cost."""
     def __init__(self):
         super().__init__(use_ras=True, dynamic_ras=True)
         self.enc3 = DualPathBlock(128, 256, n_dirs=4, drop_path=0.1, use_ras=True, dynamic_ras=True)
@@ -167,7 +166,7 @@ class CNNOnlyLmkDecBlock(nn.Module):
 
 
 class DescentNet_NoCDFR_NoMamba(nn.Module):
-    """Fully CNN baseline - no Mamba, no CDFR, no RAS."""
+    """A4, the plain convolutional network: no Mamba, D-RAS, CDFR or DPAF, and a second convolution block per encoder stage."""
     def __init__(self):
         super().__init__()
         self.stem = nn.Sequential(
@@ -309,7 +308,7 @@ ABLATIONS = [
     ('A1', 'w/o CDFR (plain bottleneck)',
         DescentNet_NoCDFR,        dict(lam_dom=0.0), {}, _all),
 
-    ('A2', 'w/o DPAF (simple skip-concat)',
+    ('A2', 'w/o DPAF and mask-decoder Mamba (plain skip-concat)',
         DescentNet_NoDPAF,        {}, {}, _all),
 
     ('A3', 'Uni-dir Mamba (1-dir all stages)',
@@ -318,10 +317,10 @@ ABLATIONS = [
     ('A3b', '4-dir Mamba (all stages)',
         DescentNet_All4Dir,       {}, {}, _all),
 
-    ('A4', 'No Mamba (CNN-only)',
+    ('A4', 'Plain CNN (no Mamba, D-RAS, CDFR or DPAF)',
         DescentNet_NoCDFR_NoMamba, dict(lam_dom=0.0), {}, _all),
 
-    ('A5', 'w/o SE in encoder',
+    ('A5', 'w/o SE in encoder, static D-RAS',         # DualPathBlock_NoSE uses the spacing-only D-RAS
         DescentNet_NoSE,          {}, {}, _all),
 
     ('A6', 'w/o auxiliary heads',
@@ -330,7 +329,7 @@ ABLATIONS = [
     ('A7', 'Shared decoder (lmk from seg)',
         DescentNet_SharedDecoder, {}, {}, _all),
     
-    # Δ between FULL and A8 quantifies the resolution-aware scanning contribution.
+    # the difference between the full model and A8 is the effect of D-RAS
     ('A8', 'w/o RAS (no resolution-aware scan)',
         DescentNet_NoRAS,         {}, {}, _all),
 
@@ -354,7 +353,9 @@ ABLATIONS = [
     ('C1', 'w/o EMA (raw model at test)',
         None, {}, {'no_ema': True}, _all),
 
-    ('C2', 'w/o TTA (single forward pass)',
+    # C2 changes only the final test of this script. The scores of the paper come from scripts/evaluate.py, so C2 is a
+    # repeat run of the full model with the same seed there.
+    ('C2', 'repeat run (w/o TTA in the test of this script)',
         None, {}, {'no_tta': True}, _all),
 
     ('C3', 'Fixed λ_lmk=1.0 (no curriculum)',

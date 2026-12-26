@@ -206,7 +206,7 @@ def on(run, images):
 
 
 def angles(split, model, seed):
-    """true AoP, predicted AoP and recording session of the 501 held-out images"""
+    """true AoP, predicted AoP and batch number of the 501 held-out images"""
     if split == 'paper' and seed == 42 and model in set(whole.model):
         w = whole[whole.model == model]
         return w.aop_true.to_numpy(float), w.aop_pred.to_numpy(float), w.id.astype(str).str.split('_').str[0].to_numpy()
@@ -214,12 +214,12 @@ def angles(split, model, seed):
     return x.aop_true.to_numpy(float), x.aop_pred.to_numpy(float), np.array([i[1].split('_')[0] for i in x.index])
 
 
-def other_session(t, q, session):
-    """each session corrected with the line fitted on the other one"""
+def other_batch(t, q, batch):
+    """each batch corrected with the line fitted on the other one"""
     out = np.empty_like(q)
-    for s in np.unique(session):
-        a, b = deming(q[session != s], t[session != s])
-        out[session == s] = a + b * q[session == s]
+    for s in np.unique(batch):
+        a, b = deming(q[batch != s], t[batch != s])
+        out[batch == s] = a + b * q[batch == s]
     return out
 
 
@@ -666,8 +666,8 @@ def table_S25():
 def table_S26():
     T = Table('S26')
     for i, r, _, _ in T.groups():
-        t, q, session = angles('paper', key(r[0]), 42)
-        o = other_session(t, q, session)
+        t, q, batch = angles('paper', key(r[0]), 42)
+        o = other_batch(t, q, batch)
         before, after, top, wide = np.abs(q - t), np.abs(o - t), t >= np.quantile(t, 2 / 3), t >= 120
         T.put(i, 1, ms(before))
         T.put(i, 2, ms(after))
@@ -691,8 +691,8 @@ def table_S27():
         local[last, r[1]] = D.number_at(i, 2)
     for i, r, g, last in T.groups():
         s, k, e = split_of(g), key(last), int(r[1])
-        t, q, session = angles(s, k, e)
-        o, d = other_session(t, q, session), q - t
+        t, q, batch = angles(s, k, e)
+        o, d = other_batch(t, q, batch), q - t
         top, wide = t >= np.quantile(t, 2 / 3), t >= 120
         if s == 'paper' and e == 42 and k in set(whole.model):
             m = maps[(maps.model == k) & (maps.landmark == 'FH2')].set_index('id').spread_px

@@ -302,8 +302,8 @@ def evaluate_comparable(model, loader, use_ema_tta=True):
                     err256 = float(np.linalg.norm(pred[b, i] - gt[b, i]))  # px in 256-space
                     per_lmk_px[key].append(err256 * scale_px)              # -> native px
                     per_lmk_mm[key].append(err256 * float(pxmm[b]))        # -> mm
-            # AoP: needs PS1, PS2, and a head-tangent point (FH1 train / FH2 val)
-            fh_idx = 2 if val[b, 2] > 0 else (3 if val[b, 3] > 0 else None)
+            # AoP: needs PS1, PS2 and the head tangent point, which is FH2 in every release
+            fh_idx = 3 if val[b, 3] > 0 else None
             if val[b, 0] > 0 and val[b, 1] > 0 and fh_idx is not None:
                 a_pred = _aop_from_points(pred[b, 0], pred[b, 1], pred[b, fh_idx])
                 a_gt_l = _aop_from_points(gt[b, 0],  gt[b, 1],  gt[b, fh_idx])

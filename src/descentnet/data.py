@@ -76,6 +76,17 @@ def safe_read_csv(path, **kwargs):
     raise ValueError(f"Cannot decode {path} with any known encoding")
 
 
+def iugc_release_aop(folder):
+    """{image name without extension: AoP in degrees} from aop_results.csv, the file in which IUGC 2025 gives the angles of
+    its validation and test images. The training file holds them in its own column. Empty if there is no such file."""
+    path = os.path.join(folder, 'aop_results.csv')
+    if not os.path.isfile(path):
+        return {}
+    df = safe_read_csv(path)
+    df.columns = [str(c).strip().lower() for c in df.columns]
+    return {os.path.splitext(str(n).strip())[0]: float(a) for n, a in zip(df['filename'], df['aop'])}
+
+
 # ---- resizing and augmentation ----
 TARGET = 256
 
@@ -796,10 +807,9 @@ class IUGC2024Dataset:
                 'PS1': _lm(col_ps1x, col_ps1y, col_ps1_c),
                 'PS2': _lm(col_ps2x, col_ps2y, col_ps2_c),
                 'FH1': _lm(col_fh1x, col_fh1y, col_fh1_c),
-                # Channel 3 = AoP-tangency point (val split only). This is a
-                # DIFFERENT anatomical point from FH1 (train split, channel 2).
-                # Train provides {PS1,PS2,FH1}; Val provides {PS1,PS2,AoP_tang}.
-                # Paired landmark metrics are computed only on PS1/PS2 (shared).
+                # The validation and test files name the head point 'AOP Tangency', the training
+                # file names it 'FH1'. It is the same anatomical point, the AoP tangent point.
+                # _load_dir puts both into FH2.
                 'FH2': self._parse_coord(row.get(col_tang_c), self.sx, self.sy)
                        if col_tang_c else None,
                 'AoP': sv(row, col_aop),
@@ -849,7 +859,7 @@ class IUGC2024Dataset:
             # tangent point = FH2), verified against the datasets' own ground-truth AoP:
             #  - IUGC lists the two symphysis end points in the opposite order -> swap them
             #  - IUGC has one head point, the AoP tangent point; the CSVs call it 'fh1'
-            #    (training part) or 'aop tangency' (validation part) -> always store it as FH2
+            #    (training part) or 'aop tangency' (validation and test part) -> always store it as FH2
             #    (MF-Video: FH1 = head-symphysis-distance point, FH2 = AoP tangent point)
             ps1  = a.get('PS2'); ps2 = a.get('PS1')
             fh1  = None
@@ -1622,7 +1632,7 @@ class DNDataset(Dataset):
       5. Gaussian noise           (p=0.3)
       6. Coarse dropout           (p=0.2)  - seg-only, mimics ultrasound shadow
 
-    Note on landmark flip: PS1/PS2 are anterior/posterior endpoints of the pubic
+    Note on landmark flip: PS1/PS2 are the upper and the lower end of the pubic
     symphysis (not left/right symmetric), and FH1/FH2 are head points defined by
     their anatomical role (not spatial side). Horizontal flip reflects x-coordinates
     but does NOT swap landmark identities. This is consistent with TTA.

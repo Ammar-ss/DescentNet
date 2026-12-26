@@ -11,7 +11,7 @@ its thumbs.npz on this computer (~/descentnet_work/out/step6/thumbs.npz, or give
 which takes seconds and gives exactly the r the split was built with. Otherwise the labelled images are read again
 (10 to 20 minutes); install opencv-python-headless first, since step 6 used OpenCV for the resizing.
 
-What it writes to --out (send leak_check.zip):
+What it writes to --out:
   test_neighbours.csv   every test image with its closest training or validation image and their r
   thresholds.csv        test images that would leave the test set at r = 0.90 ... 0.95, per image and per merged unit
   known_pairs.csv       r on pairs with a known answer:

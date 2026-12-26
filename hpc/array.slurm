@@ -3,7 +3,7 @@
 # (finished jobs are skipped, partial ones resume from <name>_last.pth).
 #   sbatch --array=1-$(wc -l < hpc/jobs.txt)%16 hpc/array.slurm
 # (%16 = at most 16 running at once; tune to your GPU quota.)
-#SBATCH --job-name=ff
+#SBATCH --job-name=descentnet
 #SBATCH --partition=gpu            # <-- your GPU partition name
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8

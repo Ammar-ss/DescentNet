@@ -5,7 +5,7 @@
 RETRAINING_ZIPS is release/retraining, HELD_OUT.csv is release/outline_reading/per_image.csv (it lists the 501 held-out
 images). One row per run: Bland-Altman bias and limits, slope against the mean, ICC(A,1), share within 5 and 10 degrees,
 agreement at 120 degrees with Wilson intervals, Deming regression with its bootstrap interval, and the straight-line
-correction fitted on one IUGC 2025 session and applied to the other. The seed-42 rows are the lower half of the paper's
+correction fitted on one IUGC 2025 batch and applied to the other. The seed-42 rows are the lower half of the paper's
 Table S25.
 """
 import glob, io, os, sys, zipfile

@@ -67,6 +67,8 @@ def gallery(kind):
         assert len(inside) == 2 and len(above) == 1, (inside, above)
         v = [t.split()[-1].replace('-', '\N{MINUS SIGN}') for _, t in sorted(inside, key=lambda q: q[0].y0)]
         name = above[0].strip()
+        if kind == 'masks':  # the file names of JNU-IFM state the time of the examination, so a letter replaces them
+            name = f"({'abcdefghijkl'[n]}) {name.split()[0]}"
         x0, y0, x1, y1 = (int(round(q * k)) for q in r)
         pm = found[r]
         low = Image.frombytes('RGB', (pm.width, pm.height), pm.samples).resize((x1 - x0, y1 - y0), Image.LANCZOS)

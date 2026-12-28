@@ -10,7 +10,7 @@
 Stages, in this order:
 
   data       download the four releases, unpack them, cut the MF-Video frames, check every image against both splits
-  train      the 162 training runs of configs/paper_runs.csv (scripts/train_paper.py). Needs an NVIDIA GPU and mamba-ssm
+  train      the 174 training runs of configs/paper_runs.csv (scripts/train_paper.py). Needs an NVIDIA GPU and mamba-ssm
   evaluate   score all networks on the in-split test images and on the 501 held-out images
   audit      the checks of the images and of the trained networks, audit/step2.py to step10.py and the later ones (CPU, about a day)
   collect    gather the results of these stages in the layout of release/
@@ -22,7 +22,7 @@ Without --all only the last three run, on the results in release/. Each stage sk
 goes on after a stop. Everything lands in rebuilt/ (or --out):
 
   rebuilt/tables/COMPARISON.md    how many numbers round to the printed value, table by table
-  rebuilt/tables/table_V.csv ...  the tables
+  rebuilt/tables/table_5.csv ...  the tables
   rebuilt/figures/                the figures
   rebuilt/release/                the results behind them, in the layout of release/
 
@@ -45,7 +45,7 @@ STAGES = ('data', 'train', 'evaluate', 'audit', 'collect', 'analyse', 'tables', 
 DERIVED = ('single_run/', 'review_checks/', 'patients_and_cutoff/', 'paper_tables/', 'second_measure/effect.csv',
            'second_measure/effect_per_model.csv', 'altered_copies/common_masks.csv', 'outline_reading/failures.csv',
            'zoom_range/zoom_', 'zoom_range/ZOOM_RANGE.md', 'zoom_range/reference.csv', 'tables_out/seg_clean_subsets.csv',
-           'split/test_near_threshold.csv', 'split/test_same_patient.csv')
+           'split/test_near_threshold.csv', 'split/test_same_patient.csv', 'split/test_set_aside.csv', 'shape/true_shape/shape_')
 PY = sys.executable
 
 
@@ -145,6 +145,12 @@ class Runner:
         self.run(PY, 'audit/left_out_release.py', thumbs, f'{split}/paper_split.csv', os.path.join(o, 'left_out_release', 'overlap.csv'), must=False)
         self.run(PY, 'audit/altered_copies.py', thumbs, split, os.path.join(o, 'altered_copies'), self.data, must=False)
         self.run(PY, 'audit/second_measure.py', '--thumbs', thumbs, '--out', os.path.join(o, 'second_measure'), must=False)
+        self.run(PY, 'audit/challenge_set.py', thumbs, split, os.path.join(o, 'challenge'), must=False)
+        if not self.a.dry_run:
+            os.makedirs(os.path.join(o, 'shape'), exist_ok=True)
+        self.run(PY, 'audit/image_shape.py', '--out', os.path.join(o, 'shape', 'image_shape.csv'), must=False)
+        self.run(PY, 'audit/label_angles.py', '--out', os.path.join(o, 'shape', 'labels_shape.csv'), '--splits', split, must=False)
+        self.run(PY, 'audit/squeeze_test.py', '--runs', '.', '--out', os.path.join(o, 'shape'), must=False)
         reading = os.path.join(o, 'outline_reading')
         test = os.path.join(self.data, 'IUGC_Ultrasound_Dataset', 'Dataset', 'Testing')
         if self.run(PY, 'audit/tangent_from_mask.py', 'infer', '--split', os.path.join(o, 'step3', 'samples_split.csv'), '--data', self.work,
@@ -197,8 +203,13 @@ class Runner:
         one('analysis/clean_subset.py', f'{r}/runs/eval/per_image.csv', f'{r}/overlap/twins_exact.csv', f'{extra}/clean_subset')
         if os.path.isfile(f'{extra}/clean_subset/seg_clean_subsets.csv'):
             shutil.copyfile(f'{extra}/clean_subset/seg_clean_subsets.csv', f'{r}/tables_out/seg_clean_subsets.csv')
+        one('analysis/final_test_part.py', '--release', r, '--out', f'{r}/single_run')
         one('figures/make_plot_data.py', o, self.plot)
         one('analysis/single_run.py', o, zips, f'{r}/single_run')
+        one('analysis/three_run_means.py', o, zips, f'{r}/single_run')
+        shaped = glob.glob(f'{r}/shape/true_shape/*.zip')
+        if shaped or self.a.dry_run:
+            self.run(PY, '-W', 'ignore', 'scripts/shape_table.py', '--eval', *(shaped or [f'{r}/shape/true_shape/*.zip']), '--release', r, '--out', f'{r}/shape/true_shape', must=False, quiet=True)
         one('analysis/review_checks.py', o, zips, f'{r}/review_checks')
         one('analysis/evidence_checks.py', o, zips, f'{r}/review_checks')
         one('analysis/patients_and_cutoff.py', o, zips, f'{r}/patients_and_cutoff')

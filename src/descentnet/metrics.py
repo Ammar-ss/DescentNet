@@ -86,7 +86,7 @@ def seg_metrics_full(pred_b, gt_b, eps=1e-5):
         d_p2g   = distance_transform_edt(~sg)[sp]
         d_g2p   = distance_transform_edt(~sp)[sg]
         hd95    = float(np.percentile(np.concatenate([d_p2g, d_g2p]), 95))
-        # the other definition of Finding 6, from every pixel inside the masks, kept only to show the difference
+        # the other definition of Finding 4, from every pixel inside the masks, kept only to show the difference
         hd95_all = float(np.percentile(np.concatenate([distance_transform_edt(~gt_b)[pred_b],
                                                        distance_transform_edt(~pred_b)[gt_b]]), 95))
 

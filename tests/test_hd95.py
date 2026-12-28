@@ -5,7 +5,7 @@
 HD95 must be the 95th percentile of the distances between the two mask outlines, in both directions
 (the definition of MedPy's hd95). The test compares seg_metrics_full with a brute-force computation of
 that definition, with MedPy itself when it is installed, and shows that computing it from all mask pixels gives
-smaller values on the same masks (Finding 6 of the paper).
+smaller values on the same masks (Finding 4 of the paper).
 """
 import os
 import sys

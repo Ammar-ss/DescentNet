@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Two lists of test images of the de-duplicated split, for the stricter test sets of the paper.
+"""Three lists of test images of the de-duplicated split.
 
     python3 -I analysis/split_lists.py release/split OUT
 
   test_near_threshold.csv   test images whose closest training or validation image lies at 0.90 <= r < 0.95
   test_same_patient.csv     test images of the JNU-IFM patients who also have images in the training part. MF-Video frames
                             belong to a patient when they carry the recording time of a JNU-IFM video
+  test_set_aside.csv        the images of the second list, and those that became near-copies of a training or validation image once
+                            crops, shifts and mirroring were reversed. The scores of the paper leave these 326 images out
 
-Reads benchmark_split.csv, test_closest_train.csv (audit/leak_check.py) and jnu_ifm_patients.csv (from the JNU-IFM corrigendum).
+Reads benchmark_split.csv, test_closest_train.csv (audit/leak_check.py), jnu_ifm_patients.csv (from the JNU-IFM corrigendum) and
+../altered_copies/deduplicated_split_test.csv (audit/altered_copies.py).
 """
 import os
 import re
@@ -29,4 +32,19 @@ both = set(b[b.split == 'train'].patient.dropna()) & set(b[b.split == 'test'].pa
 same = b[(b.split == 'test') & b.patient.isin(both)]
 same = same.assign(patient=same.patient.astype(int))[['release', 'subset', 'image', 'recording_group', 'merged_unit', 'patient']]
 same.to_csv(os.path.join(OUT, 'test_same_patient.csv'), index=False)
+
+f = os.path.join(S, '..', 'altered_copies', 'deduplicated_split_test.csv')
+if os.path.isfile(f):
+    c = pd.read_csv(f)
+    c = c[c.r_highest >= 0.95].set_index('image')
+    test = b[b.split == 'test'].set_index('image')
+    copies = test.loc[[i for i in c.index if i not in set(same.image)]].reset_index()
+    copies = copies.assign(patient=pd.NA, reason='near-copy once crops, shifts and mirroring are reversed', r_highest=copies.image.map(c.r_highest),
+                           training_image=copies.image.map(c.training_image))
+    aside = pd.concat([same.assign(reason='patient in the training part'), copies])
+    aside['patient'] = aside.patient.astype('Int64')
+    aside['order'] = aside.image.map({i: n for n, i in enumerate(b.image)})
+    columns = ['release', 'subset', 'image', 'recording_group', 'merged_unit', 'reason', 'patient', 'r_highest', 'training_image']
+    aside.sort_values('order')[columns].to_csv(os.path.join(OUT, 'test_set_aside.csv'), index=False, lineterminator='\r\n')
+    print(f'{len(aside)} test images set aside')
 print(f'{len(near)} test images at 0.90 <= r < 0.95; {len(same)} test images of {len(both)} patients who are also in training')

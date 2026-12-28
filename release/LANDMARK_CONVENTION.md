@@ -36,4 +36,4 @@ The AoP cannot show whether a file stores (x, y) or (y, x), because exchanging t
 - `scripts/check_aop.py` recomputes each release's AoP from its points and compares it with the release's own values.
 - `release/audit_out/step5/iugc_test_sizes.csv` gives, for every IUGC 2025 test image, the AoP from its points on the 256 x 256 grid next to the AoP in the release's file.
 
-All models of the paper that learn landmarks were trained with this convention. Models trained on the files as they come, with the mixed order, are in `release/runs_original_landmark_order/` (Finding 3).
+All models of the paper that learn landmarks were trained with this convention. Models trained on the files as they come, with the mixed order, are in `release/runs_original_landmark_order/` (Finding 2).

@@ -3,7 +3,7 @@
 
     python tests/test_earlier_states.py
 
-  DN_LANDMARK_ORDER=shipped   IUGC 2025 points as the files give them (Finding 3)
+  DN_LANDMARK_ORDER=shipped   IUGC 2025 points as the files give them (Finding 2)
   DN_STALE_BN=1               averaged weights with the BatchNorm statistics of the untrained network
   DN_PROB_HEATMAPS=1          SimCC-style and TokenPose-style return probabilities instead of logits
 """

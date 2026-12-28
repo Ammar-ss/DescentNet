@@ -107,7 +107,7 @@ def evaluate_model(m, loader, samples, device, tta, fwd_kw, seg_metrics_full, so
                     sm = seg_metrics_full(pm, gm)
                     r.update(dice=sm['dice'], iou=sm['iou'], hd95_px=sm['hd95'],
                              hd95_mm=sm['hd95'] * r['pixel_size'], bf1=sm['boundary_f1'],
-                             hd95_all_px=sm['hd95_all_pixels'])      # from all mask pixels, for Finding 6 only
+                             hd95_all_px=sm['hd95_all_pixels'])      # from all mask pixels, for Finding 4 only
                 if r['has_lmk'] and do_lmk:
                     gt = batch['lmk_tp'][b].cpu().numpy()
                     gv = batch['lmk_tp_valid'][b].cpu().numpy().astype(bool)

@@ -1,0 +1,19 @@
+network,trained_on,test_image,runs,landmark_error_px,landmark_error_px_sd,aop_error_deg,aop_error_deg_sd,bias_widest_third,bias_widest_third_sd,sensitivity_120,sensitivity_120_sd,specificity_120,specificity_120_sd
+A4,"true shape, crop",as released,3,7.1006,0.1667,5.7646,0.2351,-6.3688,0.9640,0.6345,0.0456,0.9848,0.0037
+A4,"true shape, crop",squeezed,3,8.1907,0.1886,6.4608,0.1253,-7.1809,0.8754,0.6386,0.0319,0.9817,0.0014
+A4,"true shape, crop",both axes,3,8.5581,0.1637,7.7937,0.1980,-11.3206,0.0765,0.4096,0.0434,0.9920,0.0014
+PHD-Net-style,"true shape, crop",as released,3,7.4043,0.1770,5.8860,0.3927,-6.0783,0.9000,0.5743,0.0184,0.9769,0.0159
+PHD-Net-style,"true shape, crop",squeezed,3,9.2278,0.3068,6.3557,0.1828,-6.4163,1.4731,0.5422,0.0869,0.9705,0.0193
+PHD-Net-style,"true shape, crop",both axes,3,9.2130,0.6895,7.5527,0.3917,-10.4242,0.3554,0.2691,0.0184,0.9904,0.0063
+A4,"true shape, pad",as released,3,7.2300,0.1615,5.7519,0.2002,-6.1864,0.4283,0.6506,0.0525,0.9841,0.0037
+A4,"true shape, pad",squeezed,3,8.5776,0.0283,6.7784,0.1719,-8.0268,0.4109,0.5863,0.0556,0.9825,0.0060
+A4,"true shape, pad",both axes,3,8.6600,0.2849,8.1233,0.3987,-11.8228,0.5051,0.4378,0.0726,0.9912,0.0055
+A4,"true shape, pad",full size,3,8.7136,0.4327,6.7831,1.0117,-4.9248,2.2619,0.6747,0.0733,0.9633,0.0060
+PHD-Net-style,"true shape, pad",as released,3,8.2112,0.3145,6.4049,0.2338,-7.1219,0.4186,0.4859,0.0184,0.9809,0.0048
+PHD-Net-style,"true shape, pad",squeezed,3,9.7248,0.3429,6.9853,0.1229,-7.5276,0.6448,0.4900,0.0387,0.9681,0.0050
+PHD-Net-style,"true shape, pad",both axes,3,9.1822,0.5095,8.4844,0.0868,-12.6454,0.6470,0.1847,0.0184,0.9944,0.0037
+PHD-Net-style,"true shape, pad",full size,3,11.7579,1.5935,9.5811,0.7964,0.9735,0.5256,0.7871,0.0543,0.8684,0.0187
+A4,squeezed frames,as released,3,7.7109,0.2033,6.1872,0.2256,-6.7839,0.3034,0.5582,0.0368,0.9904,0.0024
+A4,squeezed frames,squeezed,3,7.1934,0.0643,5.7324,0.2102,-5.7323,0.5557,0.6747,0.0434,0.9809,0.0086
+PHD-Net-style,squeezed frames,as released,3,8.1937,0.3555,6.5524,0.4079,-7.5117,2.1017,0.4859,0.1010,0.9825,0.0084
+PHD-Net-style,squeezed frames,squeezed,3,7.7139,0.0897,6.0321,0.1885,-6.3371,0.8037,0.5823,0.0303,0.9761,0.0104

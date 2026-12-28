@@ -533,6 +533,14 @@ def test_make_notebooks(tmp):
         assert f'`{nb}.ipynb`' in sheet and 'Same-size control' in sheet
     assert M.CONTROL['F1'] == [['paper-small', 'seg_unet', 1], ['paper-small', 'seg_unet', 2],
                                ['paper-small', 'lmk_phdnet', 1], ['paper-small', 'lmk_phdnet', 2]]
+    for nb, jobs in M.SHAPE.items():                         # frames in their true shape
+        d = json.load(open(os.path.join(out, 'kaggle', 'notebooks', f'{nb}.ipynb')))
+        code = ''.join(d['cells'][1]['source'])
+        compile(code, nb, 'exec')
+        ns = {}
+        exec(code.split('hits = ')[0], ns)
+        assert ns['NOTEBOOK'] == nb and ns['JOBS'] == jobs and len(jobs) == 6 and f'`{nb}.ipynb`' in sheet, nb
+        assert {j[0] for j in jobs} == {'benchmark-crop' if nb == 'R1' else 'benchmark-pad'}, nb
     assert M.check_zoom_plan() == 9
     for nb, jobs in M.ZOOM.items():                          # the out-of-range zoom test
         d = json.load(open(os.path.join(out, 'kaggle', 'notebooks', f'{nb}.ipynb')))

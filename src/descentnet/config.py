@@ -56,7 +56,7 @@ if CFG['SPLIT'] not in ('paper', 'benchmark'):
 _ss = os.environ.get('DN_SPLIT_SEED', '').strip().lower()       # overrides split_seed: a number, or 'none' (the split follows the seed)
 if _ss:
     CFG['SPLIT_SEED'] = None if _ss in ('none', 'null') else int(_ss)
-# Three earlier states of the pipeline that the paper reports (Finding 3 and the errors in our own pipeline). They are off
+# Three earlier states of the pipeline that the paper reports (Finding 2 and the errors in our own pipeline). They are off
 # by default. scripts/train_paper.py switches them on for the comparison runs only, and nothing else should use them.
 #   DN_LANDMARK_ORDER=shipped   the landmark columns of IUGC 2025 as the files give them, not in one anatomical order
 #   DN_STALE_BN=1               the averaged weights keep the BatchNorm statistics of the untrained network

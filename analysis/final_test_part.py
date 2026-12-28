@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scores on the final test part of the de-duplicated split (Tables S15, S24 and S33)
+"""Scores on the final test part of the de-duplicated split (Tables S15, S24 and S34)
 
 The split was drawn with 2,830 test images. 326 of them were set aside later (release/split/test_set_aside.csv), so 2,504
 remain, 1,620 with masks and 966 with landmarks. This script scores the stored results of every run again on these images,

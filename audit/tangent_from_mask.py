@@ -132,7 +132,7 @@ def samples(a):
         right, left, fh = (np.array(ast.literal_eval(r[k[c]]), float) / 2 for c in ('ps1', 'ps2', 'aop tangency'))
         out.append(dict(set='held-out', id=r[k['filename']].rsplit('.', 1)[0], dataset='IUGC2024', domain=2,
                         image=os.path.join(a.iugc_test, r[k['filename']]), gt=[tuple(left), tuple(right), tuple(fh)]))
-    return out                                    # the file lists the symphysis ends in the other order (Finding 3)
+    return out                                    # the file lists the symphysis ends in the other order (Finding 2)
 
 
 def infer(a):

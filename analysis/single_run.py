@@ -74,7 +74,7 @@ def pair(n, keys, c, s=SEED, a='paper', b='benchmark', groups=False):
     m, lo, hi = boot(d, g); return dict(n=len(j), earlier=j.a.mean(), earlier_sd=j.a.std(ddof=1), new=j.b.mean(), new_sd=j.b.std(ddof=1), diff=m, lo=lo, hi=hi)
 
 
-# ---------------------------------------------------------------- the split comparison (Table VI)
+# ---------------------------------------------------------------- the split comparison (Table S33)
 rows = []
 for n in ['main', 'abl_A4', 'abl_A4_scale'] + MASK[2:] + LMK[2:]:
     for c, keys, g in (('dice', 'masks_independent', True), ('landmark_error_px', 'landmarks_heldout', False), ('aop', 'landmarks_heldout', False), ('landmark_error_px', 'landmarks_never_seen', False), ('aop', 'landmarks_never_seen', False)):
@@ -104,7 +104,7 @@ for n in ['main', 'abl_A4'] + MASK[2:] + LMK[2:]:
 Q = pd.DataFrame(rows); save(Q, 'split_difference_every_seed'); worse = np.where(Q.metric == 'dice', Q['diff'] < 0, Q['diff'] > 0)
 print('pairs of runs that did worse on the de-duplicated split:', Q.assign(w=worse).groupby('metric').w.agg(['sum', 'size']).to_dict()); print(Q.groupby('metric')['diff'].agg(['min', 'max']))
 
-# ---------------------------------------------------------------- the Dice gap (Table S17)
+# ---------------------------------------------------------------- the Dice gap in the runs with seed 42 (Table S19 has the three runs)
 D = pd.DataFrame({n: (lambda a, b: (b - a))(col(('paper', n, SEED), 'masks_independent', 'dice'), col(('benchmark', n, SEED), 'masks_independent', 'dice')) for n in MASK}).dropna()
 g, sm, rel = new.recording_group.reindex(D.index).to_numpy(), sim.reindex(D.index).to_numpy(), D.index.get_level_values(0).to_numpy(); w = np.array([patient.get(video(i[1])) for i in D.index], object)
 old['patient'] = old.image.map(video).map(patient); seen = set(old[(old.split == 'train') & old.patient.notna()].patient); ino = np.array([x in seen for x in w]); rows = []
@@ -116,7 +116,7 @@ gap_rel = {r: D[rel == r].mean(axis=1).mean() for r in share.index if (rel == r)
 strict = [i for i in D.index if i in S['masks_independent_strict']]; print('strict common images', len(strict), {name(n): round(D.loc[strict, n].mean(), 4) for n in MASK})
 common = {p: pd.Series({n: col((p, n, SEED), 'masks_independent', 'dice').mean() for n in MASK}) for p in ('paper', 'benchmark')}; print('spread of the six on the common images', {p: round(v.max() - v.min(), 4) for p, v in common.items()}, 'Spearman', round(cp.spearman(common['paper'], common['benchmark']), 2))
 
-# ---------------------------------------------------------------- own test sets (Table S28)
+# ---------------------------------------------------------------- own test sets (Table S34 has the final test part)
 bad = set(b[b.reset_index().set_index(['release', 'id']).image.map(video).map(patient).isin(set(new[(new.split == 'train')].image.map(video).map(patient).dropna()))].index); rows = []
 for n in ['main', 'abl_A4', 'abl_A4_scale'] + MASK[2:] + LMK[2:]:
     for c, ind, ow in (('dice', 'masks_independent', 'paper_test_masks'), ('landmark_error_px', 'landmarks_heldout', 'paper_test_landmarks')):
@@ -138,7 +138,7 @@ for n in LMK:
     for k in pd.unique(s): a, lo, hi = boot(d[s == k]); rows.append(dict(network=name(n), batch=k, n=int((s == k).sum()), diff=a, lo=lo, hi=hi))
 save(pd.DataFrame(rows), 'batches')
 
-# ---------------------------------------------------------------- the angle in every run (Table S27)
+# ---------------------------------------------------------------- the angle in every run (Table S30)
 def deming(p, t): sx, sy, sxy = p.var(ddof=1), t.var(ddof=1), np.cov(p, t)[0, 1]; q = (sy - sx + np.sqrt((sy - sx) ** 2 + 4 * sxy ** 2)) / (2 * sxy); return t.mean() - q * p.mean(), q
 
 
@@ -166,7 +166,7 @@ for n in LMK:
         rows.append(dict(network=name(n), seed=s, earlier=f(u, hi, True).mean(), new=f(v, hi, True).mean(), change=a, lo=lo, hi=up, spec_change=c[0]))
 save(pd.DataFrame(rows), 'cutoff_every_seed')
 
-# ---------------------------------------------------------------- zoom, run by run (Tables S20 and S21)
+# ---------------------------------------------------------------- zoom, run by run (Table S23, and S24 on the final test part)
 Z = {}
 for (p, n, s), v in found.items():
     if p == 'benchmark' and v['zoom'] is not None: Z[(n, s)] = [(v['per_image'], v['zoom'])]

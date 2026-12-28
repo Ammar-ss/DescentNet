@@ -16,6 +16,7 @@ and the note on the landmark order.
 import argparse
 import glob
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -46,7 +47,11 @@ AUDIT = {
     'step10/D_gallery_values.csv': 'audit_out/step10/D_gallery_values.csv', 'step10/E_cpu_timing.csv': 'audit_out/step10/E_cpu_timing.csv',
     'leak_check/test_neighbours.csv': 'split/test_closest_train.csv', 'leak_check/known_pairs.csv': 'audit_out/leak_check/known_pairs.csv',
     'leak_check/thresholds.csv': 'audit_out/leak_check/thresholds.csv', 'leak_check/LEAK_CHECK.md': 'audit_out/leak_check/LEAK_CHECK.md',
-    'left_out_release/overlap.csv': 'left_out_release/overlap.csv'}
+    'left_out_release/overlap.csv': 'left_out_release/overlap.csv',
+    'shape/image_shape.csv': 'shape/image_shape.csv', 'shape/labels_shape.csv': 'shape/labels_shape.csv',
+    'shape/squeeze_points.csv.gz': 'shape/squeeze_points.csv.gz', 'shape/squeeze_runs.csv': 'shape/squeeze_runs.csv',
+    'shape/first_runs_points.csv.gz': 'shape/first_runs_points.csv.gz', 'challenge/test_images.csv': 'challenge/test_images.csv',
+    'challenge/test_images_with_duplicate.csv': 'challenge/test_images_with_duplicate.csv', 'challenge/splits.csv': 'challenge/splits.csv'}
 FOLDERS = {'step5/aop': 'audit_out/step5/aop', 'altered_copies': 'altered_copies', 'second_measure': 'second_measure',
            'outline_reading': 'outline_reading'}
 FIXED = ('split/jnu_ifm_patients.csv', 'LANDMARK_CONVENTION.md')
@@ -126,7 +131,7 @@ class Collector:
         p = os.path.join(self.rel, 'runs', 'eval', 'per_image.csv')
         if os.path.isfile(p):
             d = pd.read_csv(p)
-            if 'hd95_all_px' in d:                           # release/runs/eval keeps the HD95 from all mask pixels (Finding 6)
+            if 'hd95_all_px' in d:                           # release/runs/eval keeps the HD95 from all mask pixels (Finding 4)
                 d['hd95_px'], d['hd95_mm'] = d.hd95_all_px, d.hd95_all_px * d.pixel_size
                 d.drop(columns='hd95_all_px').to_csv(p, index=False)
         else:
@@ -142,9 +147,11 @@ class Collector:
         self.metrics('runs_second_softmax/seed42', 'runs_original_landmark_order/broken_baselines', '*')
         for k in EXPLAIN:
             self.copy(os.path.join(base, 'xai', 'main', k + '.csv'), f'explain/{k}.csv')
-        for src, dst in (('retraining', 'retraining/results_own.zip'), ('zoom_range', 'zoom_range/results/results_own.zip')):
+        shaped = lambda f: re.search(r'[\\/]benchmark(crop|pad)__', f) is not None
+        for src, dst, keep in (('retraining', 'retraining/results_own.zip', lambda f: not shaped(f)), ('retraining', 'shape/true_shape/results_own.zip', shaped),
+                               ('zoom_range', 'zoom_range/results/results_own.zip', lambda f: True)):
             files = [f for s in ('eval', 'logs') for f in sorted(glob.glob(os.path.join(ROOT, src, s, '**', '*'), recursive=True))
-                     if os.path.isfile(f) and not f.endswith('.npz')]
+                     if os.path.isfile(f) and not f.endswith('.npz') and keep(f)]
             if not files:
                 self.missing.append(dst)
                 continue

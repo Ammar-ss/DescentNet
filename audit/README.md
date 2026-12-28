@@ -1,6 +1,6 @@
 # The audit scripts
 
-These scripts produced the findings of the paper from the trained checkpoints, on a CPU. They were run in the order below on a MacBook Air (Apple M5) between 1 and 8 December 2026, from a work folder outside the repository. `python3 reproduce.py --stages audit` runs all of them.
+These scripts produced the findings of the paper from the trained checkpoints, on a CPU. They were run in the order below on a MacBook Air (Apple M5) in December 2026, from a work folder outside the repository. `python3 reproduce.py --stages audit` runs all of them.
 
 For the repository the paths and names were changed (the model is called DescentNet, the work folder is set by `DESCENTNET_WORK`), parts of step 2 that step 3 repeats were removed, and the scripts now accept checkpoints that you trained yourself. The computations are the same. From this repository they were run on a small set of made-up images and not again on all real ones.
 
@@ -28,7 +28,7 @@ None of them trains a model. Each run saves its work part by part, so after a st
 | `step6.py` | builds the de-duplicated split from recording groups (JNU-IFM video, MF-Video recording, IUGC 2025 batch, single PSFHS image), with groups merged across releases when any two images correlate at r >= 0.95, official IUGC 2025 test kept in test, the rest split per release, and the near-copies of test images in the unlabelled IUGC 2025 pool | `split/`, `audit_out/step6/` | the de-duplicated split |
 | `step7.py` | the qualitative figures with landmarks, masks and twins | | Figs. with images |
 | `step8.py` | heatmaps, uncertainty, attention and Grad-CAM maps for the images of step 7 | | map figures |
-| `step9.py` | the model-randomisation check of the landmark Grad-CAM maps on 40 images with five random copies per model | `audit_out/step9/` | explanation maps |
+| `step9.py` | the model-randomisation check of the landmark Grad-CAM maps on 40 images with five random copies per model | `audit_out/step9/` | not in the paper |
 | `step10.py` | other decoders on the same heatmaps (A), random galleries (D), CPU timing (E), AoP error on corrupted and zoomed images (B) and the mask threshold (C) | `audit_out/step10/` | decoders, corruptions and zoom, threshold, galleries |
 | `second_measure.py` | the search for shared images again, with a perceptual hash and ResNet-50 features on the thumbnails of step 6, thresholds set so that no two different patients match (run on 23 December 2026) | `second_measure/` | other measures |
 
@@ -38,7 +38,7 @@ Notes on single steps.
 
 - The BatchNorm part of `step3.py` compares the averaged and the raw weights of the 17 runs in `runs_stale_batchnorm/`, which `scripts/train_paper.py --groups stale_batchnorm` trains. Without them add `--skip bn`.
 - The part `seeds` of `step4.py` scores the two DescentNet models of `runs_other_splits/`. Without them add `--skip seeds`.
-- `step8.py` also draws the encoder map figure of the supplement (Fig. S4).
+- `step8.py` also draws maps of the encoder, and `step9.py` checks the explanation maps. Neither is in the paper.
 - `step10.py` has a part F (flip test-time augmentation for landmarks) that was added after the run and is not in the paper.
 
 ## Other files
@@ -111,7 +111,7 @@ python3 -I audit/leak_check.py --data ~/descentnet_work/data --cache cache --out
 
 ## Copies that were cropped, shifted or mirrored
 
-`altered_copies.py` repeats the search for shared images after undoing crops of up to 5% per side, shifts of up to 3% and mirroring (30 combinations per pair), for both splits, for JNU-IFM frames of different patients and for copies made on the spot (Section III-D and Table S5 of the paper). It needs step 6's `thumbs.npz`, numpy and OpenCV, and takes about three minutes on a laptop CPU. The last argument, the data folder, is needed only for the made copies. Results are in `release/altered_copies/`.
+`altered_copies.py` repeats the search for shared images after undoing crops of up to 5% per side, shifts of up to 3% and mirroring (30 combinations per pair), for both splits, for JNU-IFM frames of different patients and for copies made on the spot (Section 3.4 and Table S5 of the paper). It needs step 6's `thumbs.npz`, numpy and OpenCV, and takes about three minutes on a laptop CPU. The last argument, the data folder, is needed only for the made copies. Results are in `release/altered_copies/`.
 
 ```bash
 python3 audit/altered_copies.py cache/thumbs.npz release/split altered_copies ~/descentnet_work/data
@@ -125,9 +125,39 @@ python3 audit/altered_copies.py cache/thumbs.npz release/split altered_copies ~/
 python3 -I audit/left_out_release.py cache/thumbs.npz release/split/paper_split.csv release/left_out_release/overlap.csv
 ```
 
+## The MICCAI 2023 challenge images
+
+`challenge_set.py` counts the copies of test images in the official split of the challenge and in 1,000 random splits of each kind that published methods used (Finding 1, Table 9 and Section S1.1 of the paper). It writes `release/challenge/`, with the list of the 120 official test images that have a duplicate in the official training set. It needs step 6's `thumbs.npz` and numpy, and takes about two minutes on a CPU.
+
+```bash
+python3 audit/challenge_set.py cache/thumbs.npz release/split release/challenge
+```
+
+## The shape of the images
+
+Three scripts belong to Finding 3 of the paper. Their results are in `release/shape/`.
+
+`image_shape.py` measures from the two arcs of the sector by which factor the width of an image has to be multiplied (Table S10). It needs the four releases and takes about ten minutes.
+
+```bash
+python3 audit/image_shape.py --out release/shape/image_shape.csv
+```
+
+`label_angles.py` computes the AoP of every label as stored and with the width restored (Tables S11 and S28), in a few seconds and without images.
+
+```bash
+python3 audit/label_angles.py --out release/shape/labels_shape.csv
+```
+
+`squeeze_test.py` scores a trained landmark network on the 501 held-out images at other widths (Tables 10 and S31). With `--runs` it scores every run of these tables whose weights are in this repository.
+
+```bash
+python3 audit/squeeze_test.py --runs . --out squeeze_test
+```
+
 ## The head point from the predicted mask
 
-`tangent_from_mask.py` reads the head tangent point from the outline of a network's own mask instead of its heatmap (Finding 8, Fig. 13 and Table S24 of the paper). `infer` needs the images, `out/step3/samples_split.csv` from `step3.py` and the checkpoints of DescentNet, A4 and DTNet-style, runs on a CPU (DTNet-style takes about an hour) and goes on where it stopped. `score` needs only the masks and points in `release/outline_reading/`.
+`tangent_from_mask.py` reads the head tangent point from the outline of a network's own mask instead of its heatmap (Finding 5, Fig. S11 and Table S27 of the paper). `infer` needs the images, `out/step3/samples_split.csv` from `step3.py` and the checkpoints of DescentNet, A4 and DTNet-style, runs on a CPU (DTNet-style takes about an hour) and goes on where it stopped. `score` needs only the masks and points in `release/outline_reading/`.
 
 ```bash
 python3 audit/tangent_from_mask.py infer --split $DESCENTNET_WORK/out/step3/samples_split.csv --data $DESCENTNET_WORK --iugc-test $DESCENTNET_WORK/data/IUGC_Ultrasound_Dataset/Dataset/Testing --ckpt runs/seed42 --out outline_reading

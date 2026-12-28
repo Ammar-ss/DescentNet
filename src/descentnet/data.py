@@ -90,6 +90,64 @@ def iugc_release_aop(folder):
 # ---- resizing and augmentation ----
 TARGET = 256
 
+# The shape of a frame (Finding 3). Nearly all images were squeezed into a square, by their release or by the resize below.
+# DN_SHAPE trains and scores a network on frames in their true shape instead. It is off by default, and every image is then
+# resized to a square, as in all other runs of the paper.
+#   DN_SHAPE=crop   the width of a squeezed frame is restored and the central square of the frame is kept. The anatomy then
+#                   has the scale of the official test images of IUGC 2025, which are square in their true shape and stay
+#                   as they are
+#   DN_SHAPE=pad    the width is restored and the whole frame is drawn on a black square, so every frame, the test images
+#                   included, covers 203 of the 256 rows
+WIDTH = 1295 / 1026          # true width of a frame over its height, the size of the JNU-IFM frames (audit/image_shape.py)
+PAD_ROWS = 203               # 256 / WIDTH, the height at which a whole frame fits the square
+
+
+def frame_shape():
+    """'' (a square, the default), 'crop' or 'pad', from DN_SHAPE"""
+    v = os.environ.get('DN_SHAPE', '').strip().lower()
+    if v not in ('', 'crop', 'pad'):
+        raise ValueError(f"DN_SHAPE must be empty, 'crop' or 'pad', not {v!r}")
+    return v
+
+
+def true_width(sample):
+    """True width of the frame over its height. The official test images of IUGC 2025 and batch 4 of its validation images
+    are squares in their true shape (1). Every other image is a frame of 1295 x 1026 pixels or one squeezed to a square."""
+    if sample.get('dataset') == 'IUGC2024':
+        folder, name = str(sample['image_path']).replace('\\', '/').split('/')[-2:]
+        folder = folder.lower()
+        if folder.startswith('test') or (folder.startswith('val') and name.startswith('4_')):
+            return 1.0
+    return WIDTH
+
+
+def _pad_columns(width):
+    return min(TARGET, int(round(PAD_ROWS * width)))
+
+
+def canvas_map(width, shape):
+    """(ax, bx, ay, by): the point (x, y) of the frame on the 256 x 256 grid lies at (ax x + bx, ay y + by) on the canvas"""
+    if shape == 'crop':
+        return width, 127.5 * (1.0 - width), 1.0, 0.0
+    if shape == 'pad':
+        ax, ay = _pad_columns(width) / TARGET, PAD_ROWS / TARGET
+        left, top = (TARGET - _pad_columns(width)) // 2, (TARGET - PAD_ROWS) // 2
+        return ax, left + 0.5 * ax - 0.5, ay, top + 0.5 * ay - 0.5
+    return 1.0, 0.0, 1.0, 0.0
+
+
+def draw_frame(img, width, shape, resample):
+    """A PIL image drawn on the 256 x 256 canvas in the given shape. The margins of 'pad' take the darkest value of the image"""
+    if shape == 'crop':
+        w, h = img.size
+        return img.resize((TARGET, TARGET), resample, box=(w / 2 - w / width / 2, 0, w / 2 + w / width / 2, h))
+    if shape == 'pad':
+        canvas = Image.new('L', (TARGET, TARGET), img.getextrema()[0])
+        canvas.paste(img.resize((_pad_columns(width), PAD_ROWS), resample),
+                     ((TARGET - _pad_columns(width)) // 2, (TARGET - PAD_ROWS) // 2))
+        return canvas
+    return img.resize((TARGET, TARGET), resample)
+
 def _read_mha_as_array(path: str) -> np.ndarray:
     itk_img = sitk.ReadImage(str(path))
     arr = sitk.GetArrayFromImage(itk_img).astype(np.float32)
@@ -864,7 +922,7 @@ class IUGC2024Dataset:
             ps1  = a.get('PS2'); ps2 = a.get('PS1')
             fh1  = None
             fh2  = a.get('FH2') if a.get('FH2') is not None else a.get('FH1')
-            if C.LANDMARK_ORDER == 'shipped':     # Finding 3 only: the columns as the files give them
+            if C.LANDMARK_ORDER == 'shipped':     # Finding 2 only: the columns as the files give them
                 ps1, ps2, fh1, fh2 = a.get('PS1'), a.get('PS2'), a.get('FH1'), a.get('FH2')
             aop  = a.get('AoP')
             has_lmk = any(p is not None for p in [ps1, ps2, fh1, fh2])
@@ -1639,23 +1697,24 @@ class DNDataset(Dataset):
     """
     AUGMENT_P = 0.5
 
-    def __init__(self, samples, augment=True):
+    def __init__(self, samples, augment=True, shape=None):
         self.samples = samples
         self.augment = augment
+        self.shape = frame_shape() if shape is None else shape     # '' (a square), 'crop' or 'pad', see DN_SHAPE above
 
     def __len__(self): return len(self.samples)
 
-    def _load_img(self, path):
+    def _load_img(self, path, width=1.0):
         ext = os.path.splitext(str(path))[1].lower()
         if ext in ('.mha', '.mhd', '.nii', '.nii.gz', '.nrrd'):
             arr = _read_mha_as_array(path)
             img = Image.fromarray((arr * 255).astype(np.uint8), mode='L')
         else:
             img = Image.open(path).convert('L')
-        img = img.resize((TARGET, TARGET), Image.BILINEAR)
+        img = draw_frame(img, width, self.shape, Image.BILINEAR)
         return np.array(img, dtype=np.float32) / 255.0
 
-    def _load_mask(self, path):
+    def _load_mask(self, path, width=1.0):
         if not path: return np.zeros((TARGET, TARGET), dtype=np.float32)
         ext = os.path.splitext(str(path))[1].lower()
         if ext in ('.mha', '.mhd', '.nii', '.nii.gz', '.nrrd'):
@@ -1663,7 +1722,7 @@ class DNDataset(Dataset):
             mask = Image.fromarray((arr * 255).astype(np.uint8), mode='L')
         else:
             mask = Image.open(path).convert('L')
-        mask = mask.resize((TARGET, TARGET), Image.NEAREST)
+        mask = draw_frame(mask, width, self.shape, Image.NEAREST)
         m = np.array(mask, dtype=np.float32)
         return (m > 0).astype(np.float32)
 
@@ -1718,9 +1777,10 @@ class DNDataset(Dataset):
         s   = self.samples[idx]
         dom = s.get('domain', 0)
 
-        img      = self._load_img(s['image_path'])
+        width    = true_width(s) if self.shape else 1.0
+        img      = self._load_img(s['image_path'], width)
         seg_path = s.get('segmentation_path') or s.get('mask_path')
-        mask     = self._load_mask(seg_path)
+        mask     = self._load_mask(seg_path, width)
         lmks     = s.get('landmarks', {})
         has_seg  = bool(s['task'].get('has_segmentation'))
 
@@ -1735,6 +1795,16 @@ class DNDataset(Dataset):
                 if _is_valid_coord(v):
                     lmk_tp_arr[i]   = [float(v[0]), float(v[1])]
                     lmk_tp_valid[i] = 1.0
+            has_lmk_tp = bool(lmk_tp_valid.any())
+
+        if self.shape and has_lmk_tp:            # the points move with the frame, and a point that is cut off does not count
+            ax, bx, ay, by = canvas_map(width, self.shape)
+            for i in range(4):
+                if lmk_tp_valid[i] > 0:
+                    x, y = ax * lmk_tp_arr[i, 0] + bx, ay * lmk_tp_arr[i, 1] + by
+                    inside = 1.0 <= x < TARGET - 1 and 1.0 <= y < TARGET - 1
+                    lmk_tp_arr[i] = [x, y] if inside else [0.0, 0.0]
+                    lmk_tp_valid[i] = float(inside)
             has_lmk_tp = bool(lmk_tp_valid.any())
 
         if self.augment:

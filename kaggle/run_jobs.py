@@ -12,7 +12,8 @@ as the benchmark split has (the same-size control, DN_TRAIN_MATCH=benchmark), an
 scores a finished run of the paper found among the inputs (the released weights). "zoom" trains nothing either: it
 takes a finished benchmark run from the attached output of the notebook that trained it (runs_benchmark/seed<s>/<name>
 with DONE) and scores it at the zoom levels of ZOOM_LEVELS, inside and outside the 0.8 to 1.25 range of the scale
-augmentation (the out-of-range zoom test). Each GPU takes the next unfinished
+augmentation (the out-of-range zoom test). "benchmark-crop" and "benchmark-pad" train on the de-duplicated split with every
+frame in its true shape (DN_SHAPE=crop or pad, Finding 3) and are scored with scripts/shape_eval.py. Each GPU takes the next unfinished
 job from the list, so the order of the list is the order of priority. After a run has trained, the same GPU scores it with scripts/protocol_eval.py.
 
 What it does, in order:
@@ -66,8 +67,12 @@ def log(msg):
         print(f'[{(time.time() - T0) / 3600:5.2f} h] {msg}', flush=True)
 
 
+SHAPES = {'benchmark-crop': 'crop', 'benchmark-pad': 'pad'}      # protocols that train on frames in their true shape
+
+
 def job_id(job):
     """benchmark__main__s42, paper__abl_A4__s1, papersmall__seg_unet__s1 for the same-size control,
+    benchmarkcrop__abl_A4__s1 for a run on frames in their true shape,
     paperscore__main__s1 for a run of the paper only scored here, or zoom__abl_A4__s1 for the out-of-range zoom test"""
     proto, name, seed = job
     return f'{proto.replace("-", "")}__{name}__s{seed}'
@@ -324,7 +329,8 @@ def bring_back_previous(input_root, work, notebook):
         if st.get('notebook') != notebook:
             log(f'runs not taken from {d}: it is the output of notebook {st.get("notebook")}, not {notebook}')
             continue
-        for sub in ('runs_benchmark', 'runs_paper', 'runs_papersmall', 'runs_paperscore', 'runs_zoom', 'eval', 'logs'):
+        for sub in ('runs_benchmark', 'runs_paper', 'runs_papersmall', 'runs_paperscore', 'runs_zoom', 'runs_benchmarkcrop',
+                    'runs_benchmarkpad', 'eval', 'logs'):
             if os.path.isdir(os.path.join(d, sub)):
                 shutil.copytree(os.path.join(d, sub), os.path.join(work, sub), dirs_exist_ok=True)
         last = max(last, int(st.get('session', 1)))
@@ -420,7 +426,8 @@ def pack_results(work, notebook):
         for p in sorted(glob.glob(os.path.join(work, 'runs_*', 'seed*', '*', '*'))):
             if os.path.basename(p) in ('metrics.json', 'DONE', 'FAILED'):
                 f.write(p, os.path.relpath(p, work))
-        for p in ('STATUS.md', 'status.json'):
+        for p in ('STATUS.md', 'status.json', 'shape_runs.csv', 'shape_means.csv', 'shape_differences.csv',
+                  'frames_as_trained_crop.png', 'frames_as_trained_pad.png'):
             if os.path.exists(os.path.join(work, p)):
                 f.write(os.path.join(work, p), p)
     return z
@@ -464,12 +471,13 @@ def do_job(gpu, job, ctx):
     score_only = proto == 'paper-score'
     small = proto == 'paper-small'
     zoom_only = proto == 'zoom'
-    root = os.path.join(work, 'runs_paperscore' if score_only else ('runs_papersmall' if small else f'runs_{proto}'))
-    proto = 'paper' if (score_only or small) else ('benchmark' if zoom_only else proto)   # the split it trained on
+    shape = SHAPES.get(proto, '')
+    root = os.path.join(work, 'runs_paperscore' if score_only else ('runs_' + proto.replace('-', '')))
+    proto = 'paper' if (score_only or small) else ('benchmark' if (zoom_only or shape) else proto)   # the split it trained on
     run_dir = os.path.join(root, f'seed{seed}', name)
     ev_dir = os.path.join(work, 'eval', jid)
     logfile = os.path.join(work, 'logs', jid + '.log')
-    env = dict(ctx['env'], CUDA_VISIBLE_DEVICES=str(gpu), DN_SPLIT=proto)
+    env = dict(ctx['env'], CUDA_VISIBLE_DEVICES=str(gpu), DN_SPLIT=proto, DN_SHAPE=shape)
     if small:
         env['DN_TRAIN_MATCH'] = 'benchmark'
     set_state(jid, gpu=gpu)
@@ -522,8 +530,9 @@ def do_job(gpu, job, ctx):
     set_state(jid, state='scoring', note='')
     log(f'GPU {gpu}: score {jid}')
     write_status(ctx)
-    res = run_proc(ctx['eval_cmd'](name, seed, proto, run_dir, ev_dir) + (['--zooms', ZOOM_LEVELS] if zoom_only else []),
-                   dict(env, DN_SPLIT='benchmark', DN_TRAIN_MATCH=''),
+    cmd = (ctx['shape_cmd'](name, seed, shape, run_dir, ev_dir) if shape else
+           ctx['eval_cmd'](name, seed, proto, run_dir, ev_dir) + (['--zooms', ZOOM_LEVELS] if zoom_only else []))
+    res = run_proc(cmd, dict(env, DN_SPLIT='benchmark', DN_TRAIN_MATCH=''),
                    ctx['repo'], logfile, deadline)
     if res == 'ok' and os.path.exists(os.path.join(ev_dir, 'DONE')):
         for p in glob.glob(os.path.join(run_dir, '*_last.pth')):    # the optimizer state is no longer needed
@@ -578,9 +587,9 @@ def main(argv=None):
 
     jobs = json.loads(a.jobs)
     for j in jobs:
-        if len(j) != 3 or j[0] not in ('benchmark', 'paper', 'paper-small', 'paper-score', 'zoom'):
+        if len(j) != 3 or j[0] not in ('benchmark', 'paper', 'paper-small', 'paper-score', 'zoom', *SHAPES):
             raise SystemExit(f'bad job {j}: use [protocol, name, seed] with protocol benchmark, paper, paper-small, '
-                             'paper-score or zoom')
+                             'paper-score, zoom, benchmark-crop or benchmark-pad')
     STATE.clear()
     ORDER.clear()
     for j in jobs:
@@ -632,11 +641,20 @@ def main(argv=None):
     if not a.fake:
         # load the data once before the GPUs start: checks that every image of the split files is found, and fills
         # the MF-Video frame cache so that the two GPUs do not both write it at the same time
-        protos = sorted({('paper' if j[0] in ('paper-score', 'paper-small') else ('benchmark' if j[0] == 'zoom' else j[0]))
-                         for j in jobs} | {'benchmark'})
-        log(f'checking the data for: {", ".join(protos)}')
-        res = run_proc([py, os.path.join(repo, 'kaggle', 'check_data.py'), '--protocols', ','.join(protos)],
-                       env, repo, os.path.join(work, 'logs', 'check_data.log'), ctx['deadline'])
+        protos = sorted({('paper' if j[0] in ('paper-score', 'paper-small') else ('benchmark' if j[0] == 'zoom' or j[0] in SHAPES
+                                                                                  else j[0])) for j in jobs} | {'benchmark'})
+        shapes = sorted({SHAPES[j[0]] for j in jobs if j[0] in SHAPES})
+        res = 'ok'
+        if shapes:                                       # ten seconds on drawn frames, with the versions installed here
+            res = run_proc([py, os.path.join(repo, 'tests', 'test_true_shape.py'), '--drawn'], env, repo,
+                           os.path.join(work, 'logs', 'check_data.log'), ctx['deadline'])
+            log(f'check of the true shape on drawn frames: {res}')
+        log(f'checking the data for: {", ".join(protos + shapes)}')
+        if res == 'ok':
+            cmd = [py, os.path.join(repo, 'kaggle', 'check_data.py'), '--protocols', ','.join(protos)]
+            if shapes:
+                cmd += ['--shapes', ','.join(shapes), '--picture', os.path.join(work, 'frames_as_trained')]
+            res = run_proc(cmd, env, repo, os.path.join(work, 'logs', 'check_data.log'), ctx['deadline'])
         log(f'data check: {res} (logs/check_data.log)')
         if res != 'ok':
             for jid in ORDER:
@@ -647,12 +665,16 @@ def main(argv=None):
     if a.fake:
         ctx['train_cmd'] = lambda name, seed, root: [py, a.fake, 'train', name, str(seed), root]
         ctx['eval_cmd'] = lambda name, seed, proto, run_dir, ev_dir: [py, a.fake, 'eval', run_dir, ev_dir]
+        ctx['shape_cmd'] = ctx['eval_cmd']
     else:
         ctx['train_cmd'] = lambda name, seed, root: [py, os.path.join(repo, 'scripts', 'run.py'), '--name', name,
                                                      '--seed', str(seed), '--save-root', root]
         ctx['eval_cmd'] = lambda name, seed, proto, run_dir, ev_dir: [
             py, os.path.join(repo, 'scripts', 'protocol_eval.py'), '--run-dir', run_dir, '--name', name,
             '--seed', str(seed), '--protocol', proto, '--out', ev_dir]
+        ctx['shape_cmd'] = lambda name, seed, shape, run_dir, ev_dir: [
+            py, os.path.join(repo, 'scripts', 'shape_eval.py'), '--run-dir', run_dir, '--name', name,
+            '--seed', str(seed), '--shape', shape, '--out', ev_dir]
 
     write_status(ctx)
     pending = list(jobs)
@@ -664,6 +686,11 @@ def main(argv=None):
             t.join(timeout=max(POLL * 3, 1))
         write_status(ctx)
     write_status(ctx, final=True)
+    if any(j[0] in SHAPES and STATE[job_id(j)]['state'] == 'done' for j in jobs) and not a.fake:
+        t = os.path.join(work, 'logs', 'shape_table.log')
+        run_proc([py, os.path.join(repo, 'scripts', 'shape_table.py'), '--eval', os.path.join(work, 'eval'), '--out', work],
+                 env, repo, t, time.time() + 1200)
+        print(open(t, errors='ignore').read(), flush=True)
     z = pack_results(work, a.notebook)
     print(open(os.path.join(work, 'STATUS.md')).read(), flush=True)
     log(f'results: {z}')

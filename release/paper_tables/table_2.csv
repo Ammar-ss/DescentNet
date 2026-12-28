@@ -1,0 +1,5 @@
+Release,Images,Hospitals and scanners,Labels,Grouping key,Earlier test
+PSFHS,"1,358 of 1,124 patients","two, Esaote MyLab and ObEye",symphysis and head masks,none,127
+JNU-IFM,"6,224 frames from 78 videos of 51 patients","one, Youkey D8",symphysis and head masks,"video, patient",596
+MF-Video,"2,575 (2,569 used), 40 and 300 labelled frames (train, val, test)","three, ObEye, Voluson P8 and Esaote MyLab","symphysis and head masks, four landmarks",recording time stamp,40
+IUGC 2025,"300 labelled and 33,466 unlabelled training images, 100 validation, 501 test","24 centres, the three above and Youkey Q7",three landmarks,batch number in the file name,94

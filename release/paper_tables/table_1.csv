@@ -1,0 +1,12 @@
+What the paper reports,Methods
+"Test set split off by image, no patient grouping stated",8
+"Test set split by patient or subject, as stated",4
+Official challenge test set,8
+Split not stated,3
+Images compared between releases by content,0
+Shared images removed by file number,1
+Search for near-copies within one release,1
+Leakage or memorising named as a risk here,4
+"Dice of head and symphysis as one mask, next to each",8
+Hausdorff distance (named HD95 in 11),19
+Distances in millimetres,7

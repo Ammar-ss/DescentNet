@@ -7,17 +7,17 @@ Reads only released files and writes one CSV per check to OUT.
 
   untouched_images   landmark error of DescentNet and the 12 re-implemented landmark networks on all 501 held-out images, on the 388 that
                      entered the earlier training part without labels and on the 113 that did not, and the rank correlation
-                     of the two orders (Section VI-D)
-  largest_group      what holds the largest merged group of the de-duplicated split together (Section III-D). Groups are
+                     of the two orders (Section 6.4 and Table S14)
+  largest_group      what holds the largest merged group of the de-duplicated split together (Section 3.4). Groups are
                      rebuilt from the closest match of each image in every subset, once with the recording groups of the
                      split and once with every IUGC 2025 image as a group of its own
   gain_by_release    Dice on in-split images with and without a duplicate, per release and model (Finding 1)
   symphysis_ends     share of held-out images on which a symphysis end lies more than a quarter of the symphysis length from
-                     the truth, for every run with stored points (Finding 5)
+                     the truth, for every run with stored points (Section S4.4)
   release_removed    scores of DescentNet, of its two further runs and of the ablations that remove a training release (D1, D2,
-                     D3) on in-split test images with a duplicate in MF-Video and on those without any duplicate (Finding 1)
+                     D3) on in-split test images with a duplicate in MF-Video and on those without any duplicate (Finding 1, Table 7)
   cdfr_label_order   in-split landmark error of DescentNet and of A1 (no CDFR) trained on the label files as shipped and in
-                     one checked order, three seeds (Finding 3)
+                     one checked order, three seeds (Finding 2)
 """
 import importlib.util
 import os

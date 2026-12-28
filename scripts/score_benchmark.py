@@ -4,7 +4,8 @@
     python scripts/score_benchmark.py --landmarks my_points.csv --masks my_masks/ --out my_scores/
 
 The ground truth is read from your copies of the four releases (configs/config.yaml), in the landmark order of
-release/LANDMARK_CONVENTION.md and on the 256 x 256 grid that the paper scores on. By default the test split is scored.
+release/LANDMARK_CONVENTION.md and on the 256 x 256 grid that the paper scores on. By default the test split is
+scored without the 326 images of release/split/test_set_aside.csv, as in the paper (--keep-set-aside scores them too).
 
 --landmarks   CSV with one row per image: release, image, PS1_x, PS1_y, PS2_x, PS2_y, FH2_x, FH2_y (FH1_x, FH1_y optional),
               in pixels of the 256 x 256 grid. release and image are written as in release/split/benchmark_split.csv
@@ -42,6 +43,14 @@ def aop(ps1, ps2, fh2):
 
 def valid(v):
     return v is not None and len(v) == 2 and all(np.isfinite(float(x)) for x in v) and 0 <= v[0] < 256 and 0 <= v[1] < 256
+
+
+def without_set_aside(samples, path=None):
+    """the samples without the test images that were set aside after the split was drawn"""
+    import csv
+    with open(path or os.path.join(ROOT, 'release', 'split', 'test_set_aside.csv'), newline='', encoding='utf-8') as fh:
+        aside = {(RELEASE_CODE[r['release']], stem(r['image'])) for r in csv.DictReader(fh)}
+    return [s for s in samples if (s['dataset'], stem(s['image_path'])) not in aside]
 
 
 def read_mask(path, size=256):
@@ -138,6 +147,7 @@ def main(argv=None):
     ap.add_argument('--landmarks', help='CSV of predicted points (see above)')
     ap.add_argument('--masks', help='folder of predicted masks (see above)')
     ap.add_argument('--split', default='test', choices=('train', 'val', 'test'))
+    ap.add_argument('--keep-set-aside', action='store_true', help='score the 326 test images that the paper leaves out as well')
     ap.add_argument('--out', default='benchmark_scores')
     a = ap.parse_args(argv)
     if not a.landmarks and not a.masks:
@@ -148,7 +158,9 @@ def main(argv=None):
     samples = D.load_all_datasets(C.PATHS, benchmark=True)
     tr, va, te = D.benchmark_split(samples, C.BENCHMARK_SPLIT_FILE)
     part = {'train': tr, 'val': va, 'test': te}[a.split]
-    reader = D.DNDataset([], augment=False)
+    if a.split == 'test' and not a.keep_set_aside:
+        part = without_set_aside(part)
+    reader = D.DNDataset([], augment=False, shape='')          # the truth stays on the plain grid, whatever DN_SHAPE says
     gt_mask = lambda s: reader._load_mask(s.get('segmentation_path') or s.get('mask_path')) > 0.5
     rows = score(part, read_points(a.landmarks) if a.landmarks else None, a.masks, gt_mask)
     os.makedirs(a.out, exist_ok=True)

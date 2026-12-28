@@ -11,8 +11,8 @@ Summaries         insplit_vs_heldout_px.csv          landmark error on the 37 in
                   bn_same_weights_summary.csv        averaged and raw copy of the same checkpoints (Figs. 2 and S7)
                   hd95_old_vs_fixed.csv              HD95 from all mask pixels and from outlines, with both ranks (Figs. 2 and S7)
                   zoom_range_runs.csv                every zoom of every run (Fig. S8)
-                  ablations.csv                      the 21 ablations against DescentNet (Table S15)
-                  probes_summary.csv                 the test-time probes with their tests (Table S18)
+                  ablations.csv                      the 21 ablations against DescentNet (Table S17)
+                  probes_summary.csv                 the test-time probes with their tests (Table S20)
                   numbers.json                       the gaps between the two best networks and the head-only floor
 cost.csv comes from analysis/cost.py, which times the networks on this computer, so it is copied and not rebuilt.
 """
@@ -129,7 +129,13 @@ save(hd, 'hd95_old_vs_fixed.csv', index=False)
 # ------------------------------------------------------------------------------------------------- zooms of every run
 z = rel('zoom_range/zoom_per_run.csv').rename(columns={'aop_mae_unzoomed': 'aop0', 'aop_mae_zoom': 'aop', 'aop_mae_change': 'daop'})
 c = rel('zoom_range/zoom_change_runs.csv')
+z = z.drop(columns=[x for x in ('n_dice', 'dice_unzoomed', 'dice_zoom', 'dice_change') if x in z])
 z = z.merge(c[['network', 'seed', 'zoom', 'px0', 'px', 'dpx']], on=['network', 'seed', 'zoom'])
+f, c = rel('single_run/final_test_part.csv'), rel('single_run/final_test_part_zoom.csv')      # Dice on the 1,620 mask images that remain
+f = f[f.measure == 'dice'].set_index(['network', 'seed'])['mean']
+c = c.rename(columns={'images': 'n_dice'}).assign(dice_unzoomed=[f[k] for k in zip(c.network, c.seed)])
+c['dice_zoom'] = (c.dice_unzoomed + c.dice_change).round(5)
+z = z.merge(c, on=['network', 'seed', 'zoom'], how='left')
 save(z[['network', 'seed', 'zoom', 'n_aop', 'aop0', 'aop', 'daop', 'px0', 'px', 'dpx', 'n_dice', 'dice_unzoomed', 'dice_zoom',
         'dice_change']], 'zoom_range_runs.csv', index=False)
 

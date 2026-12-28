@@ -4,6 +4,7 @@
     python3 scripts/weights.py get                          the four networks analysed in detail (273 MB)
     python3 scripts/weights.py get --list                   every run of the paper and whether its weights are released
     python3 scripts/weights.py get --groups splits          the released runs of one group of configs/paper_runs.csv
+    python3 scripts/weights.py get --groups true_shape      the 12 runs trained with the width of the frames restored
     python3 scripts/weights.py get --only abl_A4            the released runs of one network
     python3 scripts/weights.py get --all                    every released run
     python3 scripts/weights.py check                        every weight file that is here: is it the run of the paper, does it load
@@ -49,9 +50,9 @@ def paper_runs():
 def stored_metrics(r):
     """metrics.json of a run of the paper, from release/"""
     rel, name, seed = os.path.join(ROOT, 'release'), r['name'], f'seed{r["seed"]}'
-    if r['group'] == 'splits':
+    if r['group'] in ('splits', 'true_shape'):
         inside = '/'.join(r['folder'].split('/')[1:]) + '/metrics.json'
-        for z in sorted(glob.glob(os.path.join(rel, 'retraining', '*.zip'))):
+        for z in sorted(glob.glob(os.path.join(rel, *(('retraining',) if r['group'] == 'splits' else ('shape', 'true_shape')), '*.zip'))):
             with zipfile.ZipFile(z) as f:
                 if inside in f.namelist():
                     return json.loads(f.read(inside))

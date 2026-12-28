@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""step2.py: the overlap between the releases, on every image (Section III of the paper). CPU only, no models.
+"""step2.py: the overlap between the releases, on every image (Section 3 of the paper). CPU only, no models.
 
     python audit/step2.py
 

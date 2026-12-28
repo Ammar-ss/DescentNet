@@ -4,11 +4,12 @@
     python3 make_graphs.py PLOT_DATA RETRAINING OUT [name,name,...]
 
 PLOT_DATA   the repository's figures/plot_data folder (per-image results and summaries)
-RETRAINING  release/single_run (split_comparison.csv from analysis/single_run.py)
+RETRAINING  release/single_run (three_run_means.csv from analysis/three_run_means.py)
 OUT         folder for the PDF files (a PNG of each is written to OUT/png)
 
 Main paper: fig_teaser, fig_overlap, fig_twins, fig_aop_agreement.
-Supplement: fig_masks, fig_threshold, fig_code, fig_decoder, fig_zoom, fig_xai.
+Supplement: fig_masks, fig_threshold, fig_code, fig_decoder, fig_zoom. fig_xai, the checks of the explanation maps, is not in
+the paper.
 Needs numpy, pandas, matplotlib and Pillow (panel c of fig_xai also needs XAI_CROPS, see its note). Every number printed at the end is one that the text quotes.
 """
 import json
@@ -107,11 +108,11 @@ def two_ends(ax, labels, y0=-9.5, step=7.6):
 
 
 def fig_teaser():
-    """Five problems, the same picture each time: every line is one network, scored the usual way and corrected."""
-    W = [1.0, 1.72, 1.0, 1.0, 1.0]
+    """Four problems, the same picture each time: every line is one network, scored the usual way and corrected."""
+    W = [1.0, 1.62, 1.0, 1.0]
     fig = plt.figure(figsize=(FULL, 2.03))
-    left, right, gap = 0.052, 0.997, 0.057
-    unit = (right - left - gap * 4) / sum(W)
+    left, right, gap = 0.052, 0.997, 0.066
+    unit = (right - left - gap * 3) / sum(W)
     axes, x = [], left
     for w in W:
         axes.append(fig.add_axes([x, 0.281, w * unit, 0.532]))
@@ -132,13 +133,14 @@ def fig_teaser():
         ax.yaxis.set_minor_locator(MultipleLocator(minor))
         ax.set_ylabel(ylab)
         tag(ax, title)
-        for k, (word, v) in enumerate((('change', change), ('gap', lead))):
+        for k, (word, v) in enumerate((('change', change), ('runs', lead))):
             ax.annotate(word, (0.5, 0), xycoords=('data', 'axes fraction'), xytext=(-2, -28.5 - 8 * k),
                         textcoords='offset points', ha='right', va='baseline', fontsize=6.5)
             ax.annotate(v, (0.5, 0), xycoords=('data', 'axes fraction'), xytext=(2, -28.5 - 8 * k),
                         textcoords='offset points', ha='left', va='baseline', fontsize=6.5, fontweight='bold')
 
-    lead_dice, lead_px = N['dn_dice_lead'], N['dn_lmk_lead_px']
+    # largest spread between the three runs of one network (six mask networks, four landmark networks, DescentNet without CDFR)
+    RUNS = dict(a='0.005', b='0.76', c='1.3', d='0.54')
 
     # (a) twins
     s = seg_table()
@@ -146,23 +148,23 @@ def fig_teaser():
     d = g[True] - g[False]
     lines(axes[0], g[True], g[False])
     frame(axes[0], ['duplicate\nin training', 'no\nduplicate'], (0.87, 0.99), 0.03, 0.01, 'Dice', '(a) Shared images',
-          f'{d.median():.3f}', f'{lead_dice:.4f}')
+          f'{d.median():.3f}', RUNS['a'])
     say('Fig1a', len(g), 'models, gain on twins', f'{d.median():.4f} ({d.min():.4f} to {d.max():.4f})')
 
-    # (b) training split, the run with seed 42 of each network
+    # (b) training split, the mean of three runs of each network
     ax = axes[1]
-    sc = pd.read_csv(os.path.join(RT, 'split_comparison.csv'))
-    sc = sc[(sc.test == 'landmarks_heldout') & (sc.metric == 'landmark_error_px')].set_index('network')
+    sc = pd.read_csv(os.path.join(RT, 'three_run_means.csv'))  # means of the three runs of each network
+    sc = sc[sc.metric == 'landmark_error_px'].set_index('network')
     ch = []
-    for m, name, c, mk, dy in [('lmk_hrnet_w32', 'HRNet-style', MID, 'v', 0), ('lmk_phdnet', 'PHD-Net-style', GREEN, 'D', 0.05),
-                               ('abl_A4', 'A4', BLUE, 's', 0.1), ('main', 'DescentNet', RED, 'o', -0.28)]:
+    for m, name, c, mk, dy in [('lmk_hrnet_w32', 'HRNet-style', MID, 'v', 0), ('lmk_phdnet', 'PHD-Net-style', GREEN, 'D', 0.18),
+                               ('abl_A4', 'A4', BLUE, 's', 0.05), ('main', 'DescentNet', RED, 'o', -0.40)]:
         y = [sc.earlier[name], sc.new[name]]
         ax.plot([0, 1], y, color=c, marker=mk, ms=3, lw=1.0, zorder=5 if m == 'main' else 4, clip_on=False)
         ax.text(1.09, y[1] + dy, name, fontsize=6.2, va='center', ha='left')
         ch.append(y[1] - y[0])
         say('Fig1b', name, f'{y[0]:.2f} -> {y[1]:.2f}')
     frame(ax, ['earlier\nsplit', 'de-duplicated\nsplit'], (5.5, 11), 1, 0.5, 'Held-out error (px)',
-          '(b) Training split', f'{min(ch):.1f} to {max(ch):.1f}', f'{lead_px:.2f}', 1.95)
+          '(b) Training split', f'{min(ch):.1f} to {max(ch):.1f}', RUNS['b'], 1.95)
 
     # (c) landmark order
     ax, o = axes[2], csv('old_vs_harmonised_labels.csv')
@@ -177,7 +179,7 @@ def fig_teaser():
     ax.text(0.04, 11.0, 'given', fontsize=6.2, ha='left', va='center', color='#5A5A5A')
     f, w = o[~o.label_input], o[o.label_input]
     frame(ax, ['as\nshipped', 'one\norder'], (0, 40), 10, 5, 'Landmark error (px)', '(c) Landmark order',
-          f'{(f.old_px - f.new_px).median():.1f}', f'{lead_px:.2f}')
+          f'{(f.old_px - f.new_px).median():.1f}', RUNS['c'])
     say('Fig1c', len(f), 'runs not given the release', f'{f.old_px.median():.1f} -> {f.new_px.median():.1f}', '|',
         len(w), 'given', f'{w.old_px.median():.1f} -> {w.new_px.median():.1f}')
 
@@ -188,21 +190,12 @@ def fig_teaser():
     two = h.loc[c18].hd95_px.nsmallest(2)
     dh = h.hd95_px - h.hd95_px_old
     frame(axes[3], ['all mask\npixels', 'outline\npixels'], (0, 24), 5, 2.5, 'HD95 (px)', '(d) Hausdorff code',
-          f'{dh.median():.1f}', f'{two.iloc[1] - two.iloc[0]:.2f}')
+          f'{dh.median():.1f}', RUNS['d'])
     say('Fig1d', len(h), 'models, change', f'{dh.median():.2f} ({dh.min():.2f} to {dh.max():.2f}); best two of', len(c18),
         two.round(3).to_dict())
 
-    # (e) averaged weights
-    b = csv('bn_same_weights_summary.csv', index_col=0).dropna(subset=['dice_ema'])
-    db = b.dice_raw - b.dice_ema
-    lines(axes[4], b.dice_ema, b.dice_raw, color=MID, lw=0.6)
-    frame(axes[4], ['averaged\ncopy', 'raw\ncopy'], (0, 1), 0.2, 0.1, 'Dice', '(e) Stale BatchNorm', f'{db.median():.2f}',
-          f'{lead_dice:.4f}')
-    say('Fig1e', len(b), 'checkpoints, averaged', round(b.dice_ema.min(), 3), round(b.dice_ema.max(), 3), 'raw',
-        round(b.dice_raw.min(), 3), round(b.dice_raw.max(), 3), 'median change', round(db.median(), 3))
-
     # spanners, as in a table head
-    for i, j, text in ((0, 2, 'Problems in the datasets'), (3, 3, 'Evaluation choice'), (4, 4, 'Our own error')):
+    for i, j, text in ((0, 2, 'Problems in the datasets'), (3, 3, 'Evaluation choice')):
         x0, x1 = axes[i].get_position().x0, axes[j].get_position().x1
         fig.add_artist(Line2D([x0, x1], [0.915, 0.915], color=K, lw=0.5))
         fig.text((x0 + x1) / 2, 0.94, text, ha='center', va='baseline', fontsize=7.5)

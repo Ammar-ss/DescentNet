@@ -23,7 +23,8 @@ import torch  # noqa: E402
 import evaluate as E  # noqa: E402
 import weights as W  # noqa: E402
 
-PICK = ['runs_stale_batchnorm/seed42/lmk_lunet_lmk', 'retraining/runs_benchmark/seed1/abl_A4', 'runs_other_splits/seed1/main']
+PICK = ['runs_stale_batchnorm/seed42/lmk_lunet_lmk', 'retraining/runs_benchmark/seed1/abl_A4', 'runs_other_splits/seed1/main',
+        'retraining/runs_benchmarkcrop/seed1/lmk_phdnet']
 
 
 class GitHub(http.server.BaseHTTPRequestHandler):
@@ -120,7 +121,7 @@ def test_all():
     with tempfile.TemporaryDirectory() as t:
         out = os.path.join(t, 'packed')
         text = run(ROOT, 'pack', '--from', training_folder(os.path.join(t, 'training')), '--out', out, code=1)
-        assert 'seed2/abl_A4: NOT TAKEN' in text and '4 of the 162 runs' in text, text
+        assert 'seed2/abl_A4: NOT TAKEN' in text and '5 of the 174 runs' in text, text
         names = sorted(W.asset_name(f, os.path.basename(p)) for f in PICK for p in W.glob.glob(os.path.join(t, 'training', 'somewhere', *f.split('/')[-3:], '*.pth')))
         assert sorted(os.listdir(out)) == names
         stale = torch.load(os.path.join(out, names[-1]), weights_only=True)
@@ -132,7 +133,7 @@ def test_all():
         GitHub.rel = None
         assert 'ALL UPLOADED' in run(ROOT, 'upload', out)
         assert GitHub.rel['draft'] and sorted(GitHub.log) == names
-        assert run(ROOT, 'upload', out).count('already there') == 3 and len(GitHub.log) == 3
+        assert run(ROOT, 'upload', out).count('already there') == 4 and len(GitHub.log) == 4
         assert all(GitHub.files[n][0] == open(os.path.join(out, n), 'rb').read() for n in names)
 
         repo = os.path.join(t, 'repo')                                                # somebody else, after it is published
@@ -142,17 +143,17 @@ def test_all():
         assert 'not published' in run(repo, 'get', '--list', code=1)
         GitHub.rel['draft'] = False
         listing = run(repo, 'get', '--list')
-        assert listing.count('  yes  ') == 3 + 4 and 'splits: weights of 1 of 45 runs' in listing, listing
+        assert listing.count('  yes  ') == 4 + 4 and 'splits: weights of 1 of 45 runs' in listing, listing
         first = os.path.join(repo, PICK[1])
         os.makedirs(first)
         with open(os.path.join(first, 'abl_A4_best.pth.part'), 'wb') as fh:           # a download that was cut off
             fh.write(GitHub.files[next(n for n in names if 'runs_benchmark' in n)][0][:5000])
-        text = run(repo, 'get', '--groups', 'splits,stale_batchnorm,other_splits')
-        assert '3 single runs' in text and '61 runs of this choice have no released weights' in text, text
+        text = run(repo, 'get', '--groups', 'splits,true_shape,stale_batchnorm,other_splits')
+        assert '4 single runs' in text and '72 runs of this choice have no released weights' in text, text
         assert all(os.path.exists(os.path.join(repo, f, 'DONE')) for f in PICK)
-        assert '0 single runs' in run(repo, 'get', '--groups', 'splits,stale_batchnorm,other_splits')
+        assert '0 single runs' in run(repo, 'get', '--groups', 'splits,true_shape,stale_batchnorm,other_splits')
         text = run(repo, 'check')
-        assert text.count('loads, the run of the paper') == 3 and '3 weight files, all load' in text, text
+        assert text.count('loads, the run of the paper') == 4 and '4 weight files, all load' in text, text
         with open(os.path.join(ROOT, 'configs', 'paper_runs.csv'), newline='') as fh:
             assert not any('__' in r['folder'] for r in csv.DictReader(fh))
     server.shutdown()

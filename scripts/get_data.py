@@ -46,7 +46,7 @@ PAGE = {'PSFHS': 'https://doi.org/10.5281/zenodo.10969427', 'JNU-IFM': 'https://
         'MF-Video': 'https://doi.org/10.5281/zenodo.17655183', 'IUGC 2025': f'https://www.kaggle.com/datasets/{KAGGLE}'}
 FOLDER = {'PSFHS': 'PSFHS_10969427', 'JNU-IFM': 'JNU_IFM_dataset', 'MF-Video': 'MF_Video', 'IUGC 2025': 'IUGC_Ultrasound_Dataset'}
 IMAGES = ('.png', '.jpg', '.jpeg', '.bmp', '.tif', '.tiff')
-# images behind the paper (Table II)
+# images behind the paper (Table 2)
 EXPECTED = {'PSFHS': {'images': 1358, 'masks': 1358},
             'JNU-IFM': {'frames': 6224, 'masks': 6224},
             'MF-Video': {'train masks': 2575, 'val masks': 40, 'test masks': 300},      # the loader reads 2,569 of the 2,575, see docs/DATA.md

@@ -52,6 +52,15 @@ def test_scores():
         assert summ.loc['IUGC 2025', 'within_4px'] == 0.5 and summ.loc['IUGC 2025', 'n_points'] == 6
 
 
+def test_set_aside():
+    import csv
+    code = {'PSFHS': 'PSFHS', 'JNU-IFM': 'JNU-IFM', 'MF-Video': 'MF-Video', 'IUGC 2025': 'IUGC2024'}
+    with open(os.path.join(ROOT, 'release', 'split', 'benchmark_split.csv'), newline='') as fh:
+        test = [dict(dataset=code[r['release']], image_path=r['image']) for r in csv.DictReader(fh) if r['split'] == 'test']
+    left = SB.without_set_aside(test)
+    assert (len(test), len(left)) == (2830, 2504), (len(test), len(left))
+
+
 def test_read_points(tmp_path=None):
     with tempfile.TemporaryDirectory() as tmp:
         p = os.path.join(tmp, 'points.csv')

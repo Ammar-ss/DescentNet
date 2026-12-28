@@ -20,6 +20,9 @@ OUT = '{out}'
 # script and arguments, and the folder of the stored results
 JOBS = [
     (['analysis/single_run.py', '.', 'release/retraining', OUT], 'release/single_run'),
+    (['analysis/three_run_means.py', '.', 'release/retraining', OUT], 'release/single_run'),
+    (['analysis/final_test_part.py', '--out', OUT], 'release/single_run'),
+    (['analysis/split_lists.py', 'release/split', OUT], 'release/split'),
     (['analysis/review_checks.py', '.', 'release/retraining', OUT], 'release/review_checks'),
     (['analysis/evidence_checks.py', '.', 'release/retraining', OUT], 'release/review_checks'),
     (['analysis/patients_and_cutoff.py', '.', 'release/retraining', OUT], 'release/patients_and_cutoff'),

@@ -3,8 +3,8 @@
     python3 -I three_run_means.py BUILD RETRAINING_ZIPS OUT_DIR
 
 BUILD is the repository folder, RETRAINING_ZIPS the folder with the result archives (release/retraining). Writes
-three_run_means.csv (mean and SD over the runs with seeds 42, 1 and 2, difference with its 95% interval),
-dice_gap_three_runs.csv (the Dice gap by release, similarity and patient) and unseen_three_runs.csv (landmark error on
+three_run_means.csv (Table 8, mean and SD over the runs with seeds 42, 1 and 2, difference with its 95% interval),
+dice_gap_three_runs.csv (the Dice gap by release, similarity and patient, Table S19) and unseen_three_runs.csv (landmark error on
 the 113 held-out images that no training part contains). Intervals resample recording groups for Dice and images otherwise.
 """
 import glob, importlib.util, os, re, sys
@@ -102,7 +102,10 @@ who = np.array([patient.get(video(i[1])) for i in D.index], object)
 old['patient'] = old.image.map(video).map(patient); seen = set(old[(old.split == 'train') & old.patient.notna()].patient); known = np.array([x in seen for x in who])
 groups = [('All common images', np.ones(len(D), bool))] + [(r, rel == r) for r in ('JNU-IFM', 'PSFHS', 'MF-Video')] + [('All but PSFHS', rel != 'PSFHS')]
 groups += [(f'r below {c:.2f}', sm < c) for c in (.97, .95, .93, .90)] + [('Patient in earlier training part', known), ('All others', ~known)]
+one_psfhs = np.where(rel == 'PSFHS', 'PSFHS', g.astype(object))       # PSFHS names no patients, so its images also count as one group
 rows = []
 for lab, m in groups:
-    a, lo, hi = boot(D[m].mean(axis=1), g[m]); rows.append(dict(images=lab, n=int(m.sum()), groups=len(set(g[m])), gap=a, lo=lo, hi=hi))
+    for more, h in (('', g), (', PSFHS as one group', one_psfhs)):
+        if more and lab not in ('All common images', 'All others'): continue
+        a, lo, hi = boot(D[m].mean(axis=1), h[m]); rows.append(dict(images=lab + more, n=int(m.sum()), groups=len(set(h[m])), gap=a, lo=lo, hi=hi))
 save(pd.DataFrame(rows), 'dice_gap_three_runs')

@@ -1,6 +1,6 @@
 # Retraining on Kaggle
 
-The notebooks in `kaggle/notebooks/` hold the controlled retraining behind Finding 2 of the paper. They train
+The notebooks in `kaggle/notebooks/` hold the controlled retraining behind Findings 1 and 3 of the paper. They train
 41 runs, nine networks on the de-duplicated split (seeds 42, 1 and 2) and seven of them on the earlier split (seeds 1
 and 2), and 4 more runs for the same-size control. Seed 42 of the earlier split comes from the main runs of the paper,
 trained by the same code and settings, and DescentNet has seeds 1 and 2 there as well. Every run is then scored on the
@@ -52,6 +52,8 @@ continues each stopped run from its last finished epoch.
 | `E1.ipynb` | TransUNet-style, earlier split, seed 2<br>DescentNet, de-duplicated split, seed 1<br>VM-UNet-style, de-duplicated split, seed 2<br>VM-UNet-style, de-duplicated split, seed 42 | code, data | 2 | 30 |
 | `E2.ipynb` | nnU-Net-style, earlier split, seed 2<br>TransUNet-style, de-duplicated split, seed 1<br>nnU-Net-style, de-duplicated split, seed 1<br>DescentNet, main run of the paper, scored only, seed 42<br>A4, main run of the paper, scored only, seed 42<br>PHD-Net-style, main run of the paper, scored only, seed 42<br>DTNet-style, main run of the paper, scored only, seed 42<br>DescentNet, main run of the paper, scored only, seed 1<br>DescentNet, main run of the paper, scored only, seed 2<br>U-Net, main run of the paper, scored only, seed 42<br>nnU-Net-style, main run of the paper, scored only, seed 42<br>TransUNet-style, main run of the paper, scored only, seed 42<br>VM-UNet-style, main run of the paper, scored only, seed 42<br>HRNet-style, main run of the paper, scored only, seed 42 | code, data, weights (optional) | 1 | 17 |
 | `F1.ipynb` | U-Net, earlier split, same size, seed 1<br>U-Net, earlier split, same size, seed 2<br>PHD-Net-style, earlier split, same size, seed 1<br>PHD-Net-style, earlier split, same size, seed 2 | code, data | 1 | 18 |
+| `R1.ipynb` | A4, cropped frames in the true shape, seed 42<br>A4, cropped frames in the true shape, seed 1<br>A4, cropped frames in the true shape, seed 2<br>PHD-Net-style, cropped frames in the true shape, seed 42<br>PHD-Net-style, cropped frames in the true shape, seed 1<br>PHD-Net-style, cropped frames in the true shape, seed 2 | code, data | 1 | 17 |
+| `R2.ipynb` | A4, padded frames in the true shape, seed 42<br>A4, padded frames in the true shape, seed 1<br>A4, padded frames in the true shape, seed 2<br>PHD-Net-style, padded frames in the true shape, seed 42<br>PHD-Net-style, padded frames in the true shape, seed 1<br>PHD-Net-style, padded frames in the true shape, seed 2 | code, data | 1 | 20 |
 
 The hours are rough times on T4 GPUs in float32, with two GPUs per notebook. `release/review_checks/gpu_time.csv` lists the
 measured minutes per epoch.
@@ -66,6 +68,20 @@ section "Same-size control".
 
 ```
 python scripts/compare_protocols.py --results release/retraining --out protocol_comparison
+```
+
+## Training in the true shape
+
+R1 and R2 train A4 and PHD-Net-style on the de-duplicated split with the width of every squeezed frame restored (Finding 3).
+R1 keeps the central square of the frame at full height, so the anatomy has the scale of the official test images of IUGC
+2025. R2 draws the whole frame on 203 of the 256 rows, on a black ground, and reduces the test images in the same way. The
+runner sets `DN_SHAPE=crop` or `pad`, checks the shape of every image and the angles before it trains, and scores the runs with
+`scripts/shape_eval.py`, which maps the points and masks back to the grid of all other runs. The paper's runs used the same
+code, which their notebooks applied as a patch to an earlier commit of this repository. The results are in
+`release/shape/true_shape/`.
+
+```
+python scripts/shape_table.py --eval release/shape/true_shape/*.zip --out shape_tables
 ```
 
 ## Out-of-range zoom test
@@ -93,9 +109,10 @@ when it was first scored, which shows that the right checkpoint was taken.
 ## The weights of these runs
 
 Each training notebook keeps the best weights of its runs in its output. `W.ipynb` takes them from the outputs that are
-attached to it, checks each one against the stored `metrics.json` of the run, and uploads one file per run to a draft release
-of the repository (`scripts/weights.py pack` and `upload`). `python3 scripts/weights.py get --groups splits` brings the released
-ones back into `retraining/`, where `scripts/train_paper.py --groups splits` finds them and scores them without training.
+attached to it, checks each one against the stored `metrics.json` of the run, and uploads one file per run to the release v1.0
+of the repository (`scripts/weights.py pack` and `upload`). `python3 scripts/weights.py get --groups splits,true_shape` brings
+the released ones back into `retraining/`, where `scripts/train_paper.py --groups splits,true_shape` finds them and scores them
+without training.
 
 ## If a session fails
 

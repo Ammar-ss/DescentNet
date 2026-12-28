@@ -4,7 +4,7 @@
     python3 -I scripts/hd95_tables.py --runs runs --out tables_out
 
 Reads <runs>/eval/summary.csv and summary_per_dataset.csv (written by scripts/evaluate.py).
-The HD95 from every mask pixel (Finding 6 of the paper) is shown next to it as hd95_px_old. It comes from the column
+The HD95 from every mask pixel (Finding 4 of the paper) is shown next to it as hd95_px_old. It comes from the column
 hd95_all_px of the evaluation, or from <runs>/eval_before_patch/ if that folder exists.
 Writes <out>/hd95_by_model.csv/.md and <out>/hd95_by_dataset.csv/.md.
 """

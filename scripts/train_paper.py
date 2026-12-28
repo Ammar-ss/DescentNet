@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train every network behind the paper: the 162 runs of configs/paper_runs.csv.
+"""Train every network behind the paper: the 174 runs of configs/paper_runs.csv.
 
     python scripts/train_paper.py --gpus 0,1                     all of them
     python scripts/train_paper.py --gpus 0 --groups main         one group
@@ -7,9 +7,11 @@
     python scripts/train_paper.py --dry-run                      print the runs and stop
 
   main              54 runs   the 25 compared networks, the 21 ablations, 4 leave-one-release-out runs and 4 further seeds
-  splits            45 runs   both splits with three seeds, and the same-size control (Finding 2). Each run is scored after
+  splits            45 runs   both splits with three seeds, and the same-size control (Finding 1). Each run is scored after
                               training on the images that the splits share, and the zoom test follows for nine of them
-  shipped_order     42 runs   the landmark files as shipped (Finding 3)
+  true_shape        12 runs   A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, on
+                              cropped and on padded frames, three seeds each (Finding 3)
+  shipped_order     42 runs   the landmark files as shipped (Finding 2)
   other_splits       2 runs   DescentNet on two other splits, landmark files as shipped
   stale_batchnorm   17 runs   averaged weights with stale BatchNorm statistics
   second_softmax     2 runs   SimCC-style and TokenPose-style before their output was corrected
@@ -18,8 +20,9 @@ One run per GPU at a time, the rest wait. A finished run is skipped and a stoppe
 command can be started again at any time. The runs land in the folders that the column `folder` names. Logs are beside them.
 
 This is weeks of GPU time. The 37 runs of the group `splits` whose time is known took 164 hours on T4 GPUs
-(release/review_checks/gpu_time.csv). Networks trained again do not give the same numbers to the last digit, because GPU
-training is not deterministic. Expect differences of the size of those between the seeds in Table S13.
+(release/review_checks/gpu_time.csv). The 12 runs of `true_shape` took one Kaggle session of
+8.2 and one of 9.8 hours, each on two T4 GPUs. Networks trained again do not give the same numbers to the last digit, because GPU
+training is not deterministic. Expect differences of the size of those between the seeds in Table S15.
 """
 import argparse
 import csv
@@ -31,13 +34,14 @@ from collections import Counter, deque
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 RUNS = os.path.join(ROOT, 'configs', 'paper_runs.csv')
-GROUPS = ('main', 'splits', 'shipped_order', 'other_splits', 'stale_batchnorm', 'second_softmax')
+GROUPS = ('main', 'splits', 'true_shape', 'shipped_order', 'other_splits', 'stale_batchnorm', 'second_softmax')
 ZOOMS = '0.6,0.7,0.8,1.25,1.35,1.5'
 ZOOMED = ('main', 'abl_A4', 'abl_A4_scale')
-# main runs that are also scored on the images both splits share (column Earlier of Table VI)
+# main runs that are also scored on the images both splits share (columns Earlier of Tables 8 and S33)
 SCORED = [('main', 42), ('main', 1), ('main', 2)] + [(n, 42) for n in ('abl_A4', 'lmk_phdnet', 'joint_dtnet', 'seg_unet', 'seg_nnunet',
                                                                         'seg_transunet', 'seg_vmunet', 'lmk_hrnet_w32')]
-KIND = {'runs_benchmark': 'benchmark', 'runs_paper': 'paper', 'runs_papersmall': 'papersmall'}
+KIND = {'runs_benchmark': 'benchmark', 'runs_paper': 'paper', 'runs_papersmall': 'papersmall', 'runs_benchmarkcrop': 'benchmarkcrop',
+        'runs_benchmarkpad': 'benchmarkpad'}
 
 
 def read_runs():
@@ -50,7 +54,8 @@ def settings(r):
     return {'DN_SPLIT': r['split'], 'DN_TRAIN_MATCH': '' if r['training_set'] == 'full' else 'benchmark',
             'DN_LANDMARK_ORDER': r['landmark_order'], 'DN_STALE_BN': '1' if r['batchnorm'].startswith('stale') else '',
             'DN_PROB_HEATMAPS': '1' if r['heatmaps'] == 'probabilities' else '',
-            'DN_SPLIT_SEED': r['split_seed'] if r['split_seed'].isdigit() else 'none'}
+            'DN_SPLIT_SEED': r['split_seed'] if r['split_seed'].isdigit() else 'none',
+            'DN_SHAPE': '' if r['frame_shape'] == 'square' else r['frame_shape']}
 
 
 def job(folder, name, seed, smoke=False):
@@ -77,10 +82,15 @@ def steps(r, smoke=False):
                     settings(r), log))
     for jid, proto, extra in ([] if smoke else score):
         base = 'zoom_range' if jid.startswith('zoom') else 'retraining'
-        if not os.path.exists(os.path.join(ROOT, base, 'eval', jid, 'DONE')):
-            out.append(([py, 'scripts/protocol_eval.py', '--run-dir', r['folder'], '--name', r['name'], '--seed', r['seed'],
-                         '--protocol', 'paper' if proto.startswith('paper') else 'benchmark', '--out', f'{base}/eval/{jid}', *extra],
-                        {'DN_SPLIT': 'benchmark', 'DN_TRAIN_MATCH': ''}, log if base == 'retraining' and jid in log else f'{base}/logs/{jid}.log'))
+        if os.path.exists(os.path.join(ROOT, base, 'eval', jid, 'DONE')):
+            continue
+        if r['frame_shape'] != 'square':                                   # the images of the same test part, drawn in the true shape
+            cmd = [py, 'scripts/shape_eval.py', '--run-dir', r['folder'], '--name', r['name'], '--seed', r['seed'], '--shape', r['frame_shape']]
+        else:
+            cmd = [py, 'scripts/protocol_eval.py', '--run-dir', r['folder'], '--name', r['name'], '--seed', r['seed'],
+                   '--protocol', 'paper' if proto.startswith('paper') else 'benchmark']
+        out.append((cmd + ['--out', f'{base}/eval/{jid}', *extra], {'DN_SPLIT': 'benchmark', 'DN_TRAIN_MATCH': '', 'DN_SHAPE': ''},
+                    log if base == 'retraining' and jid in log else f'{base}/logs/{jid}.log'))
     return out
 
 

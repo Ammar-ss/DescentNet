@@ -11,18 +11,27 @@ Some files keep the ground-truth AoP or landmark coordinates of test images next
 | `benchmark_split.csv` | the de-duplicated split, one row per labelled image. `release`, `subset` (release folder), `image`, `recording_group` (the recording the image comes from), `merged_unit` (the group after merging recordings that share a near-copy, r >= 0.95, across all releases), `split` (train, val or test), `jnu_frame_label` (the frame class of JNU-IFM images) |
 | `BENCHMARK_SPLIT.md` | image counts per release and split, and the check that no test image has a near-copy in train or val |
 | `unlabelled_pool_near_copies_of_test.csv` | the 4,327 images of the unlabelled IUGC 2025 pool that are near-copies of a test image (`unlabelled_image`, `correlation`, `test_subset`, `test_image`). Work that trains on the unlabelled pool should drop them |
-| `test_closest_train.csv` | every one of the 2,830 test images with its closest training or validation image (`best_r`, `best_image`, `best_subset`, `best_split`), from `audit/leak_check.py` |
+| `test_set_aside.csv` | the 326 images to leave out of the test part, with the reason. 321 show three patients who also have images in training, and five became near-copies of a training or validation image once crops, shifts and mirroring were reversed. The scores of the paper use the other 2,504 |
+| `test_closest_train.csv` | every one of the 2,830 test images of the split as it was drawn with its closest training or validation image (`best_r`, `best_image`, `best_subset`, `best_split`), from `audit/leak_check.py` |
 | `test_near_threshold.csv` | the 398 test images whose closest training or validation image lies at 0.90 <= r < 0.95, below the near-copy threshold (none is an official IUGC 2025 test image). Leave them out for the strict test set of the paper (`scripts/compare_protocols.py --strict split/test_closest_train.csv`) |
-| `test_same_patient.csv` | the 321 test images (265 JNU-IFM, 56 MF-Video) of the three JNU-IFM patients who also have images in the training part. Leave them out for a test set with no patient in both parts, as far as JNU-IFM identifies them |
+| `test_same_patient.csv` | the 321 test images (265 JNU-IFM, 56 MF-Video) of the three JNU-IFM patients who also have images in the training part. All of them are in `test_set_aside.csv` |
 | `jnu_ifm_patients.csv` | which JNU-IFM video shows which patient, from Table 1 of the JNU-IFM corrigendum (Data in Brief 42, 108128, 2022) |
 
 ## retraining/
 
-The scores of the 45 runs retrained on Kaggle for Finding 2 of the paper: nine networks on the de-duplicated split (seeds 42, 1 and 2), seven of them on the earlier split (seeds 1 and 2), and the same-size control (U-Net and PHD-Net-style, seeds 1 and 2). One `results_<notebook>.zip` per notebook of `docs/KAGGLE.md`, holding per-image scores (`eval/<job>/per_image.csv`, `per_image_paper_test.csv`, `zoom.csv`, `summary.json`), training logs and `STATUS.md`, without weights or predicted masks. The tables of the paper that compare the two splits (Tables VI, S13, S17 and S28) come from `analysis/single_run.py`, one run per network (see `single_run/` below). This command gives the same comparison averaged over the seeds.
+The scores of the 45 runs retrained on Kaggle for Finding 1 of the paper: nine networks on the de-duplicated split (seeds 42, 1 and 2), seven of them on the earlier split (seeds 1 and 2), and the same-size control (U-Net and PHD-Net-style, seeds 1 and 2). One `results_<notebook>.zip` per notebook of `docs/KAGGLE.md`, holding per-image scores (`eval/<job>/per_image.csv`, `per_image_paper_test.csv`, `zoom.csv`, `summary.json`), training logs and `STATUS.md`, without weights or predicted masks. The tables of the paper that compare the two splits come from `analysis/three_run_means.py` (Tables 8 and S19), `analysis/single_run.py` (Tables S15 and S33) and `analysis/final_test_part.py` (Table S34), see `single_run/` below. This command gives another view of the same comparison.
 
 ```
 python scripts/compare_protocols.py --results release/retraining --strict release/split/test_closest_train.csv --out protocol_comparison
 ```
+
+## challenge/
+
+Copies of test images in the MICCAI 2023 challenge set, from `audit/challenge_set.py` (Table 9). `test_images.csv` has the 1,101 official test images under their challenge numbers (04001 to 05101) with the official test set they belong to, their closest training image, its release and the correlation. `test_images_with_duplicate.csv` holds the 120 of them that have a duplicate (r >= 0.99) in the official training set, so that scores can be reported without them. `splits.csv` has the share of test images with a duplicate, with a near-copy and from a known patient in training for each kind of split, with the mean and SD of 1,000 random draws.
+
+## shape/
+
+The shape of the images, the angles with the width restored, and the scores on squeezed images and of the runs trained in the true shape (Finding 3). See [shape/README.md](shape/README.md).
 
 ## zoom_range/
 
@@ -30,7 +39,7 @@ DescentNet, A4 and A4 with scale augmentation (three runs each, de-duplicated sp
 
 ## second_measure/
 
-The search for shared images with a perceptual hash and with ResNet-50 features. `summary.csv` has the thresholds and counts, `insplit_test.csv` the closest training image of each of the 857 test images of the earlier split by each measure, `dedup_test.csv` the same for the 2,830 test images of the de-duplicated split against its training and validation images. `effect*.csv` give the Dice gain on the twins of each measure (`analysis/second_measure_effect.py`).
+The search for shared images with a perceptual hash and with ResNet-50 features. `summary.csv` has the thresholds and counts, `insplit_test.csv` the closest training image of each of the 857 test images of the earlier split by each measure, `dedup_test.csv` the same for the 2,830 test images of the de-duplicated split against its training and validation images. 326 of these 2,830 images were set aside later, and Table S6 counts the other 2,504. `effect*.csv` give the Dice gain on the twins of each measure (`analysis/second_measure_effect.py`).
 
 ## audit_out/leak_check/
 
@@ -38,7 +47,7 @@ The search for shared images with a perceptual hash and with ResNet-50 features.
 
 ## explain/
 
-From `scripts/explain.py`. `domain_label.csv` has the scores of DescentNet on the 857 in-split test images with the true label, no label, its own predicted label and a wrong one, and `cdfr.csv` how often CDFR recognises the release (Section VI-E of the paper). `sanity.csv` (randomised weights), `faithfulness.csv` (deletion test) and `pointing.csv` (does the peak of a map lie within 12 pixels of a true landmark, and which share of a mask map lies inside the true mask) hold the checks of the explanation maps on 40 in-split images (Fig. S10 and Section S4.G), and `dras.csv` how strongly each D-RAS block changes its features. The randomisation check that was repeated on 40 held-out images is in `audit_out/step9/`.
+From `scripts/explain.py`. `domain_label.csv` has the scores of DescentNet on the 857 in-split test images with the true label, no label, its own predicted label and a wrong one, and `cdfr.csv` how often CDFR recognises the release (Section S4.3 of the paper). `sanity.csv` (randomised weights), `faithfulness.csv` (deletion test) and `pointing.csv` (does the peak of a map lie within 12 pixels of a true landmark, and which share of a mask map lies inside the true mask) hold the checks of the explanation maps on 40 in-split images, which are not in the paper, and `dras.csv` how strongly each D-RAS block changes its features. The randomisation check that was repeated on 40 held-out images is in `audit_out/step9/`.
 
 ## altered_copies/
 
@@ -50,7 +59,7 @@ The search for shared images repeated after undoing crops, shifts and mirroring,
 
 ## outline_reading/
 
-The head point read from the predicted mask, from `audit/tangent_from_mask.py`. `main.npz` (DescentNet), `abl_A4.npz` and `joint_dtnet.npz` (DTNet-style) hold the predicted masks (packed bits, 256 x 256) and points of 618 images, in the order of `images.csv` (40 validation, 77 in-split and 501 held-out images with their true points). `per_image.csv` has every reading and its signed AoP error, and `choice.csv` the mean errors per set (Table S24 of the paper). `failures.csv` lists, for each held-out image, whether the head and the symphysis touch in the mask, the size of the second largest piece and the error of each reading (`analysis/outline_failures.py`).
+The head point read from the predicted mask, from `audit/tangent_from_mask.py`. `main.npz` (DescentNet), `abl_A4.npz` and `joint_dtnet.npz` (DTNet-style) hold the predicted masks (packed bits, 256 x 256) and points of 618 images, in the order of `images.csv` (40 validation, 77 in-split and 501 held-out images with their true points). `per_image.csv` has every reading and its signed AoP error, and `choice.csv` the mean errors per set (Table S27 of the paper). `failures.csv` lists, for each held-out image, whether the head and the symphysis touch in the mask, the size of the second largest piece and the error of each reading (`analysis/outline_failures.py`).
 
 ## overlap/
 
@@ -79,9 +88,9 @@ The stored results of the training machine, in the layout the scripts write. Mod
 | `seed42/`, `seed1/`, `seed2/` | `metrics.json` of every run |
 | `logs/` | the training logs |
 
-HD95 in `release/runs/` (`hd95_px`, `hd95_mm`) was computed from every pixel inside the masks, the definition that Finding 6 compares against. The paper reports HD95 on the mask outlines, which is what `scripts/evaluate.py` computes. The outline values of these runs are in `tables_out/` (per model and per release) and, per image, in `audit_out/step4/coverage_per_image.csv` and `audit_out/step5/probes_per_image.csv` (column `hd95_outline_px`). The mm columns multiply pixels by the spacing the code assumes and are not physical distances (see [docs/DATA.md](../docs/DATA.md)).
+HD95 in `release/runs/` (`hd95_px`, `hd95_mm`) was computed from every pixel inside the masks, the definition that Finding 4 compares against. The paper reports HD95 on the mask outlines, which is what `scripts/evaluate.py` computes. The outline values of these runs are in `tables_out/` (per model and per release) and, per image, in `audit_out/step4/coverage_per_image.csv` and `audit_out/step5/probes_per_image.csv` (column `hd95_outline_px`). The mm columns multiply pixels by the spacing the code assumes and are not physical distances (see [docs/DATA.md](../docs/DATA.md)).
 
-Three more folders hold the `metrics.json` of runs the findings compare with. `runs_stale_batchnorm/` holds the 17 baselines whose averaged weights kept stale BatchNorm statistics (Section VI-D), `runs_original_landmark_order/` the models trained on the landmark files as they come, with the mixed order (Finding 3, with SimCC-style and TokenPose-style in `broken_baselines/`), and `runs_other_splits/` DescentNet trained on two other random splits, also with the landmark files as they come. `scripts/train_paper.py` can repeat each of these runs.
+Three more folders hold the `metrics.json` of runs the findings compare with. `runs_stale_batchnorm/` holds the 17 baselines whose averaged weights kept stale BatchNorm statistics (Sections 6.4 and S4.4), `runs_original_landmark_order/` the models trained on the landmark files as they come, with the mixed order (Finding 2, with SimCC-style and TokenPose-style in `broken_baselines/`), and `runs_other_splits/` DescentNet trained on two other random splits, also with the landmark files as they come. `scripts/train_paper.py` can repeat each of these runs.
 
 ## tables_out/
 
@@ -102,7 +111,7 @@ What the audit steps wrote (`audit/README.md`), one folder per step. Each folder
 
 ## paper_tables/
 
-The tables of the paper and the supplement as printed, one CSV per table (`table_V.csv`), with the two halves of Table S13 in `table_S13.csv` and `table_S13b.csv`. `analysis/paper_tables.py` computes the numeric tables from the files above and compares every number with these. Tables I, II, VIII, IX and S9 hold text and counts read from papers and are not computed.
+The tables of the paper and the supplement as printed, one CSV per table (`table_5.csv`, `table_S16.csv`), with the second parts of Tables S15 and S31 in `table_S15b.csv` and `table_S31b.csv`. `analysis/paper_tables.py` computes the numeric tables from the files above and compares every number with these. Tables 1, 2, 12, S9 and S35 hold text and counts read from papers and are not computed.
 
 ## patients_and_cutoff/
 
@@ -126,4 +135,15 @@ Smaller checks behind single statements of the paper, all rebuilt from released 
 
 ## single_run/
 
-Output of `analysis/single_run.py`, the source of the tables of the paper that compare the two splits. `split_comparison.csv` (Table VI), `every_run.csv`, `angle_every_run.csv` and `zoom_every_run.csv` (each training run by itself), `split_difference_every_seed.csv` (the 39 pairs of runs with the same seed), `dice_gap.csv`, `own_test.csv`, `batches.csv` (the landmark gap on each of the two IUGC 2025 batches of the held-out images), `cutoff_every_seed.csv`, `zoom_pairs.csv`, and `runs_averaged.csv` for the few averages over runs that the text quotes.
+The comparisons of the two splits and every training run by itself. The three scripts read `retraining/`, `zoom_range/` and `split/`.
+
+| File | Contents | Script |
+|---|---|---|
+| `three_run_means.csv` | mean and SD of the three runs of each network under both splits, and their difference with its 95% interval (Table 8) | `analysis/three_run_means.py` |
+| `dice_gap_three_runs.csv` | the Dice gap between the splits by release, similarity and patient, averaged over the three runs (Table S19) | `analysis/three_run_means.py` |
+| `unseen_three_runs.csv` | the landmark gap on the 113 held-out images that no training part contains | `analysis/three_run_means.py` |
+| `final_test_part.csv`, `final_test_part_zoom.csv` | scores on the 2,504 test images that remain, and on the strict set without images at 0.90 <= r < 0.95 (Tables S15, S24 and S34) | `analysis/final_test_part.py` |
+| `split_comparison.csv` | the runs with seed 42 under both splits (Table S33) | `analysis/single_run.py` |
+| `every_run.csv`, `angle_every_run.csv`, `zoom_every_run.csv` | each training run by itself (Tables S15, S30 and S23). `dice_own` and `px_own` of the de-duplicated split refer to all 2,830 images | `analysis/single_run.py` |
+| `split_difference_every_seed.csv` | the 24 pairs of runs with the same seed, which allow 39 comparisons | `analysis/single_run.py` |
+| `dice_gap.csv`, `own_test.csv`, `batches.csv`, `cutoff_every_seed.csv`, `zoom_pairs.csv`, `runs_averaged.csv` | the Dice gap and each split's own test (all 2,830 images) in the runs with seed 42, the landmark gap in each batch of the held-out images, the 120 degree cut-off, and averages over runs that the text quotes | `analysis/single_run.py` |

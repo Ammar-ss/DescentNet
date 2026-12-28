@@ -23,9 +23,9 @@ python3 scripts/get_data.py --files ~/Downloads
 | PSFHS | [Zenodo, doi:10.5281/zenodo.10969427](https://doi.org/10.5281/zenodo.10969427) | CC BY 4.0 | Chen et al., Scientific Data 2024, [doi:10.1038/s41597-024-03266-4](https://doi.org/10.1038/s41597-024-03266-4) | 1,358 images with masks of the pubic symphysis and the fetal head (MHA files) |
 | JNU-IFM | [figshare, doi:10.6084/m9.figshare.14371652](https://doi.org/10.6084/m9.figshare.14371652) | as stated on figshare | Lu et al., Data in Brief 2022, [doi:10.1016/j.dib.2022.107904](https://doi.org/10.1016/j.dib.2022.107904) | 6,224 video frames with masks and a frame class |
 | MF-Video | [Zenodo, doi:10.5281/zenodo.17655183](https://doi.org/10.5281/zenodo.17655183) | CC BY 4.0 | Niu et al., Scientific Data 2026, [doi:10.1038/s41597-026-06900-5](https://doi.org/10.1038/s41597-026-06900-5) | ultrasound videos with masks (symphysis and head labelled separately) and landmarks on selected frames |
-| IUGC 2025 | [Kaggle](https://www.kaggle.com/datasets/aspirexxx/iugc-ultrasound-dataset-miccai-2025) | CC BY-NC 4.0 | Bai et al., Medical Image Analysis 2026, [doi:10.1016/j.media.2026.103960](https://doi.org/10.1016/j.media.2026.103960) | 300 labelled training images, 100 validation images, 501 test images with landmarks, and a large unlabelled pool |
+| IUGC 2025 | [Kaggle](https://www.kaggle.com/datasets/aspirexxx/iugc-ultrasound-dataset-miccai-2025) | a non-commercial Creative Commons licence, see the Kaggle page | Bai et al., Medical Image Analysis 2026, [doi:10.1016/j.media.2026.103960](https://doi.org/10.1016/j.media.2026.103960) | 300 labelled training images, 100 validation images, 501 test images with landmarks, and a large unlabelled pool |
 
-The MF-Video record on Zenodo is version 2 (`DatasetV3.zip`). Our copies held the image counts of Table II of the paper, and a newer version of a release can differ. The check at the end of this page shows whether the files you have match the split.
+The MF-Video record on Zenodo is version 2 (`DatasetV3.zip`). Our copies held the image counts of Table 2 of the paper, and a newer version of a release can differ. The check at the end of this page shows whether the files you have match the split.
 
 ## By hand
 
@@ -63,6 +63,12 @@ The first lines of any training or evaluation run print how many images each rel
 ## Units
 
 All errors in this repository and in the paper are in pixels of the 256 x 256 grid the models see. No release gives a pixel size that is valid for all of its images. JNU-IFM states only the resolution of the scanner, the PSFHS headers hold a placeholder of 1 x 1, MF-Video gives two values that disagree (0.33 and 0.30 mm per pixel) and IUGC 2025 gives none. The paper therefore reports pixels. Columns named `_mm` in the stored results multiply pixels by the spacing the code assumes (0.5 mm per pixel, and 1.0 for PSFHS from its headers). They are not physical distances.
+
+## The shape of the images
+
+The frames of PSFHS and MF-Video, the labelled training images of IUGC 2025 and batch 2 of its validation images (file names that start with `2_`) were squeezed into a square, to about 79% of their width. An angle changes when only one axis is scaled, so multiply every x coordinate of these images by 1.262 before an AoP is read, or resize the image to 1.262 times its width. JNU-IFM keeps the size of the original frame. The official test images of IUGC 2025 and batch 4 of its validation images are squares in their true shape. `release/shape/labels_shape.csv` has the AoP of all 3,816 labels with the width restored.
+
+By default the loader resizes every image to 256 x 256 pixels, as in most runs of the paper, which also squeezes the frames of JNU-IFM. `DN_SHAPE=crop` or `DN_SHAPE=pad` trains and scores a network on frames in their true shape instead (Finding 3).
 
 ## Stated origin of the shared recordings
 

@@ -30,7 +30,7 @@ def test_all_numbers_agree():
     with tempfile.TemporaryDirectory() as out:
         different, text = compare(ROOT, out)
         assert not different, different[:10]
-        assert '4018 of 4018' in text, text[-300:]
+        assert '5286 of 5286' in text, text[-300:]
 
 
 def test_a_changed_score_is_found():
@@ -42,7 +42,7 @@ def test_a_changed_score_is_found():
         d.loc[d.model == 'lmk_simcc', 'mre_mm'] *= 1.05
         d.to_csv(f, index=False)
         different, _ = compare(t, os.path.join(t, 'out'))
-        assert {'V', 'S12', 'S14'} <= {x['table'] for x in different}, different
+        assert {'5', 'S14', 'S16'} <= {x['table'] for x in different}, different
 
 
 if __name__ == '__main__':

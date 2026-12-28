@@ -15,6 +15,9 @@ release as the de-duplicated split has (protocol paper-small), seeds 1 and 2.
 The zoom notebooks ZA, ZB, ZC and ZE train nothing. Each scores finished runs of DescentNet, A4 and A4 with scale
 augmentation on the de-duplicated split at zooms of 0.6, 0.7, 0.8, 1.25, 1.35 and 1.5 (protocol zoom). This is the
 out-of-range zoom test, since the scale augmentation draws zooms between 0.8 and 1.25.
+
+Notebooks R1 and R2 train A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, R1 on the
+central square of the frame and R2 on the whole frame on a black ground (protocols benchmark-crop and benchmark-pad).
 """
 import json
 import os
@@ -37,12 +40,14 @@ HOURS = {   # GPU hours per run on two T4s in float32, without scoring (about 0.
     ('paper', 'lmk_hrnet_w32'): 1.65,
     # same-size control: the earlier split with as many training images per release as the de-duplicated split
     ('paper-small', 'seg_unet'): 7.5, ('paper-small', 'lmk_phdnet'): 1.2,
+    # frames in their true shape: 8.2 (R1) and 9.8 hours (R2) for six runs on two GPUs
+    ('benchmark-crop', 'abl_A4'): 3.9, ('benchmark-crop', 'lmk_phdnet'): 1.3, ('benchmark-pad', 'abl_A4'): 4.6, ('benchmark-pad', 'lmk_phdnet'): 1.5,
 }
 BENCHMARK_RUNS = ['main', 'abl_A4', 'abl_A4_scale', 'seg_unet', 'seg_nnunet', 'seg_transunet', 'seg_vmunet',
                   'lmk_phdnet', 'lmk_hrnet_w32']
 PAPER_RUNS = ['abl_A4', 'seg_unet', 'seg_nnunet', 'seg_transunet', 'seg_vmunet', 'lmk_phdnet', 'lmk_hrnet_w32']
 
-B, P, S, SM, Z = 'benchmark', 'paper', 'paper-score', 'paper-small', 'zoom'
+B, P, S, SM, Z, BC, BP = 'benchmark', 'paper', 'paper-score', 'paper-small', 'zoom', 'benchmark-crop', 'benchmark-pad'
 # The long runs of the earlier split (U-Net, TransUNet) go first in the notebooks that need two sessions, so that they
 # span both sessions. Every other notebook fits one session.
 PLAN = {
@@ -70,6 +75,9 @@ SESSIONS = {nb: (2 if nb in ('A1', 'B1', 'C1', 'D1', 'E1') else 1) for nb in PLA
 # the same-size control: the two U-Net runs start together on the two GPUs, then the two PHD-Net runs
 CONTROL = {'F1': [[SM, 'seg_unet', 1], [SM, 'seg_unet', 2], [SM, 'lmk_phdnet', 1], [SM, 'lmk_phdnet', 2]]}
 SESSIONS['F1'] = 1
+# training on frames in their true shape (Finding 3)
+SHAPE = {'R1': [[BC, n, s] for n in ('abl_A4', 'lmk_phdnet') for s in (42, 1, 2)], 'R2': [[BP, n, s] for n in ('abl_A4', 'lmk_phdnet') for s in (42, 1, 2)]}
+SESSIONS.update(R1=1, R2=1)
 # the out-of-range zoom test: each notebook scores runs that the notebooks in ZOOM_FROM trained, with the output of those
 # notebooks attached (no training, about 0.2 to 0.8 h a run)
 ZOOM = {'ZA': [[Z, 'main', 42], [Z, 'abl_A4', 42], [Z, 'abl_A4', 1], [Z, 'abl_A4', 2], [Z, 'abl_A4_scale', 42]],
@@ -164,12 +172,12 @@ def zoom_notebook(nb):
 
 WEIGHTS_MD = '''# DescentNet weights, notebook W
 
-It takes the trained weights out of the outputs of the training notebooks (A1 to F1) of this Kaggle account, checks that
-each one belongs to a run of the paper, and uploads one file per run to the draft release of the GitHub repository. It
+It takes the trained weights out of the outputs of the training notebooks (A1 to F1, R1 and R2) of this Kaggle account, checks that
+each one belongs to a run of the paper, and uploads one file per run to the release of the GitHub repository. It
 trains nothing. Run it once in every account that holds training notebooks.
 
 1. Settings: Accelerator **None**, Internet **on**.
-2. Add Input, Your Work, Notebooks: add **every training notebook** of this account (A1 to F1, not the zoom notebooks).
+2. Add Input, Your Work, Notebooks: add **every training notebook** of this account (A1 to F1, R1 and R2, not the zoom notebooks).
 3. Add-ons, Secrets: add a secret named **GITHUB_TOKEN** and tick it for this notebook. The token needs read and write
    access to the contents of the repository and nothing else. Without a token the files stay in the output for download.
 4. Save Version, Save & Run All (Commit). The last lines of the log say which runs were uploaded.
@@ -239,11 +247,12 @@ def notebook(nb):
                          'kaggle': {'accelerator': 'nvidiaTeslaT4', 'isGpuEnabled': True, 'isInternetEnabled': True}},
             'nbformat': 4, 'nbformat_minor': 5,
         }
-    jobs = PLAN[nb] if nb in PLAN else CONTROL[nb]
+    jobs = {**PLAN, **CONTROL, **SHAPE}[nb]
     weights = ', descentnet-weights (optional)' if any(j[0] == S for j in jobs) else ''
     lines = '\n'.join(f'    {json.dumps(j)},   # {NAMES[j[1]]}'
                       + (" (no training: scores the paper's run)" if j[0] == S else '')
-                      + (' (same-size control)' if j[0] == SM else '') for j in jobs)
+                      + (' (same-size control)' if j[0] == SM else '')
+                      + ({BC: ' (cropped frames in the true shape)', BP: ' (padded frames in the true shape)'}.get(j[0], '')) for j in jobs)
     md = (f'# DescentNet retraining, notebook {nb}\n\n'
           f'{"Long runs: expect two sessions." if SESSIONS[nb] == 2 else "Short runs: expect one session."}\n\n'
           '1. Settings: Accelerator **GPU T4 x2**, Internet **on**.\n'
@@ -267,9 +276,10 @@ def notebook(nb):
 
 
 def guide():
-    split = {P: 'earlier split', B: 'de-duplicated split', S: 'main run of the paper, scored only', SM: 'earlier split, same size'}
+    split = {P: 'earlier split', B: 'de-duplicated split', S: 'main run of the paper, scored only', SM: 'earlier split, same size',
+             BC: 'cropped frames in the true shape', BP: 'padded frames in the true shape'}
     rows, zoom_rows = [], []
-    for nb, jobs in list(PLAN.items()) + list(CONTROL.items()):
+    for nb, jobs in list(PLAN.items()) + list(CONTROL.items()) + list(SHAPE.items()):
         names = '<br>'.join(f'{NAMES[j[1]]}, {split[j[0]]}, seed {j[2]}' for j in jobs)
         inputs = 'code, data' + (', weights (optional)' if any(j[0] == S for j in jobs) else '')
         rows.append(f'| `{nb}.ipynb` | {names} | {inputs} | {SESSIONS[nb]} | {hours(jobs):.0f} |')
@@ -279,7 +289,7 @@ def guide():
     n_control = sum(len(j) for j in CONTROL.values())
     return f'''# Retraining on Kaggle
 
-The notebooks in `kaggle/notebooks/` hold the controlled retraining behind Finding 2 of the paper. They train
+The notebooks in `kaggle/notebooks/` hold the controlled retraining behind Findings 1 and 3 of the paper. They train
 {check_plan()} runs, nine networks on the de-duplicated split (seeds 42, 1 and 2) and seven of them on the earlier split (seeds 1
 and 2), and {n_control} more runs for the same-size control. Seed 42 of the earlier split comes from the main runs of the paper,
 trained by the same code and settings, and DescentNet has seeds 1 and 2 there as well. Every run is then scored on the
@@ -337,6 +347,20 @@ section "Same-size control".
 python scripts/compare_protocols.py --results release/retraining --out protocol_comparison
 ```
 
+## Training in the true shape
+
+R1 and R2 train A4 and PHD-Net-style on the de-duplicated split with the width of every squeezed frame restored (Finding 3).
+R1 keeps the central square of the frame at full height, so the anatomy has the scale of the official test images of IUGC
+2025. R2 draws the whole frame on 203 of the 256 rows, on a black ground, and reduces the test images in the same way. The
+runner sets `DN_SHAPE=crop` or `pad`, checks the shape of every image and the angles before it trains, and scores the runs with
+`scripts/shape_eval.py`, which maps the points and masks back to the grid of all other runs. The paper's runs used the same
+code, which their notebooks applied as a patch to an earlier commit of this repository. The results are in
+`release/shape/true_shape/`.
+
+```
+python scripts/shape_table.py --eval release/shape/true_shape/*.zip --out shape_tables
+```
+
 ## Out-of-range zoom test
 
 A4 with scale augmentation was trained with zooms between 0.8 and 1.25, and the zoom test of `protocol_eval.py` uses 0.8
@@ -359,9 +383,10 @@ when it was first scored, which shows that the right checkpoint was taken.
 ## The weights of these runs
 
 Each training notebook keeps the best weights of its runs in its output. `W.ipynb` takes them from the outputs that are
-attached to it, checks each one against the stored `metrics.json` of the run, and uploads one file per run to a draft release
-of the repository (`scripts/weights.py pack` and `upload`). `python3 scripts/weights.py get --groups splits` brings the released
-ones back into `retraining/`, where `scripts/train_paper.py --groups splits` finds them and scores them without training.
+attached to it, checks each one against the stored `metrics.json` of the run, and uploads one file per run to the release v1.0
+of the repository (`scripts/weights.py pack` and `upload`). `python3 scripts/weights.py get --groups splits,true_shape` brings
+the released ones back into `retraining/`, where `scripts/train_paper.py --groups splits,true_shape` finds them and scores them
+without training.
 
 ## If a session fails
 
@@ -377,12 +402,12 @@ def main():
     check_zoom_plan()
     out = os.path.join(HERE, 'notebooks')
     os.makedirs(out, exist_ok=True)
-    for nb in list(PLAN) + list(CONTROL) + list(ZOOM):
+    for nb in list(PLAN) + list(CONTROL) + list(SHAPE) + list(ZOOM):
         json.dump(notebook(nb), open(os.path.join(out, f'{nb}.ipynb'), 'w'), indent=1)
     json.dump(weights_notebook(), open(os.path.join(out, 'W.ipynb'), 'w'), indent=1)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, 'docs', 'KAGGLE.md'), 'w').write(guide())
-    print(f'{len(PLAN)} notebooks for {n} runs, {len(CONTROL)} control notebook, {len(ZOOM)} zoom notebooks and W written '
+    print(f'{len(PLAN)} notebooks for {n} runs, {len(CONTROL)} control notebook, {len(SHAPE)} for the true shape, {len(ZOOM)} zoom notebooks and W written '
           f'to {out}; guide in docs/KAGGLE.md')
 
 

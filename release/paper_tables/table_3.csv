@@ -1,0 +1,10 @@
+Subset,Images,Train,Val,Test
+PSFHS,"1,354",958,132,264
+JNU-IFM,"5,958","3,845",839,"1,274"
+"MF-Video, train folder","2,513","2,070",126,317
+"MF-Video, validation folder",40,33,0,7
+"MF-Video, test folder",300,167,47,86
+"IUGC 2025, labelled training",300,300,0,0
+"IUGC 2025, validation",100,45,0,55
+"IUGC 2025, test",501,0,0,501
+Total,"11,066","7,418","1,144","2,504"

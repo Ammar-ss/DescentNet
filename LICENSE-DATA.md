@@ -12,7 +12,7 @@ They are derived from four public datasets, which keep their own licences.
 | Dataset | Source | Licence |
 |---|---|---|
 | PSFHS | https://doi.org/10.5281/zenodo.10969427 | CC BY 4.0 |
-| JNU-IFM | https://doi.org/10.6084/m9.figshare.14371652 | as stated on figshare |
+| JNU-IFM | https://doi.org/10.6084/m9.figshare.14371652 | CC BY 4.0 |
 | MF-Video | https://doi.org/10.5281/zenodo.17655183 | CC BY 4.0 |
 | IUGC 2025 | https://www.kaggle.com/datasets/aspirexxx/iugc-ultrasound-dataset-miccai-2025 | a non-commercial Creative Commons licence, see the Kaggle page |
 

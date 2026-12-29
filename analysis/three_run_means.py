@@ -4,7 +4,7 @@
 
 BUILD is the repository folder, RETRAINING_ZIPS the folder with the result archives (release/retraining). Writes
 three_run_means.csv (Table 8, mean and SD over the runs with seeds 42, 1 and 2, difference with its 95% interval),
-dice_gap_three_runs.csv (the Dice gap by release, similarity and patient, Table S19) and unseen_three_runs.csv (landmark error on
+dice_gap_three_runs.csv (the Dice gap by release, similarity and patient, Table S34) and unseen_three_runs.csv (landmark error on
 the 113 held-out images that no training part contains). Intervals resample recording groups for Dice and images otherwise.
 """
 import glob, importlib.util, os, re, sys

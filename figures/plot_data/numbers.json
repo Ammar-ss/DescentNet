@@ -9,5 +9,16 @@
   "joint_swinmt",
   "seg_mcssm"
  ],
+ "floor_symphysis_exact": 0.9406424415120784,
+ "images_with_symphysis": 659,
+ "models_below_floor_symphysis": [
+  "abl_C4",
+  "abl_D3",
+  "seg_mcssm"
+ ],
+ "best_model_symphysis": [
+  "abl_A1",
+  0.9681112067663719
+ ],
  "hd95_rank_spearman": 0.34
 }

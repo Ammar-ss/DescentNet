@@ -30,7 +30,7 @@ def test_all_numbers_agree():
     with tempfile.TemporaryDirectory() as out:
         different, text = compare(ROOT, out)
         assert not different, different[:10]
-        assert '5286 of 5286' in text, text[-300:]
+        assert '5436 of 5436' in text, text[-300:]
 
 
 def test_a_changed_score_is_found():

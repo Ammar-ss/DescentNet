@@ -1,10 +1,8 @@
-Network,"Dice (156 images, 33 groups), Earlier","Dice (156 images, 33 groups), De-dup.","Dice (156 images, 33 groups), Difference","Landmark error, px (501 images), Earlier","Landmark error, px (501 images), De-dup.","Landmark error, px (501 images), Difference","AoP error, ° (501 images), Earlier","AoP error, ° (501 images), De-dup.","AoP error, ° (501 images), Difference"
-DescentNet,0.9203 ± 0.0465,0.8973 ± 0.0409,"-0.023 (-0.042, -0.008)",6.26 ± 3.77,7.53 ± 4.04,"+1.27 (1.03, 1.49)",5.11 ± 6.39,5.85 ± 7.39,"+0.74 (0.29, 1.18)"
-A4,0.9157 ± 0.0510,0.9000 ± 0.0418,"-0.016 (-0.035, -0.001)",6.24 ± 3.17,7.63 ± 3.88,"+1.39 (1.13, 1.66)",4.79 ± 5.08,6.14 ± 7.15,"+1.35 (0.90, 1.79)"
-A4 + scale aug.,-,0.9071 ± 0.0454,-,-,7.21 ± 3.60,-,-,5.26 ± 6.71,-
-U-Net,0.9210 ± 0.0453,0.9054 ± 0.0371,"-0.016 (-0.033, -0.005)",-,-,-,-,-,-
-nnU-Net-style,0.9228 ± 0.0438,0.9036 ± 0.0366,"-0.019 (-0.038, -0.006)",-,-,-,-,-,-
-TransUNet-style,0.9244 ± 0.0461,0.8991 ± 0.0405,"-0.025 (-0.042, -0.007)",-,-,-,-,-,-
-VM-UNet-style,0.9199 ± 0.0416,0.8963 ± 0.0432,"-0.024 (-0.046, -0.006)",-,-,-,-,-,-
-PHD-Net-style,-,-,-,6.64 ± 3.88,8.27 ± 4.26,"+1.63 (1.40, 1.88)",5.45 ± 5.37,6.64 ± 7.22,"+1.19 (0.77, 1.63)"
-HRNet-style,-,-,-,7.70 ± 4.78,10.16 ± 5.37,"+2.46 (2.18, 2.73)",-,7.52 ± 7.21,-
+Network,"Dice, Earlier split, Own","Dice, Earlier split, Diff.","Dice, De-duplicated split, Own","Dice, De-duplicated split, Diff.","Dice, De-duplicated split, Strict",Network,"Landmark error (px), Earlier split, Own","Landmark error (px), Earlier split, Diff.","Landmark error (px), De-duplicated split, Own","Landmark error (px), De-duplicated split, Diff.","Landmark error (px), De-duplicated split, Strict"
+DescentNet,0.9594 ± 0.0386,+0.0391,0.9170 ± 0.0402,+0.0197,0.9096,DescentNet,3.34 ± 3.16,-2.92,7.05 ± 3.47,-0.48,7.07
+A4,0.9583 ± 0.0433,+0.0426,0.9135 ± 0.0425,+0.0135,0.9064,A4,2.97 ± 3.35,-3.27,7.01 ± 3.30,-0.62,7.07
+A4 + scale aug.,-,-,0.9207 ± 0.0402,+0.0136,0.9147,A4 + scale aug.,-,-,6.65 ± 3.14,-0.56,6.68
+U-Net,0.9574 ± 0.0438,+0.0364,0.9164 ± 0.0385,+0.0110,0.9103,PHD-Net-style,3.37 ± 3.09,-3.27,7.73 ± 3.61,-0.54,7.72
+nnU-Net-style,0.9586 ± 0.0378,+0.0358,0.9162 ± 0.0397,+0.0126,0.9099,HRNet-style,4.36 ± 3.92,-3.34,9.04 ± 4.63,-1.12,9.09
+TransUNet-style,0.9587 ± 0.0380,+0.0343,0.9148 ± 0.0417,+0.0157,0.9078,,,,,,
+VM-UNet-style,0.9579 ± 0.0377,+0.0380,0.9041 ± 0.0550,+0.0078,0.8963,,,,,,

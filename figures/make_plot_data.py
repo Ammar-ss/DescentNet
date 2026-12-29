@@ -6,13 +6,13 @@
 The first argument is the repository folder, OUT the folder to write to (figures/plot_data to replace the stored files).
 
 Copies            the per-image results that the plots read, under the name that make_graphs.py expects
-Summaries         insplit_vs_heldout_px.csv          landmark error on the 37 in-split and the 501 held-out IUGC images (Fig. 6)
+Summaries         insplit_vs_heldout_px.csv          landmark error on the 37 in-split and the 501 held-out IUGC images (Fig. 7)
                   old_vs_harmonised_labels.csv       landmark error with the label files as shipped and in one order (Fig. 2)
                   bn_same_weights_summary.csv        averaged and raw copy of the same checkpoints (Figs. 2 and S7)
                   hd95_old_vs_fixed.csv              HD95 from all mask pixels and from outlines, with both ranks (Figs. 2 and S7)
                   zoom_range_runs.csv                every zoom of every run (Fig. S8)
                   ablations.csv                      the 21 ablations against DescentNet (Table S17)
-                  probes_summary.csv                 the test-time probes with their tests (Table S20)
+                  probes_summary.csv                 the test-time probes with their tests (Table S19)
                   numbers.json                       the gaps between the two best networks and the head-only floor
 cost.csv comes from analysis/cost.py, which times the networks on this computer, so it is copied and not rebuilt.
 """
@@ -182,11 +182,19 @@ networks = [k for k in dice.index if not k.startswith('abl_')]
 masks = dice[networks].dropna().sort_values(ascending=False)
 points = px[[k for k in px.columns if not k.startswith('abl_')]].mean().dropna().sort_values()
 floor = rel('audit_out/step4/coverage_per_image.csv').drop_duplicates('id')
-floor_all = float((2 * floor.fh_pixels / (floor.fh_pixels + floor.true_pixels)).mean())
+floor['head_only'] = 2 * floor.fh_pixels / (floor.fh_pixels + floor.true_pixels)
+floor_all = float(floor.head_only.mean())
 every = dice.dropna()
+shown = floor[floor.ps_pixels > 0]                              # the images that show a symphysis (Finding 4)
+one = ins[one_seed[0] & (ins.has_seg == 1) & ins.dice.notna()]
+every_shown = one[one.id.astype(str).isin(shown.id.astype(str))].groupby('model').dice.mean()
+floor_shown = float(shown.head_only.mean())
 numbers = {'dn_dice_lead': round(float(masks.iloc[0] - masks.iloc[1]), 4),
            'dn_lmk_lead_px': round(float(points.iloc[1] - points.iloc[0]), 2),
            'floor_all_exact': floor_all, 'models_below_floor': sorted(every[every < floor_all].index),
+           'floor_symphysis_exact': floor_shown, 'images_with_symphysis': len(shown),
+           'models_below_floor_symphysis': sorted(every_shown[every_shown < floor_shown].index),
+           'best_model_symphysis': [every_shown.idxmax(), float(every_shown.max())],
            'hd95_rank_spearman': round(float(spearmanr(hd.hd95_px_old, hd.hd95_px)[0]), 2)}
 json.dump(numbers, open(os.path.join(OUT, 'numbers.json'), 'w'), indent=1)
 print('numbers.json', numbers)

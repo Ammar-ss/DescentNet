@@ -10,7 +10,7 @@
 Stages, in this order:
 
   data       download the four releases, unpack them, cut the MF-Video frames, check every image against both splits
-  train      the 174 training runs of configs/paper_runs.csv (scripts/train_paper.py). Needs an NVIDIA GPU and mamba-ssm
+  train      the 182 training runs of configs/paper_runs.csv (scripts/train_paper.py). Needs an NVIDIA GPU and mamba-ssm
   evaluate   score all networks on the in-split test images and on the 501 held-out images
   audit      the checks of the images and of the trained networks, audit/step2.py to step10.py and the later ones (CPU, about a day)
   collect    gather the results of these stages in the layout of release/
@@ -42,7 +42,7 @@ import time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STAGES = ('data', 'train', 'evaluate', 'audit', 'collect', 'analyse', 'tables', 'figures')
 # files of release/ that the analysis writes; all others are inputs
-DERIVED = ('single_run/', 'review_checks/', 'patients_and_cutoff/', 'paper_tables/', 'second_measure/effect.csv',
+DERIVED = ('single_run/', 'without_mfvideo/every_run.csv', 'review_checks/', 'patients_and_cutoff/', 'paper_tables/', 'second_measure/effect.csv',
            'second_measure/effect_per_model.csv', 'altered_copies/common_masks.csv', 'outline_reading/failures.csv',
            'zoom_range/zoom_', 'zoom_range/ZOOM_RANGE.md', 'zoom_range/reference.csv', 'tables_out/seg_clean_subsets.csv',
            'split/test_near_threshold.csv', 'split/test_same_patient.csv', 'split/test_set_aside.csv', 'shape/true_shape/shape_')
@@ -207,6 +207,7 @@ class Runner:
         one('figures/make_plot_data.py', o, self.plot)
         one('analysis/single_run.py', o, zips, f'{r}/single_run')
         one('analysis/three_run_means.py', o, zips, f'{r}/single_run')
+        one('analysis/without_mfvideo.py', '--release', r, '--out', f'{r}/without_mfvideo/every_run.csv')
         shaped = glob.glob(f'{r}/shape/true_shape/*.zip')
         if shaped or self.a.dry_run:
             self.run(PY, '-W', 'ignore', 'scripts/shape_table.py', '--eval', *(shaped or [f'{r}/shape/true_shape/*.zip']), '--release', r, '--out', f'{r}/shape/true_shape', must=False, quiet=True)

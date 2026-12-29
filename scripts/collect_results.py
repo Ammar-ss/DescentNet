@@ -148,7 +148,9 @@ class Collector:
         for k in EXPLAIN:
             self.copy(os.path.join(base, 'xai', 'main', k + '.csv'), f'explain/{k}.csv')
         shaped = lambda f: re.search(r'[\\/]benchmark(crop|pad)__', f) is not None
-        for src, dst, keep in (('retraining', 'retraining/results_own.zip', lambda f: not shaped(f)), ('retraining', 'shape/true_shape/results_own.zip', shaped),
+        cut = lambda f: re.search(r'[\\/](paperwithoutmfvideo__|paper__abl_D3__)', f) is not None      # the runs without MF-Video
+        for src, dst, keep in (('retraining', 'retraining/results_own.zip', lambda f: not shaped(f) and not cut(f)),
+                               ('retraining', 'shape/true_shape/results_own.zip', shaped), ('retraining', 'without_mfvideo/results_own.zip', cut),
                                ('zoom_range', 'zoom_range/results/results_own.zip', lambda f: True)):
             files = [f for s in ('eval', 'logs') for f in sorted(glob.glob(os.path.join(ROOT, src, s, '**', '*'), recursive=True))
                      if os.path.isfile(f) and not f.endswith('.npz') and keep(f)]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The AoP of every label as stored and with the width of the image restored (Finding 3, Tables S11 and S28)
+"""The AoP of every label as stored and with the width of the image restored (Finding 3, Tables S11 and S26)
 
 MF-Video, PSFHS and most labelled images of IUGC 2025 were squeezed to about 79% of their width (audit/image_shape.py). An
 angle changes when only one axis is scaled, so this script multiplies the x coordinates by 1295/1026 = 1.262 and computes the

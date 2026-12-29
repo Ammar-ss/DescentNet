@@ -143,13 +143,13 @@ Three scripts belong to Finding 3 of the paper. Their results are in `release/sh
 python3 audit/image_shape.py --out release/shape/image_shape.csv
 ```
 
-`label_angles.py` computes the AoP of every label as stored and with the width restored (Tables S11 and S28), in a few seconds and without images.
+`label_angles.py` computes the AoP of every label as stored and with the width restored (Tables S11 and S26), in a few seconds and without images.
 
 ```bash
 python3 audit/label_angles.py --out release/shape/labels_shape.csv
 ```
 
-`squeeze_test.py` scores a trained landmark network on the 501 held-out images at other widths (Tables 10 and S31). With `--runs` it scores every run of these tables whose weights are in this repository.
+`squeeze_test.py` scores a trained landmark network on the 501 held-out images at other widths (Tables 10 and S30). With `--runs` it scores every run of these tables whose weights are in this repository.
 
 ```bash
 python3 audit/squeeze_test.py --runs . --out squeeze_test
@@ -157,7 +157,7 @@ python3 audit/squeeze_test.py --runs . --out squeeze_test
 
 ## The head point from the predicted mask
 
-`tangent_from_mask.py` reads the head tangent point from the outline of a network's own mask instead of its heatmap (Finding 5, Fig. S11 and Table S27 of the paper). `infer` needs the images, `out/step3/samples_split.csv` from `step3.py` and the checkpoints of DescentNet, A4 and DTNet-style, runs on a CPU (DTNet-style takes about an hour) and goes on where it stopped. `score` needs only the masks and points in `release/outline_reading/`.
+`tangent_from_mask.py` reads the head tangent point from the outline of a network's own mask instead of its heatmap (Finding 5, Fig. S11 and Table S25 of the paper). `infer` needs the images, `out/step3/samples_split.csv` from `step3.py` and the checkpoints of DescentNet, A4 and DTNet-style, runs on a CPU (DTNet-style takes about an hour) and goes on where it stopped. `score` needs only the masks and points in `release/outline_reading/`.
 
 ```bash
 python3 audit/tangent_from_mask.py infer --split $DESCENTNET_WORK/out/step3/samples_split.csv --data $DESCENTNET_WORK --iugc-test $DESCENTNET_WORK/data/IUGC_Ultrasound_Dataset/Dataset/Testing --ckpt runs/seed42 --out outline_reading

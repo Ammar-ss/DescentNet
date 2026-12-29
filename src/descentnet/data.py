@@ -2048,5 +2048,12 @@ def setup(seed=42, smoke=False):
         set_global_seed(seed)   # make_split re-seeded the RNGs; restore the training seed
     if os.environ.get('DN_TRAIN_MATCH', '').lower() == 'benchmark':
         tr = match_benchmark_size(tr)
+    left_out = os.environ.get('DN_LEAVE_OUT', '').strip()      # one release is kept out of training and validation (Finding 1)
+    if left_out:
+        kept = [[s for s in part if s['dataset'] != left_out] for part in (tr, va)]
+        if len(kept[0]) == len(tr):
+            raise ValueError(f'DN_LEAVE_OUT={left_out!r}: no training image has this name')
+        print(f'  {left_out} left out: {len(tr) - len(kept[0])} training and {len(va) - len(kept[1])} validation images')
+        tr, va = kept
     print(f"  split: train={len(tr)} val={len(va)} test={len(te)}")
     return dict(all_samples=all_samples, tr=tr, va=va, te=te, seed=seed, smoke=smoke)

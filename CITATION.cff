@@ -18,7 +18,7 @@ keywords:
   - segmentation
 preferred-citation:
   type: unpublished
-  title: "Effects of Shared Images and Differing Landmark Conventions Across Public Intrapartum Ultrasound Datasets on Deep Learning for Angle of Progression Measurement"
+  title: "Effects of Shared Images, Differing Landmark Conventions and Squeezed Frames Across Public Intrapartum Ultrasound Datasets on Deep Learning for Angle of Progression Measurement"
   authors:
     - given-names: Ammar
       family-names: Bhilwarawala

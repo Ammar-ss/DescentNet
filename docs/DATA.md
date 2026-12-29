@@ -21,7 +21,7 @@ python3 scripts/get_data.py --files ~/Downloads
 | Release | Download | Licence | Paper | What it holds |
 |---|---|---|---|---|
 | PSFHS | [Zenodo, doi:10.5281/zenodo.10969427](https://doi.org/10.5281/zenodo.10969427) | CC BY 4.0 | Chen et al., Scientific Data 2024, [doi:10.1038/s41597-024-03266-4](https://doi.org/10.1038/s41597-024-03266-4) | 1,358 images with masks of the pubic symphysis and the fetal head (MHA files) |
-| JNU-IFM | [figshare, doi:10.6084/m9.figshare.14371652](https://doi.org/10.6084/m9.figshare.14371652) | as stated on figshare | Lu et al., Data in Brief 2022, [doi:10.1016/j.dib.2022.107904](https://doi.org/10.1016/j.dib.2022.107904) | 6,224 video frames with masks and a frame class |
+| JNU-IFM | [figshare, doi:10.6084/m9.figshare.14371652](https://doi.org/10.6084/m9.figshare.14371652) | CC BY 4.0 | Lu et al., Data in Brief 2022, [doi:10.1016/j.dib.2022.107904](https://doi.org/10.1016/j.dib.2022.107904) | 6,224 video frames with masks and a frame class |
 | MF-Video | [Zenodo, doi:10.5281/zenodo.17655183](https://doi.org/10.5281/zenodo.17655183) | CC BY 4.0 | Niu et al., Scientific Data 2026, [doi:10.1038/s41597-026-06900-5](https://doi.org/10.1038/s41597-026-06900-5) | ultrasound videos with masks (symphysis and head labelled separately) and landmarks on selected frames |
 | IUGC 2025 | [Kaggle](https://www.kaggle.com/datasets/aspirexxx/iugc-ultrasound-dataset-miccai-2025) | a non-commercial Creative Commons licence, see the Kaggle page | Bai et al., Medical Image Analysis 2026, [doi:10.1016/j.media.2026.103960](https://doi.org/10.1016/j.media.2026.103960) | 300 labelled training images, 100 validation images, 501 test images with landmarks, and a large unlabelled pool |
 

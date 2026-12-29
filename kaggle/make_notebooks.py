@@ -18,6 +18,9 @@ out-of-range zoom test, since the scale augmentation draws zooms between 0.8 and
 
 Notebooks R1 and R2 train A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, R1 on the
 central square of the frame and R2 on the whole frame on a black ground (protocols benchmark-crop and benchmark-pad).
+
+Notebooks M1 and M2 train without MF-Video on the earlier split: M1 A4 and the nnU-Net-style network (protocol
+paper-without-mfvideo) with three seeds, M2 the ablation D3 of DescentNet (protocol paper) with seeds 1 and 2.
 """
 import json
 import os
@@ -27,7 +30,8 @@ ROOT = os.path.normpath(os.path.join(HERE, '..'))
 
 NAMES = {'main': 'DescentNet', 'abl_A4': 'A4', 'abl_A4_scale': 'A4 + scale augmentation', 'seg_unet': 'U-Net',
          'seg_nnunet': 'nnU-Net-style', 'seg_transunet': 'TransUNet-style', 'seg_vmunet': 'VM-UNet-style',
-         'lmk_phdnet': 'PHD-Net-style', 'lmk_hrnet_w32': 'HRNet-style', 'joint_dtnet': 'DTNet-style'}
+         'lmk_phdnet': 'PHD-Net-style', 'lmk_hrnet_w32': 'HRNet-style', 'joint_dtnet': 'DTNet-style',
+         'abl_D3': 'DescentNet without MF-Video (D3)'}
 HOURS = {   # GPU hours per run on two T4s in float32, without scoring (about 0.2 h a run)
     # de-duplicated split: early stopping ended the first runs at epochs 44 to 81 (measured for DescentNet, A4,
     # A4 + scale, U-Net, PHD-Net and HRNet; estimated from their cost for nnU-Net, TransUNet and VM-UNet)
@@ -42,12 +46,15 @@ HOURS = {   # GPU hours per run on two T4s in float32, without scoring (about 0.
     ('paper-small', 'seg_unet'): 7.5, ('paper-small', 'lmk_phdnet'): 1.2,
     # frames in their true shape: 8.2 (R1) and 9.8 hours (R2) for six runs on two GPUs
     ('benchmark-crop', 'abl_A4'): 3.9, ('benchmark-crop', 'lmk_phdnet'): 1.3, ('benchmark-pad', 'abl_A4'): 4.6, ('benchmark-pad', 'lmk_phdnet'): 1.5,
+    # without MF-Video
+    ('paper-without-mfvideo', 'abl_A4'): 3.7, ('paper-without-mfvideo', 'seg_nnunet'): 1.6, ('paper', 'abl_D3'): 13.5,
 }
 BENCHMARK_RUNS = ['main', 'abl_A4', 'abl_A4_scale', 'seg_unet', 'seg_nnunet', 'seg_transunet', 'seg_vmunet',
                   'lmk_phdnet', 'lmk_hrnet_w32']
 PAPER_RUNS = ['abl_A4', 'seg_unet', 'seg_nnunet', 'seg_transunet', 'seg_vmunet', 'lmk_phdnet', 'lmk_hrnet_w32']
 
 B, P, S, SM, Z, BC, BP = 'benchmark', 'paper', 'paper-score', 'paper-small', 'zoom', 'benchmark-crop', 'benchmark-pad'
+PM = 'paper-without-mfvideo'
 # The long runs of the earlier split (U-Net, TransUNet) go first in the notebooks that need two sessions, so that they
 # span both sessions. Every other notebook fits one session.
 PLAN = {
@@ -78,6 +85,9 @@ SESSIONS['F1'] = 1
 # training on frames in their true shape (Finding 3)
 SHAPE = {'R1': [[BC, n, s] for n in ('abl_A4', 'lmk_phdnet') for s in (42, 1, 2)], 'R2': [[BP, n, s] for n in ('abl_A4', 'lmk_phdnet') for s in (42, 1, 2)]}
 SESSIONS.update(R1=1, R2=1)
+# training without the release that holds the duplicates (Finding 1)
+WITHOUT = {'M1': [[PM, n, s] for n in ('abl_A4', 'seg_nnunet') for s in (42, 1, 2)], 'M2': [[P, 'abl_D3', 1], [P, 'abl_D3', 2]]}
+SESSIONS.update(M1=1, M2=2)
 # the out-of-range zoom test: each notebook scores runs that the notebooks in ZOOM_FROM trained, with the output of those
 # notebooks attached (no training, about 0.2 to 0.8 h a run)
 ZOOM = {'ZA': [[Z, 'main', 42], [Z, 'abl_A4', 42], [Z, 'abl_A4', 1], [Z, 'abl_A4', 2], [Z, 'abl_A4_scale', 42]],
@@ -172,12 +182,12 @@ def zoom_notebook(nb):
 
 WEIGHTS_MD = '''# DescentNet weights, notebook W
 
-It takes the trained weights out of the outputs of the training notebooks (A1 to F1, R1 and R2) of this Kaggle account, checks that
+It takes the trained weights out of the outputs of the training notebooks (A1 to F1, R1, R2, M1 and M2) of this Kaggle account, checks that
 each one belongs to a run of the paper, and uploads one file per run to the release of the GitHub repository. It
 trains nothing. Run it once in every account that holds training notebooks.
 
 1. Settings: Accelerator **None**, Internet **on**.
-2. Add Input, Your Work, Notebooks: add **every training notebook** of this account (A1 to F1, R1 and R2, not the zoom notebooks).
+2. Add Input, Your Work, Notebooks: add **every training notebook** of this account (A1 to F1, R1, R2, M1 and M2, not the zoom notebooks).
 3. Add-ons, Secrets: add a secret named **GITHUB_TOKEN** and tick it for this notebook. The token needs read and write
    access to the contents of the repository and nothing else. Without a token the files stay in the output for download.
 4. Save Version, Save & Run All (Commit). The last lines of the log say which runs were uploaded.
@@ -247,12 +257,12 @@ def notebook(nb):
                          'kaggle': {'accelerator': 'nvidiaTeslaT4', 'isGpuEnabled': True, 'isInternetEnabled': True}},
             'nbformat': 4, 'nbformat_minor': 5,
         }
-    jobs = {**PLAN, **CONTROL, **SHAPE}[nb]
+    jobs = {**PLAN, **CONTROL, **SHAPE, **WITHOUT}[nb]
     weights = ', descentnet-weights (optional)' if any(j[0] == S for j in jobs) else ''
     lines = '\n'.join(f'    {json.dumps(j)},   # {NAMES[j[1]]}'
                       + (" (no training: scores the paper's run)" if j[0] == S else '')
                       + (' (same-size control)' if j[0] == SM else '')
-                      + ({BC: ' (cropped frames in the true shape)', BP: ' (padded frames in the true shape)'}.get(j[0], '')) for j in jobs)
+                      + ({BC: ' (cropped frames in the true shape)', BP: ' (padded frames in the true shape)', PM: ' (without MF-Video)'}.get(j[0], '')) for j in jobs)
     md = (f'# DescentNet retraining, notebook {nb}\n\n'
           f'{"Long runs: expect two sessions." if SESSIONS[nb] == 2 else "Short runs: expect one session."}\n\n'
           '1. Settings: Accelerator **GPU T4 x2**, Internet **on**.\n'
@@ -277,9 +287,9 @@ def notebook(nb):
 
 def guide():
     split = {P: 'earlier split', B: 'de-duplicated split', S: 'main run of the paper, scored only', SM: 'earlier split, same size',
-             BC: 'cropped frames in the true shape', BP: 'padded frames in the true shape'}
+             BC: 'cropped frames in the true shape', BP: 'padded frames in the true shape', PM: 'earlier split without MF-Video'}
     rows, zoom_rows = [], []
-    for nb, jobs in list(PLAN.items()) + list(CONTROL.items()) + list(SHAPE.items()):
+    for nb, jobs in list(PLAN.items()) + list(CONTROL.items()) + list(SHAPE.items()) + list(WITHOUT.items()):
         names = '<br>'.join(f'{NAMES[j[1]]}, {split[j[0]]}, seed {j[2]}' for j in jobs)
         inputs = 'code, data' + (', weights (optional)' if any(j[0] == S for j in jobs) else '')
         rows.append(f'| `{nb}.ipynb` | {names} | {inputs} | {SESSIONS[nb]} | {hours(jobs):.0f} |')
@@ -361,6 +371,18 @@ code, which their notebooks applied as a patch to an earlier commit of this repo
 python scripts/shape_table.py --eval release/shape/true_shape/*.zip --out shape_tables
 ```
 
+## Training without MF-Video
+
+M1 and M2 repeat Finding 1 without the release that holds the duplicates of 364 JNU-IFM test images. M1 trains A4 and the
+nnU-Net-style network on the earlier split without the 2,869 training images of MF-Video, for which the runner sets
+`DN_LEAVE_OUT=mfv`. M2 trains the ablation D3, DescentNet without MF-Video, with seeds 1 and 2, since seed 42 is a main run of
+the paper. The validation and test images stay those of the earlier split. The paper's runs used the same code, which their
+notebooks applied as a patch to an earlier commit of this repository. The results are in `release/without_mfvideo/`.
+
+```
+python analysis/without_mfvideo.py --results results_M1.zip results_M2.zip --out every_run.csv
+```
+
 ## Out-of-range zoom test
 
 A4 with scale augmentation was trained with zooms between 0.8 and 1.25, and the zoom test of `protocol_eval.py` uses 0.8
@@ -402,12 +424,12 @@ def main():
     check_zoom_plan()
     out = os.path.join(HERE, 'notebooks')
     os.makedirs(out, exist_ok=True)
-    for nb in list(PLAN) + list(CONTROL) + list(SHAPE) + list(ZOOM):
+    for nb in list(PLAN) + list(CONTROL) + list(SHAPE) + list(WITHOUT) + list(ZOOM):
         json.dump(notebook(nb), open(os.path.join(out, f'{nb}.ipynb'), 'w'), indent=1)
     json.dump(weights_notebook(), open(os.path.join(out, 'W.ipynb'), 'w'), indent=1)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, 'docs', 'KAGGLE.md'), 'w').write(guide())
-    print(f'{len(PLAN)} notebooks for {n} runs, {len(CONTROL)} control notebook, {len(SHAPE)} for the true shape, {len(ZOOM)} zoom notebooks and W written '
+    print(f'{len(PLAN)} notebooks for {n} runs, {len(CONTROL)} control notebook, {len(SHAPE)} for the true shape, {len(WITHOUT)} without MF-Video, {len(ZOOM)} zoom notebooks and W written '
           f'to {out}; guide in docs/KAGGLE.md')
 
 

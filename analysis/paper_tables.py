@@ -15,7 +15,7 @@ differences.csv shows how far they lie from the paper.
 A change (a column of differences) is the difference of the two printed values next to it, as in the paper. Bootstrap
 intervals come from the analysis scripts, with fixed random seeds.
 
-Not computed: Tables 1 and S9 (read from the papers), 2 (stated by the releases), 12 and S35 (text), and the text columns.
+Not computed: Tables 1 and S9 (read from the papers), 2 (stated by the releases), 12 and S36 (text), and the text columns.
 """
 import csv
 import glob
@@ -377,8 +377,26 @@ def table_6():
             T.put(i, c, (min(v), max(v)) if ' to ' in r[c] else v[0] if min(v) == max(v) else float('nan'))
     return T
 
+def without_mfvideo(name, seed):
+    """the rows of one network and run in release/without_mfvideo/every_run.csv: images with a duplicate in MF-Video, images without one"""
+    x = rel('without_mfvideo/every_run.csv', dtype={'seed': str})
+    x = x[(x.network == name) & (x.seed == str(seed))].set_index('images')
+    return x.loc['duplicate in MF-Video'], x.loc['no duplicate']
+
+
 def table_7():
-    T, x, p, n = Table('7'), rel('review_checks/release_removed.csv'), rel('split/paper_split.csv'), final_split()
+    T = Table('7')
+    for i, r, _, _ in T.groups():
+        for c, mean, first in zip((1, 5), without_mfvideo(r[0], 'mean'), without_mfvideo(r[0], 42)):
+            T.put(i, c, (mean.dice_with, mean.sd_with))
+            T.put(i, c + 1, (mean.dice_without, mean.sd_without))
+            T.put(i, c + 2, round(first.dice_without, 4) - round(first.dice_with, 4))
+            T.change(i, c + 3, (i, c + 1), (i, c), (mean.low, mean.high))
+    return T
+
+
+def table_7b():
+    T, x, p, n = Table('7b'), rel('review_checks/release_removed.csv'), rel('split/paper_split.csv'), final_split()
     columns = [c for _, c in x.groupby(['release', 'measure', 'images'], sort=False)]
     p, n = p[(p.split == 'train') & (p.has_lmk == 1)], n[n.split == 'train']
     batch = p.image.str.contains('Validation') & p.id.astype(str).str.startswith('4_')     # the batch of the held-out images
@@ -738,18 +756,7 @@ def table_S18():
     return T
 
 def table_S19():
-    T, d, above = Table('S19'), rel('single_run/dice_gap_three_runs.csv').set_index('images'), ''
-    for i, r, _, _ in T.groups():
-        w = d.loc[f'{above}, {r[0]}' if r[0] == 'PSFHS as one group' else r[0]]
-        above = r[0]
-        T.put(i, 1, w.n)
-        T.put(i, 2, w.groups)
-        T.put(i, 3, (w.gap, w.lo, w.hi) if '(' in r[3] else w.gap)
-    return T
-
-
-def table_S20():
-    T, p = Table('S20'), rel('audit_out/step5/probes_per_image.csv')
+    T, p = Table('S19'), rel('audit_out/step5/probes_per_image.csv')
     p['dup'] = (p.dataset + p.id.astype(str)).map(r_of) >= 0.99
     order = ['reference', 'no_label', 'cdfr_gate_off', 'dras_off', 'dras_gates_off', 'dras_affine_off', 'dras_content_off',
              'spacing_05_all', 'enc_mamba_off_12', 'enc_mamba_off_34', 'dec_mamba_off', 'dpaf_attention_off']
@@ -762,8 +769,8 @@ def table_S20():
                 T.change(i, c + 1, (i, c), (0, c))
     return T
 
-def table_S21():
-    T, p = Table('S21'), rel('shape/first_runs_points.csv.gz', dtype={'image': str})
+def table_S20():
+    T, p = Table('S20'), rel('shape/first_runs_points.csv.gz', dtype={'image': str})
     for i, r, _, _ in T.groups():
         w = p[p.network == r[0]].set_index('image').loc[HELD.names]
         q = w[POINTS].to_numpy(float).reshape(-1, 3, 2)
@@ -774,8 +781,8 @@ def table_S21():
             T.put(i, c, v)
     return T
 
-def table_S22():
-    T, b = Table('S22'), pd.read_csv(os.path.join(PLOT, 'B_robustness_per_image.csv'))
+def table_S21():
+    T, b = Table('S21'), pd.read_csv(os.path.join(PLOT, 'B_robustness_per_image.csv'))
     order = [('noise', .06, 0), ('noise', .12, 0), ('speckle', .2, 0), ('speckle', .4, 0), ('blur', 1.5, 0), ('blur', 3, 0),
              ('lowres', 2, 0), ('lowres', 4, 0), ('contrast', .6, 0), ('contrast', .3, 0), ('zoom', .8, 0), ('zoom', 1.25, 0),
              ('zoom', .8, 1), ('zoom', 1.25, 1)]
@@ -789,8 +796,8 @@ def table_S22():
             T.put(i, 3 + 2 * j, ms(z.mre_px - w.mre_px))
     return T
 
-def table_S23():
-    T, z = Table('S23'), rel('single_run/zoom_every_run.csv')
+def table_S22():
+    T, z = Table('S22'), rel('single_run/zoom_every_run.csv')
     for i, r, _, last in T.groups():
         for metric, first in (('aop_error', 2), ('landmark_error_px', 9)):
             for c, s in enumerate((0.6, 0.7, 0.8, 1.25, 1.35, 1.5), first):
@@ -800,29 +807,15 @@ def table_S23():
                 T.put(i, c, w['size'].iloc[0] if last == 'Held-out images' else w[(w.network == last) & (w.seed == int(r[1]))]['mean'].iloc[0])
     return T
 
-
-def table_S24():
-    T, z = Table('S24'), rel('single_run/final_test_part_zoom.csv')
+def table_S23():
+    T, z = Table('S23'), rel('single_run/final_test_part_zoom.csv')
     for i, r, _, last in T.groups():
         for c, s in enumerate((0.6, 0.7, 0.8, 1.25, 1.35, 1.5), 2):
             T.put(i, c, z[(z.network == last) & (z.seed == int(r[1])) & np.isclose(z.zoom, s)].dice_change.iloc[0])
     return T
 
-def table_S25():
-    T, c = Table('S25'), rel('patients_and_cutoff/causes.csv')
-    c['model'] = c.network.map(key)
-    for j, m in enumerate(('main', 'abl_A4', 'joint_dtnet', 'lmk_phdnet'), 1):
-        w, g = whole[whole.model == m], c[c.model == m]
-        a, wide = w.aop_err.abs(), w.aop_true >= 120
-        values = [a.mean(), a.median(), (a.quantile(.25), a.quantile(.75)), a.quantile(.95), a.max(), a[wide].median(),
-                  a[~wide].median(), (a > 20).sum(), (g.error_with_true_head_point.abs() <= 20).sum(),
-                  (g.error_with_true_symphysis.abs() <= 20).sum(), g.ends_swapped.sum()]
-        for (i, r, _, _), v in zip(T.groups(), values):
-            T.put(i, j, v)
-    return T
-
-def table_S26():
-    T = Table('S26')
+def table_S24():
+    T = Table('S24')
     name = {'whole map': 'soft-argmax (trained)', 'peak': 'argmax', 'local 8 px': 'local soft-argmax 8 px',
             'local 16 px': 'local soft-argmax 16 px', 'local 24 px': 'local soft-argmax 24 px'}
     for i, r, _, last in T.groups():
@@ -835,8 +828,8 @@ def table_S26():
             T.put(i, c, ms(w[f'err_{p}_px']))
     return T
 
-def table_S27():
-    T, o = Table('S27'), rel('outline_reading/per_image.csv')
+def table_S25():
+    T, o = Table('S25'), rel('outline_reading/per_image.csv')
     readings, first = ('heatmap', 'snap', 'far-side', 'near', 'ellipse-far-side'), 0
     for i, r, _, last in T.groups():
         first = i if r[0] else first
@@ -854,9 +847,9 @@ def table_S27():
         T.put(i, 8, ((h.aop_true + e)[wide] >= 120).mean())
     return T
 
-def table_S28():
+def table_S26():
     """the angles of the training images of both splits, as stored and with the width restored"""
-    T, x = Table('S28'), rel('shape/labels_shape.csv', dtype={'image': str})
+    T, x = Table('S26'), rel('shape/labels_shape.csv', dtype={'image': str})
     labels = importlib.util.spec_from_file_location('labels', os.path.join(HERE, 'audit', 'label_angles.py'))
     module = importlib.util.module_from_spec(labels)
     labels.loader.exec_module(module)
@@ -878,8 +871,8 @@ def table_S28():
         T.put(i, 4, (np.median(a), *np.percentile(a, [25, 75])))
     return T
 
-def table_S29():
-    T = Table('S29')
+def table_S27():
+    T = Table('S27')
     for i, r, _, _ in T.groups():
         t, q, batch = angles('paper', key(r[0]), 42)
         o = other_batch(t, q, batch)
@@ -897,10 +890,10 @@ def table_S29():
             T.put(i, c, (k / (~wide).sum(), *wilson(k, (~wide).sum())))
     return T
 
-def table_S30():
-    T, maps, D = Table('S30'), pd.read_csv(os.path.join(PLOT, 'A_heatmap_stats.csv')), table_S26()
+def table_S28():
+    T, maps, D = Table('S28'), pd.read_csv(os.path.join(PLOT, 'A_heatmap_stats.csv')), table_S24()
     local, last = {}, ''
-    for i, r in enumerate(D.rows):                       # the change with the local decoder, as Table S26 prints it
+    for i, r in enumerate(D.rows):                       # the change with the local decoder, as Table S24 prints it
         last = r[0] or last
         local[last, r[1]] = D.number_at(i, 2)
     for i, r, g, last in T.groups():
@@ -922,8 +915,21 @@ def table_S30():
             T.put(i, c, v)
     return T
 
-def table_S31():
-    T = Table('S31')
+def table_S29():
+    T, c = Table('S29'), rel('patients_and_cutoff/causes.csv')
+    c['model'] = c.network.map(key)
+    for j, m in enumerate(('main', 'abl_A4', 'joint_dtnet', 'lmk_phdnet'), 1):
+        w, g = whole[whole.model == m], c[c.model == m]
+        a, wide = w.aop_err.abs(), w.aop_true >= 120
+        values = [a.mean(), a.median(), (a.quantile(.25), a.quantile(.75)), a.quantile(.95), a.max(), a[wide].median(),
+                  a[~wide].median(), (a > 20).sum(), (g.error_with_true_head_point.abs() <= 20).sum(),
+                  (g.error_with_true_symphysis.abs() <= 20).sum(), g.ends_swapped.sum()]
+        for (i, r, _, _), v in zip(T.groups(), values):
+            T.put(i, j, v)
+    return T
+
+def table_S30():
+    T = Table('S30')
     for i, r, g, last in T.groups():
         split = shape_split(g).replace('benchmark', '') if shape_split(g) else 'earlier' if g.startswith('Earlier') else 'de-duplicated'
         a, b = (shape_run(split, last, int(r[1]), c) for c in ('as released', 'squeezed'))
@@ -937,9 +943,8 @@ def table_S31():
             T.put(i, c + 6, (w[1] > 20).sum())
     return T
 
-
-def table_S31b():
-    T, x, y = Table('S31b'), rel('shape/squeeze_runs.csv'), rel('shape/true_shape/shape_runs.csv')
+def table_S30b():
+    T, x, y = Table('S30b'), rel('shape/squeeze_runs.csv'), rel('shape/true_shape/shape_runs.csv')
     for i, r, _, _ in T.groups():
         split, _, shape = r[1].partition(', ')
         w = y[(y.trained_on == 'true shape, ' + shape.replace('padded', 'pad').replace('cropped', 'crop'))] if shape else x[x.split == split]
@@ -948,10 +953,9 @@ def table_S31b():
             T.put(i, c, w[np.isclose(w.width_scale, sx, atol=6e-4) & np.isclose(w.height_scale, sy, atol=6e-4)].landmark_error_px.iloc[0])
     return T
 
-
-def table_S32():
+def table_S31():
     """training in the true shape against training on squeezed frames, averaged over the three runs"""
-    T = Table('S32')
+    T = Table('S31')
     for i, r, _, _ in T.groups():
         name, shape = r[0].split(', ')
         run = lambda split, c='as released': np.mean([shape_run(split, name, s, c)[:2] for s in SEEDS], 0)
@@ -963,8 +967,8 @@ def table_S32():
             T.put(i, c, (d.mean(), *boot(d)))
     return T
 
-def table_S33():
-    T, C = Table('S33'), rel('single_run/split_comparison.csv')
+def table_S32():
+    T, C = Table('S32'), rel('single_run/split_comparison.csv')
     for i, r, _, _ in T.groups():
         k = key(r[0])
         for a, metric, images in ((1, 'dice', 'masks_independent'), (4, 'landmark_error_px', 'landmarks_heldout'),
@@ -982,8 +986,8 @@ def table_S33():
                 T.change(i, a + 2, (i, a + 1), (i, a), (c.lo, c.hi))
     return T
 
-def table_S34():
-    T, f, VI = Table('S34'), rel('single_run/final_test_part.csv'), table_S33()
+def table_S33():
+    T, f, VI = Table('S33'), rel('single_run/final_test_part.csv'), table_S32()
     common = {r[0]: i for i, r, _, _ in VI.groups()}
     for i, r, _, _ in T.groups():
         for a, metric, c in ((0, 'dice', 1), (6, 'landmark_error_px', 4)):
@@ -999,6 +1003,28 @@ def table_S34():
             T.put(i, a + 5, w.mean_strict)
     return T
 
+def table_S34():
+    T, d, above = Table('S34'), rel('single_run/dice_gap_three_runs.csv').set_index('images'), ''
+    for i, r, _, _ in T.groups():
+        w = d.loc[f'{above}, {r[0]}' if r[0] == 'PSFHS as one group' else r[0]]
+        above = r[0]
+        T.put(i, 1, w.n)
+        T.put(i, 2, w.groups)
+        T.put(i, 3, (w.gap, w.lo, w.hi) if '(' in r[3] else w.gap)
+    return T
+
+def table_S35():
+    T = Table('S35')
+    for i, r, _, name in T.groups():
+        for c, x in zip((2, 5), without_mfvideo(name, r[1])):
+            T.put(i, c, x.dice_with)
+            T.put(i, c + 1, x.dice_without)
+            T.change(i, c + 2, (i, c + 1), (i, c), (x.low, x.high))
+        if r[8] != '-':
+            T.put(i, 8, x.px_with)
+            T.put(i, 9, x.px_without)
+    return T
+
 
 # ------------------------------------------------------------------------------------------------------------ all of them
 def main():
@@ -1007,7 +1033,7 @@ def main():
     EXTRA = os.path.join(OUT, 'extra_analyses')
     subprocess.run([sys.executable, '-I', '-W', 'ignore', os.path.join(HERE, 'analysis', 'extra_analyses.py'), PLOT, EXTRA],
                    check=True, stdout=subprocess.DEVNULL)
-    order = [str(i) for i in range(3, 12)] + [f'S{i}' for i in range(1, 35) if i != 9] + ['S15b', 'S31b']
+    order = [str(i) for i in range(3, 12)] + [f'S{i}' for i in range(1, 36) if i != 9] + ['7b', 'S15b', 'S30b']
     lines = ['# The tables of the paper, computed again', '', f'Results read from `{ROOT}`.', '',
              '| Table | Numbers | Round to the printed value | Differ |', '|---|---:|---:|---:|']
     failed = []

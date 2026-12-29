@@ -22,7 +22,7 @@ python3 reproduce.py
 ```
 
 runs the last three stages on the stored results in `release/`. It then checks 78 files of the analysis against the stored ones
-and 5,286 numbers of 42 tables against the printed tables in `release/paper_tables/`.
+and 5,436 numbers of 43 tables against the printed tables in `release/paper_tables/`.
 
 ```bash
 python3 reproduce.py --all --gpus 0,1
@@ -36,7 +36,7 @@ python3 reproduce.py --stages audit,collect,analyse,tables,figures
 
 If a part could not run, its numbers are missing in the tables. `--fill` takes them from `release/`.
 
-Tables 1, 2 and S9 (published methods and releases) and Tables 12 and S35 (text) hold no computed results and are not rebuilt.
+Tables 1, 2 and S9 (published methods and releases) and Tables 12 and S36 (text) hold no computed results and are not rebuilt.
 
 ## The training runs
 
@@ -46,7 +46,8 @@ Tables 1, 2 and S9 (published methods and releases) and Tables 12 and S35 (text)
 |---|---:|---|---|
 | `main` | 54 | the 25 compared networks, the 21 ablations, four runs that leave one release out, and four further seeds | none |
 | `splits` | 45 | both splits, three seeds each, and the same-size control (Finding 1, Tables 8 and S15) | `DN_SPLIT=benchmark` or `paper`, `DN_TRAIN_MATCH` for the control |
-| `true_shape` | 12 | A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, three seeds each on cropped and on padded frames (Finding 3, Tables 10 and S32) | `DN_SPLIT=benchmark`, `DN_SHAPE=crop` or `pad` |
+| `true_shape` | 12 | A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, three seeds each on cropped and on padded frames (Finding 3, Tables 10 and S31) | `DN_SPLIT=benchmark`, `DN_SHAPE=crop` or `pad` |
+| `without_mfvideo` | 8 | A4 and the nnU-Net-style network without MF-Video, three seeds each, and seeds 1 and 2 of ablation D3 (Finding 1, Tables 7 and S35) | `DN_LEAVE_OUT=mfv` for the first six, none for D3 |
 | `shipped_order` | 42 | the same networks on the landmark files as shipped (Finding 2) | `DN_LANDMARK_ORDER=shipped` |
 | `other_splits` | 2 | DescentNet on two other splits of the same images | `DN_LANDMARK_ORDER=shipped`, `DN_SPLIT_SEED` |
 | `stale_batchnorm` | 17 | averaged weights that kept the BatchNorm statistics of the untrained network (Sections 6.4 and S4.4) | `DN_LANDMARK_ORDER=shipped`, `DN_STALE_BN=1` |
@@ -59,7 +60,7 @@ python scripts/train_paper.py --gpus 0 --groups main
 ```
 
 trains one group, and `--only main --seeds 42` one network. The networks of the paper were trained with PyTorch 2.4 and mamba-ssm 2.2.4
-(`requirements-lock.txt`), the groups `splits` and `true_shape` on Kaggle with the notebooks of [KAGGLE.md](KAGGLE.md). GPU training is not deterministic, so new runs
+(`requirements-lock.txt`), the groups `splits`, `true_shape` and `without_mfvideo` on Kaggle with the notebooks of [KAGGLE.md](KAGGLE.md). GPU training is not deterministic, so new runs
 differ from the stored ones by about as much as two seeds differ (Table S15).
 
 ## With the released weights
@@ -81,7 +82,7 @@ A run whose weights are not on the page is trained again by the same command.
 - With the real data, the loader finds every image of both splits, `audit/step6.py` gives the released split again line by line, and the searches of `leak_check.py`, `altered_copies.py` and `left_out_release.py` give the stored results again, up to the last digit of some correlations.
 - The released weights give the stored scores again on the test images that were tried (up to 36 per network, largest difference 0.0001 in Dice and 0.00004 pixels in landmark error).
 - The stages `train` to `collect` were run on a small set of made-up images with the real label files. This tests that the steps fit together and not the scores. The later searches in the stage `audit` need the full data and were left out there. `challenge_set.py`, `image_shape.py` and `label_angles.py` were run on the full data, whereas `squeeze_test.py --runs` was tested only on random weights and made-up images. The stored results of that script come from one call per network.
-- The scores in `release/` come from the original runs. The 174 runs have not been trained a second time from this repository.
+- The scores in `release/` come from the original runs. The 182 runs have not been trained a second time from this repository.
 
 ## Main paper
 
@@ -103,30 +104,30 @@ A run whose weights are not on the page is trained again by the same command.
 | Finding | Run | Numbers in |
 |---|---|---|
 | **1. Shared images raise the score of every network** | | |
-| images with and without a duplicate (Fig. 6, Tables 5 and S3) | `audit/step4.py` (twins), `analysis/clean_subset.py`, `analysis/extra_analyses.py`, `analysis/evidence_checks.py` | `release/overlap/twins_exact.csv`, `release/review_checks/gain_by_release.csv` |
-| training without the source of the duplicates (Table 7) | `python3 -I analysis/evidence_checks.py . release/retraining OUT` | `release/review_checks/release_removed.csv` |
+| images with and without a duplicate (Fig. 7, Tables 5 and S3) | `audit/step4.py` (twins), `analysis/clean_subset.py`, `analysis/extra_analyses.py`, `analysis/evidence_checks.py` | `release/overlap/twins_exact.csv`, `release/review_checks/gain_by_release.csv` |
+| training without the source of the duplicates (Table 7) | `python3 -I analysis/without_mfvideo.py` (three networks, every run), `python3 -I analysis/evidence_checks.py . release/retraining OUT` (ablations D1 to D3) | `release/without_mfvideo/`, `release/review_checks/release_removed.csv` |
 | training on both splits (Table 8) | `python3 -I analysis/three_run_means.py . release/retraining OUT`, `analysis/single_run.py` (each run by itself) | `release/single_run/`, `release/retraining/` |
 | a whole release left out (Table S2) | `python3 -I audit/left_out_release.py THUMBS.npz release/split/paper_split.csv OUT.csv` | `release/left_out_release/overlap.csv`, `release/runs/seed42/lodo_*/metrics.json` |
 | the splits of published methods (Table 9) | `python3 audit/challenge_set.py THUMBS.npz release/split OUT` | `release/challenge/` |
 | cropped, shifted or mirrored copies, other measures (Tables S5 and S6) | `audit/altered_copies.py`, `audit/second_measure.py`, `analysis/second_measure_effect.py`, `analysis/altered_copies_common.py` | `release/altered_copies/`, `release/second_measure/` |
-| patients on both sides of a split (Table S19) | `analysis/three_run_means.py`, `analysis/patients_and_cutoff.py` | `release/single_run/dice_gap_three_runs.csv`, `release/patients_and_cutoff/`, `release/split/jnu_ifm_patients.csv` |
+| patients on both sides of a split (Table S34) | `analysis/three_run_means.py`, `analysis/patients_and_cutoff.py` | `release/single_run/dice_gap_three_runs.csv`, `release/patients_and_cutoff/`, `release/split/jnu_ifm_patients.csv` |
 | **2. Mixed landmark orders teach a network two positions for one point** | | |
 | 31 models trained on both versions of the label files (Fig. 2c) | `scripts/train_paper.py --groups shipped_order`, `figures/make_plot_data.py` | `release/runs_original_landmark_order/`, `figures/plot_data/old_vs_harmonised_labels.csv` |
-| nine networks on the held-out images (Table S21) | `python3 analysis/held_out_orders.py` | `release/shape/first_runs_points.csv.gz` |
+| nine networks on the held-out images (Table S20) | `python3 analysis/held_out_orders.py` | `release/shape/first_runs_points.csv.gz` |
 | CDFR under both orders | `analysis/evidence_checks.py` | `release/review_checks/cdfr_label_order.csv` |
 | **3. Squeezed images change the angle and the error** | | |
 | which images are squeezed (Fig. 8, Table S10) | `audit/image_shape.py` | `release/shape/image_shape.csv` |
-| the angles with the width restored (Tables S11 and S28) | `audit/label_angles.py` | `release/shape/labels_shape.csv` |
-| test images at other widths (Tables 10 and S31) | `audit/squeeze_test.py` | `release/shape/squeeze_runs.csv`, `squeeze_points.csv.gz` |
-| training in the true shape (Fig. 9, Tables 10, S31 and S32) | `scripts/train_paper.py --groups true_shape`, `scripts/shape_eval.py`, `scripts/shape_table.py` | `release/shape/true_shape/` |
+| the angles with the width restored (Tables S11 and S26) | `audit/label_angles.py` | `release/shape/labels_shape.csv` |
+| test images at other widths (Tables 10 and S30) | `audit/squeeze_test.py` | `release/shape/squeeze_runs.csv`, `squeeze_points.csv.gz` |
+| training in the true shape (Fig. 9, Tables 10, S30 and S31) | `scripts/train_paper.py --groups true_shape`, `scripts/shape_eval.py`, `scripts/shape_table.py`, `analysis/crop_dice.py` | `release/shape/true_shape/` |
 | **4. Common mask scores hide errors** | | |
 | merged masks (Fig. 10 and Figs. S4 to S6) | `audit/step3.py` (masks), `audit/step4.py` (coverage), `audit/step10.py` (part C) | `release/audit_out/step3/mask_values.csv`, `release/audit_out/step4/coverage_per_image.csv`, `release/audit_out/step10/C_mask_thresholds_per_image.csv` |
 | the code behind HD95 (Fig. S7, Table S16) | `scripts/hd95_tables.py`, `tests/test_hd95.py` | `release/tables_out/` |
 | **5. The mean AoP error hides a bias at wide angles** | | |
 | four networks (Fig. 11, Table 11) | `audit/step5.py` (aop), `analysis/extra_analyses.py figures/plot_data out` | `release/audit_out/step5/aop/` |
 | the networks trained on the de-duplicated split (Table 11) | `python3 -I analysis/agreement_deduplicated.py release/retraining release/outline_reading/per_image.csv OUT.csv` | `release/review_checks/agreement_deduplicated.csv` |
-| all 39 training runs (Table S30) | `analysis/single_run.py`, `scripts/shape_table.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/shape_runs.csv` |
-| other readings of the heatmap and the head point from the mask (Tables S26 and S27, Figs. S9 and S11) | `audit/step10.py` (part A), `audit/tangent_from_mask.py`, `figures/make_outline_figure.py` | `release/audit_out/step10/A_decoders_per_image.csv`, `release/outline_reading/` |
+| all 39 training runs (Table S28) | `analysis/single_run.py`, `scripts/shape_table.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/shape_runs.csv` |
+| other readings of the heatmap and the head point from the mask (Tables S24 and S25, Figs. S9 and S11) | `audit/step10.py` (part A), `audit/tangent_from_mask.py`, `figures/make_outline_figure.py` | `release/audit_out/step10/A_decoders_per_image.csv`, `release/outline_reading/` |
 
 ## Errors in our own pipeline and further tests (Section 6.4)
 
@@ -135,8 +136,8 @@ A run whose weights are not on the page is trained again by the same command.
 | Held-out images that entered training without labels (Table S14) | `analysis/evidence_checks.py` | `release/review_checks/untouched_images.csv` |
 | Averaged weights with stale BatchNorm statistics (Section S4.4, Fig. S7) | `scripts/train_paper.py --groups stale_batchnorm`, `audit/step3.py` (bn) | `release/audit_out/step3/bn_same_weights_per_image.csv`, `release/runs_stale_batchnorm/` |
 | Baselines whose heatmaps went through a second softmax, SimCC-style and TokenPose-style (Section S4.4) | `scripts/train_paper.py --groups second_softmax` | `release/runs_original_landmark_order/broken_baselines/` |
-| Scores without the domain label, the pixel size and other test-time probes (Section S4.3, Table S20) | `audit/step4.py` (blind), `audit/step5.py` (probes), `audit/dataset_header_check.py` | `release/audit_out/step4/blind_per_image.csv`, `release/audit_out/step5/probes_per_image.csv` |
-| Degraded images and zoom (Tables S22 to S24, Fig. S8) | `audit/step10.py` (part B), `scripts/zoom_range.py`, `scripts/zoom_change.py`, `analysis/final_test_part.py` | `release/audit_out/step10/B_robustness_per_image.csv`, `release/zoom_range/`, `release/single_run/` |
+| Scores without the domain label, the pixel size and other test-time probes (Section S4.3, Table S19) | `audit/step4.py` (blind), `audit/step5.py` (probes), `audit/dataset_header_check.py` | `release/audit_out/step4/blind_per_image.csv`, `release/audit_out/step5/probes_per_image.csv` |
+| Degraded images and zoom (Tables S21 to S23, Fig. S8) | `audit/step10.py` (part B), `scripts/zoom_range.py`, `scripts/zoom_change.py`, `analysis/final_test_part.py` | `release/audit_out/step10/B_robustness_per_image.csv`, `release/zoom_range/`, `release/single_run/` |
 | Minutes per training epoch on one T4 GPU (Section S3.3) | `python3 -I analysis/gpu_time.py release/retraining OUT.csv` | `release/review_checks/gpu_time.csv` |
 
 The checks of explanation maps (`scripts/explain.py`, `audit/step8.py`, `audit/step9.py`, `release/explain/`) are not in the paper.
@@ -163,21 +164,22 @@ images and the trained weights.
 | S15 | every training run by itself | `analysis/single_run.py`, `analysis/final_test_part.py` (own test part) | `release/single_run/every_run.csv`, `final_test_part.csv` |
 | S16 | every model on the in-split and the held-out test | `scripts/evaluate.py`, `scripts/hd95_tables.py` | `release/runs/`, `release/tables_out/` |
 | S17, S18 | all ablations, equivalence | `analysis/extra_analyses.py` | `OUT/equivalence.csv`, `figures/plot_data/ablations.csv` |
-| S19 | the Dice gap between the splits by release, similarity and patient | `analysis/three_run_means.py` | `release/single_run/dice_gap_three_runs.csv` |
-| S20 | parts of DescentNet switched off at test time | `audit/step5.py` (probes) | `release/audit_out/step5/probes_per_image.csv` |
-| S21 | landmark orders on the held-out images | `analysis/held_out_orders.py` | `release/shape/first_runs_points.csv.gz` |
-| S22 | degraded images | `audit/step10.py` (part B) | `release/audit_out/step10/B_robustness_per_image.csv` |
-| S23, S24 | zoom, every run | `analysis/single_run.py`, `analysis/final_test_part.py` | `release/single_run/zoom_every_run.csv`, `final_test_part_zoom.csv` |
-| S25 | spread and causes of the AoP error | `analysis/patients_and_cutoff.py` | `release/patients_and_cutoff/causes.csv` |
-| S26 | five ways to read a heatmap | `audit/step10.py` (part A) | `release/audit_out/step10/A_decoders_per_image.csv` |
-| S27 | the head point from the predicted mask | `audit/tangent_from_mask.py`, `analysis/outline_failures.py` | `release/outline_reading/` |
-| S28 | the angles of the training images | `audit/label_angles.py` | `release/shape/labels_shape.csv` |
-| S29 | correction of the angle across batches | `python3 -I analysis/review_checks.py . release/retraining OUT` | `release/review_checks/recal.csv` |
-| S30 | the angle in all 39 runs | `analysis/single_run.py`, `analysis/paper_tables.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/` |
-| S31, S32 | squeezed test images and training in the true shape, every run | `audit/squeeze_test.py`, `scripts/shape_table.py` | `release/shape/squeeze_runs.csv`, `release/shape/true_shape/` |
-| S33 | both splits, the runs with seed 42 | `analysis/single_run.py` | `release/single_run/split_comparison.csv` |
-| S34 | each split's own test part | `analysis/final_test_part.py` | `release/single_run/final_test_part.csv` |
-| S35 | strength of the evidence | text | |
+| S19 | parts of DescentNet switched off at test time | `audit/step5.py` (probes) | `release/audit_out/step5/probes_per_image.csv` |
+| S20 | landmark orders on the held-out images | `analysis/held_out_orders.py` | `release/shape/first_runs_points.csv.gz` |
+| S21 | degraded images | `audit/step10.py` (part B) | `release/audit_out/step10/B_robustness_per_image.csv` |
+| S22, S23 | zoom, every run | `analysis/single_run.py`, `analysis/final_test_part.py` | `release/single_run/zoom_every_run.csv`, `final_test_part_zoom.csv` |
+| S24 | five ways to read a heatmap | `audit/step10.py` (part A) | `release/audit_out/step10/A_decoders_per_image.csv` |
+| S25 | the head point from the predicted mask | `audit/tangent_from_mask.py`, `analysis/outline_failures.py` | `release/outline_reading/` |
+| S26 | the angles of the training images | `audit/label_angles.py` | `release/shape/labels_shape.csv` |
+| S27 | correction of the angle across batches | `python3 -I analysis/review_checks.py . release/retraining OUT` | `release/review_checks/recal.csv` |
+| S28 | the angle in all 39 runs | `analysis/single_run.py`, `analysis/paper_tables.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/` |
+| S29 | spread and causes of the AoP error | `analysis/patients_and_cutoff.py` | `release/patients_and_cutoff/causes.csv` |
+| S30, S31 | squeezed test images and training in the true shape, every run | `audit/squeeze_test.py`, `scripts/shape_table.py` | `release/shape/squeeze_runs.csv`, `release/shape/true_shape/` |
+| S32 | both splits, the runs with seed 42 | `analysis/single_run.py` | `release/single_run/split_comparison.csv` |
+| S33 | each split's own test part | `analysis/final_test_part.py` | `release/single_run/final_test_part.csv` |
+| S34 | the Dice gap between the splits by release, similarity and patient | `analysis/three_run_means.py` | `release/single_run/dice_gap_three_runs.csv` |
+| S35 | training without MF-Video, every run | `analysis/without_mfvideo.py` | `release/without_mfvideo/every_run.csv` |
+| S36 | strength of the evidence | text | |
 
 | Figure | Content | Script |
 |---|---|---|

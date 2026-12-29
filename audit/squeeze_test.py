@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score a trained landmark network on held-out images whose width was changed (Finding 3, Tables 10 and S31, Fig. 8d)
+"""Score a trained landmark network on held-out images whose width was changed (Finding 3, Tables 10 and S30, Fig. 8d)
 
 The 501 official test images of IUGC 2025 keep the true shape, whereas nearly all training images with landmarks were squeezed
 to 79% of their width. This script scales the width of each test image about its centre, fills the free margins with the black
@@ -59,7 +59,7 @@ RUNS = [('earlier', 'runs', ('main', 'joint_dtnet', 'abl_A4', 'lmk_phdnet'), (42
         ('earlier', 'retraining/runs_paper', ('abl_A4', 'lmk_phdnet', 'lmk_hrnet_w32'), (1, 2)),
         ('de-duplicated', 'retraining/runs_benchmark', ('main', 'abl_A4', 'abl_A4_scale', 'lmk_phdnet', 'lmk_hrnet_w32'), (42, 1, 2))]
 MORE_WIDTHS = {('earlier', 'lmk_phdnet', 1), ('earlier', 'lmk_hrnet_w32', 1), ('de-duplicated', 'abl_A4', 42), ('de-duplicated', 'lmk_phdnet', 42),
-               ('de-duplicated', 'lmk_hrnet_w32', 42)}                              # the rows of the second part of Table S31
+               ('de-duplicated', 'lmk_hrnet_w32', 42)}                              # the rows of the second part of Table S30
 FIRST = ('joint_dann', 'joint_dtnet', 'joint_skullengine', 'joint_hardshare', 'joint_swinmt', 'lmk_hrnet_w32', 'lmk_phdnet', 'lmk_lunet_lmk', 'lmk_unet_hm')
 NAMES = {'main': 'DescentNet', 'abl_A4': 'A4', 'abl_A4_scale': 'A4 + scale aug.', 'joint_dtnet': 'DTNet-style', 'lmk_phdnet': 'PHD-Net-style',
          'lmk_hrnet_w32': 'HRNet-style', 'joint_dann': 'DANN', 'joint_skullengine': 'SkullEngine-style', 'joint_hardshare': 'Hard-sharing multi-task',
@@ -91,7 +91,7 @@ def network(name, weights, raw=False):
 
 
 def all_runs(root, out, batch):
-    """every run of Tables 10 and S31, and the first networks of Table S21, whose weights are in the folders of the run list"""
+    """every run of Tables 10 and S30, and the first networks of Table S20, whose weights are in the folders of the run list"""
     import glob
     import gzip
     import torch

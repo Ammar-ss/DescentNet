@@ -1,21 +1,10 @@
-Result,Evidence
-[Follows from the files or from fixed predictions],
-1. Shared images,"recording times, identical labels, 39 mask and 33 landmark models, D1 and D3"
-1. Published splits,"the two sources of the MICCAI 2023 challenge set, 1,000 random splits"
-2. Landmark orders,"AoP of each release, 345 shared images, 31 networks trained twice"
-3. Squeezed images,"shape of 1,419 videos and images, 120 matched pairs, 3,215 labels"
-4. Merged masks,"head-only floor from the true masks, 39 networks"
-4. Hausdorff code,same masks of 39 networks scored twice
-[Repeated over training runs],
-1. Training split,"24 of 24 pairs of runs, eight networks, one draw of the split"
-3. Squeezed test images,"15 of 15 runs on the new split, four networks, no retraining"
-3. Training in the true shape,"12 of 12 runs worse on squeezed images, two networks. Smaller error on the images as released in six of six runs on cropped and four of six on padded frames"
-5. Wide angles,"39 of 39 runs, five networks, angles of all labelled training images"
-"Four components, zoom",three runs of DescentNet and of A4
-[Describes single runs or few recordings],
-1. Training without MF-Video,"one network, one run, 364 images of nine videos"
-2. Orders on held-out images,"nine networks, one run each"
-Pixel-size input,"one network, one run"
-Missed symphyses,"two networks, 29 of 39 misses in one video"
-Heatmap reading,"near the peak in 39 runs, from the mask in three"
-Other ablations,one run each
+Network,Seed,"Dice, duplicate in MF-Video (364), With","Dice, duplicate in MF-Video (364), Without","Dice, duplicate in MF-Video (364), Change","Dice, no duplicate (218), With","Dice, no duplicate (218), Without","Dice, no duplicate (218), Change","Landmark error (px), held-out images (501), With","Landmark error (px), held-out images (501), Without"
+DescentNet,42,0.9818,0.9413,"-0.0405 (-0.0539, -0.0264)",0.9307,0.9209,"-0.0098 (-0.0169, -0.0042)",6.26,6.30
+,1,0.9815,0.9433,"-0.0382 (-0.0519, -0.0250)",0.9288,0.9212,"-0.0076 (-0.0170, -0.0004)",6.21,6.28
+,2,0.9817,0.9420,"-0.0397 (-0.0519, -0.0274)",0.9358,0.9195,"-0.0163 (-0.0217, -0.0108)",6.22,6.32
+A4,42,0.9840,0.9425,"-0.0415 (-0.0542, -0.0304)",0.9265,0.9213,"-0.0052 (-0.0179, +0.0052)",6.24,6.48
+,1,0.9842,0.9438,"-0.0404 (-0.0518, -0.0289)",0.9287,0.9211,"-0.0076 (-0.0163, -0.0005)",6.40,6.30
+,2,0.9843,0.9433,"-0.0410 (-0.0542, -0.0278)",0.9269,0.9231,"-0.0038 (-0.0137, +0.0034)",6.55,6.28
+nnU-Net-style,42,0.9805,0.9416,"-0.0389 (-0.0497, -0.0279)",0.9320,0.9262,"-0.0058 (-0.0123, +0.0001)",-,-
+,1,0.9814,0.9391,"-0.0423 (-0.0531, -0.0317)",0.9293,0.9236,"-0.0057 (-0.0158, +0.0028)",-,-
+,2,0.9797,0.9417,"-0.0380 (-0.0482, -0.0278)",0.9309,0.9246,"-0.0063 (-0.0130, -0.0006)",-,-

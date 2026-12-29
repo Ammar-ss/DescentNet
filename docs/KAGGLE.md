@@ -54,6 +54,8 @@ continues each stopped run from its last finished epoch.
 | `F1.ipynb` | U-Net, earlier split, same size, seed 1<br>U-Net, earlier split, same size, seed 2<br>PHD-Net-style, earlier split, same size, seed 1<br>PHD-Net-style, earlier split, same size, seed 2 | code, data | 1 | 18 |
 | `R1.ipynb` | A4, cropped frames in the true shape, seed 42<br>A4, cropped frames in the true shape, seed 1<br>A4, cropped frames in the true shape, seed 2<br>PHD-Net-style, cropped frames in the true shape, seed 42<br>PHD-Net-style, cropped frames in the true shape, seed 1<br>PHD-Net-style, cropped frames in the true shape, seed 2 | code, data | 1 | 17 |
 | `R2.ipynb` | A4, padded frames in the true shape, seed 42<br>A4, padded frames in the true shape, seed 1<br>A4, padded frames in the true shape, seed 2<br>PHD-Net-style, padded frames in the true shape, seed 42<br>PHD-Net-style, padded frames in the true shape, seed 1<br>PHD-Net-style, padded frames in the true shape, seed 2 | code, data | 1 | 20 |
+| `M1.ipynb` | A4, earlier split without MF-Video, seed 42<br>A4, earlier split without MF-Video, seed 1<br>A4, earlier split without MF-Video, seed 2<br>nnU-Net-style, earlier split without MF-Video, seed 42<br>nnU-Net-style, earlier split without MF-Video, seed 1<br>nnU-Net-style, earlier split without MF-Video, seed 2 | code, data | 1 | 17 |
+| `M2.ipynb` | DescentNet without MF-Video (D3), earlier split, seed 1<br>DescentNet without MF-Video (D3), earlier split, seed 2 | code, data | 2 | 27 |
 
 The hours are rough times on T4 GPUs in float32, with two GPUs per notebook. `release/review_checks/gpu_time.csv` lists the
 measured minutes per epoch.
@@ -82,6 +84,18 @@ code, which their notebooks applied as a patch to an earlier commit of this repo
 
 ```
 python scripts/shape_table.py --eval release/shape/true_shape/*.zip --out shape_tables
+```
+
+## Training without MF-Video
+
+M1 and M2 repeat Finding 1 without the release that holds the duplicates of 364 JNU-IFM test images. M1 trains A4 and the
+nnU-Net-style network on the earlier split without the 2,869 training images of MF-Video, for which the runner sets
+`DN_LEAVE_OUT=mfv`. M2 trains the ablation D3, DescentNet without MF-Video, with seeds 1 and 2, since seed 42 is a main run of
+the paper. The validation and test images stay those of the earlier split. The paper's runs used the same code, which their
+notebooks applied as a patch to an earlier commit of this repository. The results are in `release/without_mfvideo/`.
+
+```
+python analysis/without_mfvideo.py --results results_M1.zip results_M2.zip --out every_run.csv
 ```
 
 ## Out-of-range zoom test

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which landmark order did the first networks learn? (Finding 2, Table S21)
+"""Which landmark order did the first networks learn? (Finding 2, Table S20)
 
 release/shape/first_runs_points.csv.gz holds the points that nine networks predict on the 501 official test images of IUGC
 2025. They had been trained on the label files as shipped, where IUGC 2025 lists the two symphysis ends in the reverse order

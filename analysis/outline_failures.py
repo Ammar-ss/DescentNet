@@ -4,7 +4,7 @@
 
 For each held-out image and network: do the head and the symphysis touch in the predicted mask, how large is the second
 largest piece next to the head, and how do the two readings compare (heatmap, tangent on the far side, tangent nearer to
-the heatmap point). Behind the last paragraph on Table S27 in the paper's supplement.
+the heatmap point). Behind the last paragraph on Table S25 in the paper's supplement.
 """
 import os, sys
 import cv2, numpy as np, pandas as pd

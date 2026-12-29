@@ -434,9 +434,10 @@ def fig_aop_agreement():
 # ---------------------------------------------------------------------------------------------- supplement
 def fig_masks():
     s = seg_table()
-    m = s.groupby('model').dice.mean().sort_values(ascending=False)
-    floor = N['floor_all_exact']
     c = csv('coverage_per_image.csv')
+    s = s[s.id.isin(set(c[c.ps_pixels > 0].id.astype(str)))]                    # the images that show a symphysis
+    m = s.groupby('model').dice.mean().sort_values(ascending=False)
+    floor = N['floor_symphysis_exact']
     w = c.pivot_table(index='id', columns='model', values='ps_covered').dropna()
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(COL, 1.9), gridspec_kw=dict(width_ratios=[1.12, 1]))
     fig.subplots_adjust(left=0.13, right=0.985, top=0.91, bottom=0.185, wspace=0.42)
@@ -444,13 +445,13 @@ def fig_masks():
     other = ~m.index.isin(['main', 'abl_A4'])
     ax.axhline(floor, color=K, lw=0.7, ls=(0, (4, 2.5)))
     ax.plot(x[other], m[other], 'o', ms=2.6, mfc='white', mec='#5A5A5A', mew=0.6)
-    for k, c_, mk, lab, off in (('main', RED, 'o', 'DescentNet', (8, 0.9675)), ('abl_A4', BLUE, 's', 'A4', (18.5, 0.9660))):
+    for k, c_, mk, lab, off in (('main', RED, 'o', 'DescentNet', (14.5, 0.9735)), ('abl_A4', BLUE, 's', 'A4', (4.8, 0.9612))):
         i = list(m.index).index(k)
         ax.plot(x[i], m[k], mk, ms=3.4, color=c_, zorder=5)
         ax.text(*off, lab, fontsize=6.2, ha='center', va='center')
     ax.text(1, floor - 0.0014, 'head only', fontsize=6.2, va='top', ha='left')
     ax.set_xlim(-0.5, 40.5)
-    ax.set_ylim(0.900, 0.972)
+    ax.set_ylim(0.900, 0.978)
     ax.xaxis.set_major_locator(MultipleLocator(10))
     ax.yaxis.set_major_locator(MultipleLocator(0.02))
     ax.yaxis.set_minor_locator(MultipleLocator(0.01))
@@ -475,7 +476,7 @@ def fig_masks():
     bx.set_xlabel('Covered by A4')
     bx.set_ylabel('Covered by DescentNet', labelpad=1)
     tag(bx, f'(b) Symphysis, {len(w)} images')
-    say('masks', len(m), 'models; below floor', int((m < floor).sum()), 'best minus floor', round(m.max() - floor, 4),
+    say('masks', s.id.nunique(), 'images,', len(m), 'models; below floor', int((m < floor).sum()), 'best minus floor', round(m.max() - floor, 4),
         'missed DescentNet', int(fm.sum()), 'A4', int(am.sum()), 'both', int((fm & am).sum()))
     save(fig, 'fig_masks')
 

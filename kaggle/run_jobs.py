@@ -8,7 +8,8 @@ The notebooks in kaggle/notebooks/ call it, one notebook per row of docs/KAGGLE.
 
 A job is [protocol, run name, seed]. Protocol "benchmark" trains on the de-duplicated split, "paper" on the
 earlier split, that of the main runs of the paper, "paper-small" on the paper's split cut to as many training images per release
-as the benchmark split has (the same-size control, DN_TRAIN_MATCH=benchmark), and "paper-score" trains nothing: it
+as the benchmark split has (the same-size control, DN_TRAIN_MATCH=benchmark), "paper-without-mfvideo" on the paper's split
+without the MF-Video images in training and validation (DN_LEAVE_OUT, Finding 1), and "paper-score" trains nothing: it
 scores a finished run of the paper found among the inputs (the released weights). "zoom" trains nothing either: it
 takes a finished benchmark run from the attached output of the notebook that trained it (runs_benchmark/seed<s>/<name>
 with DONE) and scores it at the zoom levels of ZOOM_LEVELS, inside and outside the 0.8 to 1.25 range of the scale
@@ -50,7 +51,7 @@ POLL = float(os.environ.get('DN_POLL_S', 20))       # seconds between checks of 
 LOCK = threading.Lock()
 STATE = {}          # job id -> dict(id, state, note, gpu)
 ORDER = []          # job ids in priority order
-NEEDS_MAMBA = {'main', 'seg_vmunet', 'seg_hvmunet', 'seg_mcssm'}
+NEEDS_MAMBA = {'main', 'abl_D3', 'seg_vmunet', 'seg_hvmunet', 'seg_mcssm'}
 ZOOM_LEVELS = '0.6,0.7,0.8,1.25,1.35,1.5'     # protocol zoom: inside and outside the training range 0.8 to 1.25
 CANON = {'PSFHS': 'PSFHS_10969427', 'JNU': 'JNU_IFM_dataset', 'IUGC': 'IUGC_Ultrasound_Dataset', 'MFVIDEO': 'MF_Video'}
 # the two releases fetched from Zenodo when no copy is attached: record, file, md5 shown on the record page
@@ -67,6 +68,7 @@ def log(msg):
         print(f'[{(time.time() - T0) / 3600:5.2f} h] {msg}', flush=True)
 
 
+WITHOUT = 'paper-without-mfvideo'                                 # the earlier split without MF-Video in training and validation
 SHAPES = {'benchmark-crop': 'crop', 'benchmark-pad': 'pad'}      # protocols that train on frames in their true shape
 
 
@@ -329,8 +331,8 @@ def bring_back_previous(input_root, work, notebook):
         if st.get('notebook') != notebook:
             log(f'runs not taken from {d}: it is the output of notebook {st.get("notebook")}, not {notebook}')
             continue
-        for sub in ('runs_benchmark', 'runs_paper', 'runs_papersmall', 'runs_paperscore', 'runs_zoom', 'runs_benchmarkcrop',
-                    'runs_benchmarkpad', 'eval', 'logs'):
+        for sub in ('runs_benchmark', 'runs_paper', 'runs_papersmall', 'runs_paperscore', 'runs_paperwithoutmfvideo', 'runs_zoom',
+                    'runs_benchmarkcrop', 'runs_benchmarkpad', 'eval', 'logs'):
             if os.path.isdir(os.path.join(d, sub)):
                 shutil.copytree(os.path.join(d, sub), os.path.join(work, sub), dirs_exist_ok=True)
         last = max(last, int(st.get('session', 1)))
@@ -470,16 +472,19 @@ def do_job(gpu, job, ctx):
     jid = job_id(job)
     score_only = proto == 'paper-score'
     small = proto == 'paper-small'
+    without = proto == WITHOUT
     zoom_only = proto == 'zoom'
     shape = SHAPES.get(proto, '')
     root = os.path.join(work, 'runs_paperscore' if score_only else ('runs_' + proto.replace('-', '')))
-    proto = 'paper' if (score_only or small) else ('benchmark' if (zoom_only or shape) else proto)   # the split it trained on
+    proto = 'paper' if (score_only or small or without) else ('benchmark' if (zoom_only or shape) else proto)   # the split it trained on
     run_dir = os.path.join(root, f'seed{seed}', name)
     ev_dir = os.path.join(work, 'eval', jid)
     logfile = os.path.join(work, 'logs', jid + '.log')
     env = dict(ctx['env'], CUDA_VISIBLE_DEVICES=str(gpu), DN_SPLIT=proto, DN_SHAPE=shape)
     if small:
         env['DN_TRAIN_MATCH'] = 'benchmark'
+    if without:
+        env['DN_LEAVE_OUT'] = 'MF-Video'
     set_state(jid, gpu=gpu)
 
     if os.path.exists(os.path.join(ev_dir, 'DONE')) and os.path.exists(os.path.join(run_dir, 'DONE')):
@@ -532,7 +537,7 @@ def do_job(gpu, job, ctx):
     write_status(ctx)
     cmd = (ctx['shape_cmd'](name, seed, shape, run_dir, ev_dir) if shape else
            ctx['eval_cmd'](name, seed, proto, run_dir, ev_dir) + (['--zooms', ZOOM_LEVELS] if zoom_only else []))
-    res = run_proc(cmd, dict(env, DN_SPLIT='benchmark', DN_TRAIN_MATCH=''),
+    res = run_proc(cmd, dict(env, DN_SPLIT='benchmark', DN_TRAIN_MATCH='', DN_LEAVE_OUT=''),
                    ctx['repo'], logfile, deadline)
     if res == 'ok' and os.path.exists(os.path.join(ev_dir, 'DONE')):
         for p in glob.glob(os.path.join(run_dir, '*_last.pth')):    # the optimizer state is no longer needed
@@ -587,9 +592,9 @@ def main(argv=None):
 
     jobs = json.loads(a.jobs)
     for j in jobs:
-        if len(j) != 3 or j[0] not in ('benchmark', 'paper', 'paper-small', 'paper-score', 'zoom', *SHAPES):
+        if len(j) != 3 or j[0] not in ('benchmark', 'paper', 'paper-small', 'paper-score', 'zoom', WITHOUT, *SHAPES):
             raise SystemExit(f'bad job {j}: use [protocol, name, seed] with protocol benchmark, paper, paper-small, '
-                             'paper-score, zoom, benchmark-crop or benchmark-pad')
+                             'paper-without-mfvideo, paper-score, zoom, benchmark-crop or benchmark-pad')
     STATE.clear()
     ORDER.clear()
     for j in jobs:
@@ -641,7 +646,7 @@ def main(argv=None):
     if not a.fake:
         # load the data once before the GPUs start: checks that every image of the split files is found, and fills
         # the MF-Video frame cache so that the two GPUs do not both write it at the same time
-        protos = sorted({('paper' if j[0] in ('paper-score', 'paper-small') else ('benchmark' if j[0] == 'zoom' or j[0] in SHAPES
+        protos = sorted({('paper' if j[0] in ('paper-score', 'paper-small', WITHOUT) else ('benchmark' if j[0] == 'zoom' or j[0] in SHAPES
                                                                                   else j[0])) for j in jobs} | {'benchmark'})
         shapes = sorted({SHAPES[j[0]] for j in jobs if j[0] in SHAPES})
         res = 'ok'

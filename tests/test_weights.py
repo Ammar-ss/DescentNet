@@ -121,7 +121,7 @@ def test_all():
     with tempfile.TemporaryDirectory() as t:
         out = os.path.join(t, 'packed')
         text = run(ROOT, 'pack', '--from', training_folder(os.path.join(t, 'training')), '--out', out, code=1)
-        assert 'seed2/abl_A4: NOT TAKEN' in text and '5 of the 174 runs' in text, text
+        assert 'seed2/abl_A4: NOT TAKEN' in text and '5 of the 182 runs' in text, text
         names = sorted(W.asset_name(f, os.path.basename(p)) for f in PICK for p in W.glob.glob(os.path.join(t, 'training', 'somewhere', *f.split('/')[-3:], '*.pth')))
         assert sorted(os.listdir(out)) == names
         stale = torch.load(os.path.join(out, names[-1]), weights_only=True)

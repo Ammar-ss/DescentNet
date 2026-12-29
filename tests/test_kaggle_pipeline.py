@@ -194,13 +194,13 @@ def test_protocol_eval_real_networks(tmp):
 # ------------------------------------------------------------------------------------------------ run_jobs
 FAKE = r'''
 import json, os, sys, time
-EPOCHS = {'long': 14, 'short': 3, 'paper_short': 3, 'small': 3}
+EPOCHS = {'long': 14, 'short': 3, 'paper_short': 3, 'small': 3, 'cut': 3}
 mode = sys.argv[1]
 if mode == 'train':
     name, seed, root = sys.argv[2], sys.argv[3], sys.argv[4]
     d = os.path.join(root, 'seed' + seed, name)
     os.makedirs(d, exist_ok=True)
-    json.dump({k: os.environ.get(k) for k in ('CUDA_VISIBLE_DEVICES', 'DN_SPLIT', 'DN_CACHE', 'DN_TRAIN_MATCH')},
+    json.dump({k: os.environ.get(k) for k in ('CUDA_VISIBLE_DEVICES', 'DN_SPLIT', 'DN_CACHE', 'DN_TRAIN_MATCH', 'DN_LEAVE_OUT')},
               open(os.path.join(d, 'env.json'), 'w'))
     last = os.path.join(d, name + '_last.pth')
     ep = int(open(last).read()) if os.path.exists(last) else 0
@@ -219,6 +219,7 @@ else:
     run_dir, ev = sys.argv[2], sys.argv[3]
     assert os.environ.get('DN_SPLIT') == 'benchmark'
     assert not os.environ.get('DN_TRAIN_MATCH'), 'scoring must not cut the split'
+    assert not os.environ.get('DN_LEAVE_OUT'), 'scoring must not leave a release out'
     os.makedirs(ev, exist_ok=True)
     json.dump(sys.argv[4:], open(os.path.join(ev, 'argv.json'), 'w'))
     open(os.path.join(ev, 'per_image.csv'), 'w').write('release,image,dice\nPSFHS,1,0.9\n')
@@ -241,7 +242,8 @@ def test_run_jobs_sessions(tmp):
     fake = os.path.join(tmp, 'fake_train.py')
     open(fake, 'w').write(FAKE)
     jobs = [['benchmark', 'long', 42], ['benchmark', 'short', 42], ['paper', 'paper_short', 1],
-            ['paper-score', 'released', 42], ['paper-score', 'not_attached', 42], ['paper-small', 'small', 1]]
+            ['paper-score', 'released', 42], ['paper-score', 'not_attached', 42], ['paper-small', 'small', 1],
+            ['paper-without-mfvideo', 'cut', 1]]
     in1, w1 = os.path.join(tmp, 'in1'), os.path.join(tmp, 'w1')
     os.makedirs(in1)
     st, out = run_session(w1, in1, jobs, 2.2 / 3600, fake)
@@ -287,6 +289,9 @@ def test_run_jobs_sessions(tmp):
     envs = json.load(open(os.path.join(w2, 'runs_papersmall', 'seed1', 'small', 'env.json')))
     assert envs['DN_SPLIT'] == 'paper' and envs['DN_TRAIN_MATCH'] == 'benchmark', envs
     assert not os.path.exists(os.path.join(w2, 'runs_paper', 'seed1', 'small'))
+    assert not envs['DN_LEAVE_OUT'], envs
+    envs = json.load(open(os.path.join(w2, 'runs_paperwithoutmfvideo', 'seed1', 'cut', 'env.json')))
+    assert envs['DN_SPLIT'] == 'paper' and envs['DN_LEAVE_OUT'] == 'MF-Video' and not envs['DN_TRAIN_MATCH'], envs
     with zipfile.ZipFile(os.path.join(w2, 'results_T1.zip')) as z:
         names = z.namelist()
     assert not [n for n in names if n.endswith('.pth') or n.startswith('dn_cache')], names

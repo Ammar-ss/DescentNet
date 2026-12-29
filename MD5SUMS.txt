@@ -10,7 +10,7 @@ aea80c4f19ca8c93bc76f892a644f8bc  analysis/gpu_time.py
 eb7a34f387c49bf22bd231058ef277cc  analysis/held_out_orders.py
 30e4e232c27f6b323e5bf4d92bf9af9a  analysis/official_params.py
 3796ed031151cc4a7812ef92cae23ce0  analysis/outline_failures.py
-308b8cf926143c609a77d99ba9fc59df  analysis/paper_tables.py
+c4d7998b832cbc9e231dcf0533f283f3  analysis/paper_tables.py
 fb4abf95863eac66c47a9ccc80a60808  analysis/patients_and_cutoff.py
 948b6a883a32dd00fbabb0a38c007098  analysis/per_dataset.py
 5ee04ea9ba38c558da4e522ad061906a  analysis/review_checks.py
@@ -20,7 +20,7 @@ b731cbaa9c8bc07234192441c1b92d34  analysis/split_lists.py
 5b45f3790baac1e4407fee4f8dc4c576  analysis/step10_stats.py
 50ebe246b7142c3b487d38e9bc422777  analysis/three_run_means.py
 7e754caafbce431a53c26fda5560ae86  analysis/tvfix.py
-d8b0a6f98bd3282cfd079ad40220100a  analysis/without_mfvideo.py
+10b6b8624e497ec3a6b1ebfc4e754ac0  analysis/without_mfvideo.py
 c01291f9c3b97b7d20c365538e670d2e  audit/altered_copies.py
 843dcbc7eb175751d75d73712e1a7215  audit/challenge_set.py
 90a06dbbdcfcf2c7542c17dec8ae0bdf  audit/cpu_mamba/mamba_ssm/__init__.py
@@ -119,7 +119,7 @@ d5343d3759065896566e5bca9108f5be  tests/test_mamba_torch.py
 74f292bd8878a3c3bab8d5c15bc408e6  tests/test_models_cpu.py
 5635dae80ea6005b46361a709b10b6f2  tests/test_pack_and_predict.py
 ade203abaf61947ea086fc1c9b9257ba  tests/test_paper_runs.py
-922ea5b242485d9735712d9973a0e952  tests/test_paper_tables.py
+6e519600559f3837ed814f2a452d77ca  tests/test_paper_tables.py
 82084a8f7abc6a8c69a7a95f278fd9ca  tests/test_release_rebuild.py
 67db923cd8479e81a029de8160bbe493  tests/test_resume_and_scale.py
 3a01095c7e05f3b1c50d79880bf0f87c  tests/test_score_benchmark.py

@@ -22,7 +22,7 @@ python3 reproduce.py
 ```
 
 runs the last three stages on the stored results in `release/`. It then checks 78 files of the analysis against the stored ones
-and 5,436 numbers of 43 tables against the printed tables in `release/paper_tables/`.
+and 5,529 numbers of 43 tables against the printed tables in `release/paper_tables/`.
 
 ```bash
 python3 reproduce.py --all --gpus 0,1
@@ -126,7 +126,7 @@ A run whose weights are not on the page is trained again by the same command.
 | **5. The mean AoP error hides a bias at wide angles** | | |
 | four networks (Fig. 11, Table 11) | `audit/step5.py` (aop), `analysis/extra_analyses.py figures/plot_data out` | `release/audit_out/step5/aop/` |
 | the networks trained on the de-duplicated split (Table 11) | `python3 -I analysis/agreement_deduplicated.py release/retraining release/outline_reading/per_image.csv OUT.csv` | `release/review_checks/agreement_deduplicated.csv` |
-| all 39 training runs (Table S28) | `analysis/single_run.py`, `scripts/shape_table.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/shape_runs.csv` |
+| all 44 training runs (Table S28) | `analysis/single_run.py`, `scripts/shape_table.py`, `analysis/paper_tables.py` (the five runs without MF-Video) | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/shape_runs.csv`, `release/without_mfvideo/` |
 | other readings of the heatmap and the head point from the mask (Tables S24 and S25, Figs. S9 and S11) | `audit/step10.py` (part A), `audit/tangent_from_mask.py`, `figures/make_outline_figure.py` | `release/audit_out/step10/A_decoders_per_image.csv`, `release/outline_reading/` |
 
 ## Errors in our own pipeline and further tests (Section 6.4)
@@ -172,7 +172,7 @@ images and the trained weights.
 | S25 | the head point from the predicted mask | `audit/tangent_from_mask.py`, `analysis/outline_failures.py` | `release/outline_reading/` |
 | S26 | the angles of the training images | `audit/label_angles.py` | `release/shape/labels_shape.csv` |
 | S27 | correction of the angle across batches | `python3 -I analysis/review_checks.py . release/retraining OUT` | `release/review_checks/recal.csv` |
-| S28 | the angle in all 39 runs | `analysis/single_run.py`, `analysis/paper_tables.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/` |
+| S28 | the angle in all 44 runs | `analysis/single_run.py`, `analysis/paper_tables.py` | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/`, `release/without_mfvideo/` |
 | S29 | spread and causes of the AoP error | `analysis/patients_and_cutoff.py` | `release/patients_and_cutoff/causes.csv` |
 | S30, S31 | squeezed test images and training in the true shape, every run | `audit/squeeze_test.py`, `scripts/shape_table.py` | `release/shape/squeeze_runs.csv`, `release/shape/true_shape/` |
 | S32 | both splits, the runs with seed 42 | `analysis/single_run.py` | `release/single_run/split_comparison.csv` |

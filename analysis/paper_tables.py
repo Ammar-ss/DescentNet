@@ -192,6 +192,7 @@ RUNS = {(('paper' if p == 'paperscore' else p), n, s): cp.run_frame(v) for (p, n
 LOGS = {(p, n, s): cp.log_info(v.get('log')) for (p, n, s), v in found.items()}
 for k_, v_ in cp.stored_paper_runs(REL).items():
     RUNS.setdefault(k_, v_)
+RUNS.update({k_: cp.run_frame(v_) for k_, v_ in cp.read_results(os.path.join(REL, 'without_mfvideo')).items()})    # trained without MF-Video
 SETS = cp.common_sets(REL)
 every = rel('single_run/every_run.csv')
 ASIDE = rel('split/test_set_aside.csv')
@@ -378,16 +379,29 @@ def table_6():
     return T
 
 def without_mfvideo(name, seed):
-    """the rows of one network and run in release/without_mfvideo/every_run.csv: images with a duplicate in MF-Video, images without one"""
+    """the rows of one network and run in release/without_mfvideo/every_run.csv: images with a duplicate in MF-Video, images
+    without one, and those of the latter that show the same patients"""
     x = rel('without_mfvideo/every_run.csv', dtype={'seed': str})
     x = x[(x.network == name) & (x.seed == str(seed))].set_index('images')
-    return x.loc['duplicate in MF-Video'], x.loc['no duplicate']
+    return x.loc['duplicate in MF-Video'], x.loc['no duplicate'], x.loc['no duplicate, same patients']
 
 
 def table_7():
     T = Table('7')
-    for i, r, _, _ in T.groups():
-        for c, mean, first in zip((1, 5), without_mfvideo(r[0], 'mean'), without_mfvideo(r[0], 42)):
+    for i, r, g, _ in T.groups():
+        mean, first = without_mfvideo(r[0], 'mean'), without_mfvideo(r[0], 42)
+        if g:                                            # the images of the same patients, and the advantage of the duplicates over them
+            m, f = mean[2], first[2]
+            T.put(i, 1, (m.dice_with, m.sd_with))
+            T.put(i, 2, (m.dice_without, m.sd_without))
+            T.put(i, 3, f.change)
+            T.change(i, 4, (i, 2), (i, 1), (m.low, m.high))
+            T.put(i, 5, (m.advantage_with, m.advantage_sd_with))
+            T.put(i, 6, (m.advantage_without, m.advantage_sd_without))
+            T.put(i, 7, -f.larger_loss)
+            T.change(i, 8, (i, 6), (i, 5), (-m.larger_high, -m.larger_low))
+            continue
+        for c, mean, first in zip((1, 5), mean, first):
             T.put(i, c, (mean.dice_with, mean.sd_with))
             T.put(i, c + 1, (mean.dice_without, mean.sd_without))
             T.put(i, c + 2, round(first.dice_without, 4) - round(first.dice_with, 4))
@@ -898,6 +912,8 @@ def table_S28():
         local[last, r[1]] = D.number_at(i, 2)
     for i, r, g, last in T.groups():
         s, k, e = shape_split(g) or split_of(g), key(last), int(r[1])
+        if 'without MF-Video' in g:
+            s, k = ('paper', 'abl_D3') if k == 'main' else ('paperwithoutmfvideo', k)
         t, q, batch = angles(s, k, e)
         o, d = other_batch(t, q, batch), q - t
         top, wide = t >= np.quantile(t, 2 / 3), t >= 120

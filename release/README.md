@@ -32,7 +32,7 @@ Eight runs that repeat Finding 1 without the release that holds the duplicates (
 | File | Contents |
 |---|---|
 | `results_M1.zip`, `results_M2.zip` | the outputs of the Kaggle notebooks M1 (A4 and nnU-Net-style) and M2 (D3), with the settings, the training log and the scores per image of every run, without the predicted masks |
-| `every_run.csv` | Dice on the 364 JNU-IFM test images with a duplicate in MF-Video and on the 218 without a duplicate, with and without MF-Video in training, per run and averaged over the three runs, with 95% intervals over videos, and the landmark error on the 501 held-out images. Written by `analysis/without_mfvideo.py` |
+| `every_run.csv` | Dice on the 364 JNU-IFM test images with a duplicate in MF-Video, on the 218 without a duplicate, and on these 218 divided into the 141 that show a patient of the 364 and the other 77, with and without MF-Video in training, per run and averaged over the three runs, with 95% intervals over videos, and the landmark error on the 501 held-out images. Written by `analysis/without_mfvideo.py` |
 
 ## challenge/
 

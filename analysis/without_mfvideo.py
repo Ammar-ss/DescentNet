@@ -7,10 +7,15 @@
 DescentNet (ablation D3), A4 and the nnU-Net-style network were trained without MF-Video, three seeds each. Each run is compared
 with the run of the same network and seed on the whole earlier split. The test images are the 582 in-split images of JNU-IFM with
 masks, of which 364 have their duplicate in MF-Video and 218 have no duplicate in training. If the images with a duplicate were
-only easier, the Dice would fall equally on both. Intervals are 95% bootstrap intervals over whole recordings (5,000 resamples).
+only easier, the Dice would fall equally on both. Removing MF-Video also removes other frames of the same patients, so the 218 are
+divided into the 141 images that show a patient of the 364 and the other 77 (JNU-IFM lists the patient of each video, and each
+video of these images shows another patient). Intervals are 95% bootstrap intervals over whole recordings (5,000 resamples). They
+mean little for the 77 images, which come from two videos.
 
-Columns of the output: dice_with, dice_without, change, low and high for each group of images and run, larger_loss with its interval
-for how much more Dice the first group loses than the second, and the landmark error on the 501 held-out images (px_with, px_without).
+Columns of the output: dice_with, dice_without, change, low and high for each group of images and run, and the landmark error on the
+501 held-out images (px_with, px_without). The rows of the groups without a duplicate also hold the advantage of the images with
+a duplicate over the group, with and without MF-Video (advantage_with, advantage_without), and larger_loss with its interval, which
+says how much of this advantage was lost.
 """
 import argparse
 import csv
@@ -27,7 +32,7 @@ import pandas as pd
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 NAMES = {'main': 'DescentNet', 'abl_A4': 'A4', 'seg_nnunet': 'nnU-Net-style'}
 SEEDS = (42, 1, 2)
-DUP, NONE = 'duplicate in MF-Video', 'no duplicate'
+DUP, NONE, SAME, OTHER = 'duplicate in MF-Video', 'no duplicate', 'no duplicate, same patients', 'no duplicate, other patients'
 
 
 def read(paths, table, wanted):
@@ -108,28 +113,36 @@ def main():
     w = w[(w.set == 'in-split test') & (w.dataset == 'JNU-IFM') & (w.has_seg == 1)].drop_duplicates('id').set_index('id')
     video = pd.Series(w.index.str.rsplit('_', n=1).str[0], index=w.index)
     sets = {DUP: w.index[(w.best_corr >= 0.99) & (w.train_dataset == 'MF-Video')], NONE: w.index[w.best_corr < 0.99]}
+    patient = video.map(pd.read_csv(os.path.join(rel, 'split', 'jnu_ifm_patients.csv'), dtype=str).set_index('video').patient)
+    if patient.isna().any() or patient.nunique() != video.nunique():
+        sys.exit('a video without a patient, or two videos of one patient')
+    sets[SAME] = sets[NONE][patient[sets[NONE]].isin(set(patient[sets[DUP]]))]
+    sets[OTHER] = sets[NONE].difference(sets[SAME], sort=False)
 
     rows = []
     for name in NAMES:
         seeds = [s for s in SEEDS if (name, s) in cut and (name, s) in full]
         for label, use in [(str(s), [s]) for s in seeds] + ([('mean', seeds)] if len(seeds) > 1 else []):
-            lost = {}
+            lost, score = {}, {}
+            p = {k: np.mean([src[name, s] for s in use]) if all((name, s) in src for s in use) else np.nan for k, src in (('px_with', px_full), ('px_without', px_cut))}
+            sd = lambda x: np.std(x, ddof=1) if len(use) > 1 else np.nan
             for which, i in sets.items():
-                with_, without = (np.mean([src[name, s].reindex(i).to_numpy() for s in use], axis=0) for src in (full, cut))
-                if np.isnan(with_).any() or np.isnan(without).any():
+                a_, b_ = (np.array([src[name, s].reindex(i).to_numpy() for s in use]) for src in (full, cut))            # runs x images
+                if np.isnan(a_).any() or np.isnan(b_).any():
                     sys.exit(f'{NAMES[name]}, run {label}: images without a score')
                 v = video.reindex(i).to_numpy()
-                lost[which] = (without - with_, v)
-                sd = lambda src: np.std([src[name, s].reindex(i).mean() for s in use], ddof=1) if len(use) > 1 else np.nan
+                lost[which], score[which] = ((b_ - a_).mean(0), v), (a_.mean(1), b_.mean(1))
                 lo, hi = interval(*lost[which])
-                rows.append(dict(network=NAMES[name], seed=label, images=which, n=len(i), videos=len(set(v)), dice_with=with_.mean(), sd_with=sd(full),
-                                 dice_without=without.mean(), sd_without=sd(cut), change=(without - with_).mean(), low=lo, high=hi))
-            d, (lo, hi) = lost[DUP][0].mean() - lost[NONE][0].mean(), interval_of_difference(*lost[DUP], *lost[NONE])
-            p = {k: np.mean([src[name, s] for s in use]) if all((name, s) in src for s in use) else np.nan for k, src in (('px_with', px_full), ('px_without', px_cut))}
-            for r in rows[-2:]:
-                r.update(larger_loss=-d, larger_low=-hi, larger_high=-lo, **p)
+                r = dict(network=NAMES[name], seed=label, images=which, n=len(i), videos=len(set(v)), dice_with=a_.mean(), sd_with=sd(a_.mean(1)),
+                         dice_without=b_.mean(), sd_without=sd(b_.mean(1)), change=(b_ - a_).mean(), low=lo, high=hi, **p)
+                if which != DUP:                                        # the images with a duplicate against this group
+                    x, y = (score[DUP][k] - score[which][k] for k in (0, 1))
+                    lo, hi = interval_of_difference(*lost[DUP], *lost[which])
+                    r.update(advantage_with=x.mean(), advantage_sd_with=sd(x), advantage_without=y.mean(), advantage_sd_without=sd(y),
+                             larger_loss=(x - y).mean(), larger_low=-hi, larger_high=-lo)
+                rows.append(r)
     t = pd.DataFrame(rows).round(6)
-    print(t.round(4).to_string(index=False))
+    print(t.round(4).to_string(index=False, na_rep='-'))
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         t.to_csv(a.out, index=False, quoting=csv.QUOTE_MINIMAL)

@@ -64,7 +64,7 @@ Table 12 of the paper, with one check per problem and the matching item of the C
 | *In choices that the evaluation leaves open* |  |  |  |
 | One Dice for head and symphysis together (4) | Report the Dice of a mask that holds only the head, and count missed symphyses | Where a symphysis is visible, a head-only mask still scores 0.941, and the best of 39 models only 0.027 more | Metrics (28, MR) |
 | Hausdorff code (4) | Compute HD95 on the outlines of the masks and name the code used | The all-pixel code gave values 2.2 to 5.4 times too small and changed the ranking (Spearman 0.34) | Metrics, code (28, 43, MR) |
-| AoP judged by its mean error (5) | Report the bias, limits of agreement, slope and agreement at 120°, and how many training images show wide angles | All 39 training runs of five networks underestimated wide angles, by 4.2 to 11.2° in the widest third, which the mean error hides | Metrics, statistics (28, 29) |
+| AoP judged by its mean error (5) | Report the bias, limits of agreement, slope and agreement at 120°, and how many training images show wide angles | All 44 training runs of five networks underestimated wide angles, by 3.5 to 11.2° in the widest third, which the mean error hides | Metrics, statistics (28, 29) |
 | *In the training list* |  |  |  |
 | Test images read as unlabelled images (Section 6.4) | Search for every test image in the training list, unlabelled images included | 388 of the 501 held-out images had entered our training part, without a measurable effect | Data partitions (19, 20) |
 

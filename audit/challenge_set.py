@@ -4,7 +4,8 @@
 The 5,101 images of the challenge are the 1,358 images of PSFHS, which keep their challenge numbers 03744 to 05101, and the 3,743
 JNU-IFM frames that show both structures (frame class 6 of the release). The first 4,000 are the official training images, 04001 to
 04401 the first and 04402 to 05101 the second official test set. The script compares the 64 x 64 thumbnails that audit/step6.py
-saves, by Pearson correlation. A duplicate is a pair at r >= 0.99 and a near-copy one at r >= 0.95.
+saves, by Pearson correlation. A duplicate is a pair at r >= 0.99 and a near-copy one at r >= 0.95. PSFHS names no patients, so
+the patient of a PSFHS image is known only when it has a duplicate among the frames of JNU-IFM (release/overlap/image_matches.csv.gz).
 
   python3 audit/challenge_set.py THUMBS.npz release/split release/challenge
 
@@ -15,6 +16,7 @@ It writes
 It needs numpy, no GPU and no image, and takes a few minutes.
 """
 import csv
+import gzip
 import os
 import re
 import sys
@@ -50,7 +52,10 @@ def main(thumbs, split_dir, out):
     dup, near, n = R >= .99, R >= .95, len(names)
     jnu = np.arange(n) < len(ji)
     number = np.array([0] * len(ji) + [int(pk[i]) for i in pi])
-    pat = np.array([patient[re.split('_', k)[0]] for k in names[:len(ji)]] + [-1] * len(pi))
+    with gzip.open(os.path.join(split_dir, '..', 'overlap', 'image_matches.csv.gz'), 'rt', newline='', encoding='utf-8') as f:
+        shown = {stem(r['image']): patient[stem(r['closest image there']).split('_')[0]] for r in csv.DictReader(f)
+                 if r['dataset'] == 'PSFHS' and r['other dataset'] == 'JNU-IFM' and float(r['correlation']) >= .99}
+    pat = np.array([patient[re.split('_', k)[0]] for k in names[:len(ji)]] + [shown.get(pk[i], -1) for i in pi])
     A = np.arange(n)
     train, test = A[number <= 4000], A[number > 4000]
     print(f'{len(ji)} JNU-IFM frames with both structures, {len(pi)} PSFHS images, {len(train)} official training and {len(test)} test images')
@@ -58,7 +63,7 @@ def main(thumbs, split_dir, out):
     def share(tr, te):
         """share (%) of the test images with a duplicate, with a near-copy and from a known patient in training"""
         return (100 * dup[np.ix_(te, tr)].any(1).mean(), 100 * near[np.ix_(te, tr)].any(1).mean(),
-                100 * np.isin(pat[te], np.unique(pat[tr][jnu[tr]])).mean() if jnu[te].any() else np.nan)      # PSFHS states no patients
+                100 * np.isin(pat[te], np.unique(pat[tr][pat[tr] >= 0])).mean())
 
     # the official test images
     C = R[np.ix_(test, train)]

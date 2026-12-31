@@ -5,7 +5,7 @@
 
 The ground truth is read from your copies of the four releases (configs/config.yaml), in the landmark order of
 release/LANDMARK_CONVENTION.md and on the 256 x 256 grid that the paper scores on. By default the test split is
-scored without the 326 images of release/split/test_set_aside.csv, as in the paper (--keep-set-aside scores them too).
+scored without the 333 images of release/split/test_set_aside.csv, as in the paper (--keep-set-aside scores them too).
 
 --landmarks   CSV with one row per image: release, image, PS1_x, PS1_y, PS2_x, PS2_y, FH2_x, FH2_y (FH1_x, FH1_y optional),
               in pixels of the 256 x 256 grid. release and image are written as in release/split/benchmark_split.csv
@@ -147,7 +147,7 @@ def main(argv=None):
     ap.add_argument('--landmarks', help='CSV of predicted points (see above)')
     ap.add_argument('--masks', help='folder of predicted masks (see above)')
     ap.add_argument('--split', default='test', choices=('train', 'val', 'test'))
-    ap.add_argument('--keep-set-aside', action='store_true', help='score the 326 test images that the paper leaves out as well')
+    ap.add_argument('--keep-set-aside', action='store_true', help='score the 333 test images that the paper leaves out as well')
     ap.add_argument('--out', default='benchmark_scores')
     a = ap.parse_args(argv)
     if not a.landmarks and not a.masks:

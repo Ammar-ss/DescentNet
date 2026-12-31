@@ -1,10 +1,10 @@
 # De-duplicated benchmark split (r >= 0.95, all pairs)
 
-`benchmark_split.csv` holds the split as it was drawn. Leave the 326 images of `test_set_aside.csv` out of its test part. 321 of them show three patients who also have images in the training part, and five became near-copies of training images once crops, shifts and mirroring were reversed. The scores in the paper use the 2,504 images that remain.
+`benchmark_split.csv` holds the split as it was drawn. Leave the 333 images of `test_set_aside.csv` out of its test part. 328 of them show three patients who also have images in the training part (seven are PSFHS images, whose duplicates in JNU-IFM show two of the three), and five became near-copies of training images once crops, shifts and mirroring were reversed. The scores in the paper use the 2,497 images that remain.
 
 | subset | images | train | val | test | test, set aside |
 |---|---:|---:|---:|---:|---:|
-| PSFHS | 1358 | 958 | 132 | 264 | 4 |
+| PSFHS | 1358 | 958 | 132 | 257 | 11 |
 | JNU-IFM | 6224 | 3845 | 839 | 1274 | 266 |
 | MFV-train | 2569 | 2070 | 126 | 317 | 56 |
 | MFV-val | 40 | 33 | 0 | 7 | 0 |
@@ -12,9 +12,9 @@
 | IUGC25-train-labelled | 300 | 300 | 0 | 0 | 0 |
 | IUGC25-val | 100 | 45 | 0 | 55 | 0 |
 | IUGC25-test | 501 | 0 | 0 | 501 | 0 |
-| total | 11392 | 7418 | 1144 | 2504 | 326 |
+| total | 11392 | 7418 | 1144 | 2497 | 333 |
 
-Check: the most similar train or val image of any of the 2,504 test images has r = 0.9495.
+Check: the most similar train or val image of any of the 2,497 test images has r = 0.9495.
 
 Merged units: 774. Largest 10:
 

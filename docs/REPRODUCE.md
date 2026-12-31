@@ -22,7 +22,7 @@ python3 reproduce.py
 ```
 
 runs the last three stages on the stored results in `release/`. It then checks 78 files of the analysis against the stored ones
-and 5,529 numbers of 43 tables against the printed tables in `release/paper_tables/`.
+and 5,532 numbers of 43 tables against the printed tables in `release/paper_tables/`.
 
 ```bash
 python3 reproduce.py --all --gpus 0,1
@@ -92,7 +92,7 @@ A run whose weights are not on the page is trained again by the same command.
 | The problems at a glance (Fig. 2) | `figures/make_graphs.py` | `figures/plot_data/`, `release/single_run/` |
 | Published methods, releases (Tables 1 and 2) | read from the papers by hand | `release/paper_tables/` |
 | Overlap between the releases (Fig. 3) | `audit/step2.py --only overlap`, `figures/make_graphs.py` | `release/overlap/` |
-| De-duplicated split (Fig. 4, Tables 3 and 4) | `audit/step6.py`, `analysis/split_lists.py` (the 326 images set aside) | `release/split/` |
+| De-duplicated split (Fig. 4, Tables 3 and 4) | `audit/step6.py`, `analysis/split_lists.py` (the 333 images set aside) | `release/split/` |
 | Landmark convention (Section 3.5, Eq. 2) | `scripts/check_aop.py` | [release/LANDMARK_CONVENTION.md](../release/LANDMARK_CONVENTION.md) |
 | Comparison of the networks (Table 5) | `scripts/evaluate.py`, `scripts/evaluate_iugc_test.py`, `scripts/hd95_tables.py`, `audit/step5.py` (AoP) | `release/runs/`, `release/tables_out/`, `release/audit_out/step5/` |
 | Ablations (Table 6) | as above, and `analysis/extra_analyses.py` | `release/runs/` |

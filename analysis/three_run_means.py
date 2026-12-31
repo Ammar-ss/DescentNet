@@ -100,8 +100,11 @@ D = pd.DataFrame({n: pd.concat([(col(('benchmark', n, s), 'masks_independent', '
 g, sm, rel = new.recording_group.reindex(D.index).to_numpy(), sim.reindex(D.index).to_numpy(), D.index.get_level_values(0).to_numpy()
 who = np.array([patient.get(video(i[1])) for i in D.index], object)
 old['patient'] = old.image.map(video).map(patient); seen = set(old[(old.split == 'train') & old.patient.notna()].patient); known = np.array([x in seen for x in who])
+m = pd.read_csv(REL + '/overlap/image_matches.csv.gz'); m = m[(m.dataset == 'PSFHS') & (m['other dataset'] == 'JNU-IFM') & (m.correlation >= .99)]
+shown = {os.path.splitext(os.path.basename(i))[0]: patient[video(j)] for i, j in zip(m.image, m['closest image there'])}      # PSFHS images whose duplicate shows a patient
+twin = np.array([r == 'PSFHS' and shown.get(str(i[1])) in seen | {shown[x] for x in old[(old.split == 'train') & (old.dataset == 'PSFHS')].id.astype(str) if x in shown} for r, i in zip(rel, D.index)])
 groups = [('All common images', np.ones(len(D), bool))] + [(r, rel == r) for r in ('JNU-IFM', 'PSFHS', 'MF-Video')] + [('All but PSFHS', rel != 'PSFHS')]
-groups += [(f'r below {c:.2f}', sm < c) for c in (.97, .95, .93, .90)] + [('Patient in earlier training part', known), ('All others', ~known)]
+groups += [(f'r below {c:.2f}', sm < c) for c in (.97, .95, .93, .90)] + [('Patient in earlier training part', known), ('All others', ~known), ('All others but PSFHS images of a patient known through a duplicate', ~known & ~twin)]
 one_psfhs = np.where(rel == 'PSFHS', 'PSFHS', g.astype(object))       # PSFHS names no patients, so its images also count as one group
 rows = []
 for lab, m in groups:

@@ -2,7 +2,14 @@ release,subset,image,recording_group,merged_unit,reason,patient,r_highest,traini
 PSFHS,PSFHS,PSFHS/PSFHS/image_mha/04274.mha,PSFHS:04274,PSFHS:04274,"near-copy once crops, shifts and mirroring are reversed",,0.95215,PSFHS/PSFHS/image_mha/04275.mha
 PSFHS,PSFHS,PSFHS/PSFHS/image_mha/04366.mha,PSFHS:04366,PSFHS:04366,"near-copy once crops, shifts and mirroring are reversed",,0.96311,test_10_80.png
 PSFHS,PSFHS,PSFHS/PSFHS/image_mha/04373.mha,PSFHS:04373,PSFHS:04375,"near-copy once crops, shifts and mirroring are reversed",,0.95176,PSFHS/PSFHS/image_mha/04374.mha
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/04949.mha,PSFHS:04949,MFV:20191127T113821,patient in the training part,31,,
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/04950.mha,PSFHS:04950,MFV:20191127T113821,patient in the training part,31,,
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/05005.mha,PSFHS:05005,MFV:20191127T113821,patient in the training part,31,,
 PSFHS,PSFHS,PSFHS/PSFHS/image_mha/05032.mha,PSFHS:05032,PSFHS:05032,"near-copy once crops, shifts and mirroring are reversed",,0.95737,PSFHS/PSFHS/image_mha/05033.mha
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/05051.mha,PSFHS:05051,JNU:20191218T105909,patient in the training part,45,,
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/05052.mha,PSFHS:05052,JNU:20191218T105909,patient in the training part,45,,
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/05053.mha,PSFHS:05053,JNU:20191218T105909,patient in the training part,45,,
+PSFHS,PSFHS,PSFHS/PSFHS/image_mha/05054.mha,PSFHS:05054,JNU:20191218T105909,patient in the training part,45,,
 JNU-IFM,JNU-IFM,image/20190918T120628_0.png,JNU:20190918T120628,JNU:20190918T120628,patient in the training part,13,,
 JNU-IFM,JNU-IFM,image/20190918T120628_109.png,JNU:20190918T120628,JNU:20190918T120628,patient in the training part,13,,
 JNU-IFM,JNU-IFM,image/20190918T120628_119.png,JNU:20190918T120628,JNU:20190918T120628,patient in the training part,13,,

@@ -131,7 +131,7 @@ z = rel('zoom_range/zoom_per_run.csv').rename(columns={'aop_mae_unzoomed': 'aop0
 c = rel('zoom_range/zoom_change_runs.csv')
 z = z.drop(columns=[x for x in ('n_dice', 'dice_unzoomed', 'dice_zoom', 'dice_change') if x in z])
 z = z.merge(c[['network', 'seed', 'zoom', 'px0', 'px', 'dpx']], on=['network', 'seed', 'zoom'])
-f, c = rel('single_run/final_test_part.csv'), rel('single_run/final_test_part_zoom.csv')      # Dice on the 1,620 mask images that remain
+f, c = rel('single_run/final_test_part.csv'), rel('single_run/final_test_part_zoom.csv')      # Dice on the 1,613 mask images that remain
 f = f[f.measure == 'dice'].set_index(['network', 'seed'])['mean']
 c = c.rename(columns={'images': 'n_dice'}).assign(dice_unzoomed=[f[k] for k in zip(c.network, c.seed)])
 c['dice_zoom'] = (c.dice_unzoomed + c.dice_change).round(5)

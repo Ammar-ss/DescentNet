@@ -231,7 +231,7 @@ def other_batch(t, q, batch):
 
 
 def final_split():
-    """the de-duplicated split without the 326 test images that were set aside later"""
+    """the de-duplicated split without the 333 test images that were set aside later"""
     b = rel('split/benchmark_split.csv')
     return b[~pd.MultiIndex.from_frame(b[['release', 'image']]).isin(list(zip(ASIDE.release, ASIDE.image)))]
 
@@ -468,8 +468,7 @@ def table_9():
         w = x.loc[{'Official': 'official', 'second test set only': 'official, second test set only'}.get(r[0], r[0][0].lower() + r[0][1:] if r[0].startswith('By') else r[0])]
         T.put(i, 2, w.test_images)
         for c, v in ((3, 'duplicate'), (4, 'near_copy'), (5, 'known_patient')):
-            if r[c] != 'unknown':
-                T.put(i, c, w[v + '_pct'] if w.draws == 1 else (w[v + '_pct'], w[v + '_sd']))
+            T.put(i, c, w[v + '_pct'] if w.draws == 1 else (w[v + '_pct'], w[v + '_sd']))
     return T
 
 
@@ -684,7 +683,7 @@ def run_row(split, network, seed):
     return every[(every.network == network) & (every.seed == seed) & (every.split == name)].iloc[0]
 
 def on_final_part(split, network, seed, metric, own):
-    """the score on the run's own test part, for the de-duplicated split on the 2,504 images that remain"""
+    """the score on the run's own test part, for the de-duplicated split on the 2,497 images that remain"""
     if split != 'benchmark':
         return own
     f = rel('single_run/final_test_part.csv')

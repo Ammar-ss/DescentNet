@@ -13,7 +13,7 @@ The de-duplicated split, in images (Table 3 of the paper). The test part exceeds
 
 | Subset | Images | Train | Val | Test |
 |---|---:|---:|---:|---:|
-| PSFHS | 1,354 | 958 | 132 | 264 |
+| PSFHS | 1,347 | 958 | 132 | 257 |
 | JNU-IFM | 5,958 | 3,845 | 839 | 1,274 |
 | MF-Video, train folder | 2,513 | 2,070 | 126 | 317 |
 | MF-Video, validation folder | 40 | 33 | 0 | 7 |
@@ -21,13 +21,13 @@ The de-duplicated split, in images (Table 3 of the paper). The test part exceeds
 | IUGC 2025, labelled training | 300 | 300 | 0 | 0 |
 | IUGC 2025, validation | 100 | 45 | 0 | 55 |
 | IUGC 2025, test | 501 | 0 | 0 | 501 |
-| Total | 11,066 | 7,418 | 1,144 | 2,504 |
+| Total | 11,059 | 7,418 | 1,144 | 2,497 |
 
 The split is [`release/split/benchmark_split.csv`](../release/split/benchmark_split.csv), one row per image with its
-release, folder, file, recording group, merged group and split. It holds the split as it was drawn, with 2,830 test images. 326
+release, folder, file, recording group, merged group and split. It holds the split as it was drawn, with 2,830 test images. 333
 of them were set aside later and are listed in [`test_set_aside.csv`](../release/split/test_set_aside.csv). They show three
-patients who also have images in the training part (321), or became near-copies of training images once crops, shifts and
-mirroring were reversed (5). The table above and the scores in the paper use the 2,504 images that remain. [`audit/step6.py`](../audit/step6.py) built the split, and
+patients who also have images in the training part (328, seven of them PSFHS images whose duplicates in JNU-IFM show the patient), or became near-copies of training images once crops, shifts and
+mirroring were reversed (5). The table above and the scores in the paper use the 2,497 images that remain. [`audit/step6.py`](../audit/step6.py) built the split, and
 [`BENCHMARK_SPLIT.md`](../release/split/BENCHMARK_SPLIT.md) has the counts and the check that no test image has a
 near-copy in train or validation. To train on it with this code, set `split: benchmark` in
 [`configs/config.yaml`](../configs/config.yaml).
@@ -38,7 +38,7 @@ of the 3,845 JNU-IFM training frames and train on 6,735 images in all. The searc
 How to use it. We suggest training a method on this split in addition to its usual split and reporting the difference.
 
 1. Train on `train`, choose settings on `val`, and score `test` once at the end.
-2. Leave the 326 images of `test_set_aside.csv` out of the test part. `score_benchmark.py` does this by itself.
+2. Leave the 333 images of `test_set_aside.csv` out of the test part. `score_benchmark.py` does this by itself.
 3. If you use the unlabelled IUGC 2025 pool, drop the 4,327 near-copies of test images listed in
    [`unlabelled_pool_near_copies_of_test.csv`](../release/split/unlabelled_pool_near_copies_of_test.csv).
 4. Read the landmarks in the order of [`LANDMARK_CONVENTION.md`](../release/LANDMARK_CONVENTION.md).
@@ -70,16 +70,16 @@ Table 12 of the paper, with one check per problem and the matching item of the C
 
 ### The shares of copies in the MICCAI 2023 challenge images
 
-Table 9 of the paper. The 5,101 images of the challenge are the 1,358 images of PSFHS and 3,743 frames of JNU-IFM. "Methods" counts the published methods that used each kind of split. [`release/challenge/`](../release/challenge) lists the 1,101 official test images with their closest training image, and the 120 with a duplicate.
+Table 9 of the paper. The 5,101 images of the challenge are the 1,358 images of PSFHS and 3,743 frames of JNU-IFM. "Methods" counts the published methods that used each kind of split. [`release/challenge/`](../release/challenge) lists the 1,101 official test images with their closest training image, and the 120 with a duplicate. PSFHS does not state its patients, so they are counted only where an image has a duplicate in JNU-IFM.
 
 | Split | Methods | Test images | Duplicate in training (%) | Near-copy in training (%) | Patient in training (%) |
 |---|---:|---:|---:|---:|---:|
-| Official | 7 | 1,101 | 10.9 | 12.4 | unknown |
-| second test set only | 3 | 700 | 14.3 | 16.0 | unknown |
-| By image, all 5,101 | 4 | 1,020 | 55.7 ± 1.4 | 86.6 ± 1.0 | 73.4 ± 1.3 |
+| Official | 7 | 1,101 | 10.9 | 12.4 | 12.7 |
+| second test set only | 3 | 700 | 14.3 | 16.0 | 16.9 |
+| By image, all 5,101 | 4 | 1,020 | 55.7 ± 1.4 | 86.6 ± 1.0 | 76.2 ± 1.2 |
 | By image, JNU-IFM | 1 | 523 | 70.3 ± 1.9 | 96.4 ± 0.8 | 100.0 ± 0.1 |
 | By image, training set | 1 | 800 | 67.9 ± 1.5 | 95.8 ± 0.7 | 93.6 ± 0.8 |
-| JNU-IFM to PSFHS | 1 | 1,358 | 8.8 | 9.7 | unknown |
+| JNU-IFM to PSFHS | 1 | 1,358 | 8.8 | 9.7 | 10.3 |
 
 ## Results of the paper
 

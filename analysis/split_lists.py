@@ -5,12 +5,13 @@
 
   test_near_threshold.csv   test images whose closest training or validation image lies at 0.90 <= r < 0.95
   test_same_patient.csv     test images of the JNU-IFM patients who also have images in the training part. MF-Video frames
-                            belong to a patient when they carry the recording time of a JNU-IFM video
+                            belong to a patient when they carry the recording time of a JNU-IFM video, and PSFHS images when
+                            they have a duplicate (r >= 0.99) among the frames of that patient
   test_set_aside.csv        the images of the second list, and those that became near-copies of a training or validation image once
-                            crops, shifts and mirroring were reversed. The scores of the paper leave these 326 images out
+                            crops, shifts and mirroring were reversed. The scores of the paper leave these 333 images out
 
-Reads benchmark_split.csv, test_closest_train.csv (audit/leak_check.py), jnu_ifm_patients.csv (from the JNU-IFM corrigendum) and
-../altered_copies/deduplicated_split_test.csv (audit/altered_copies.py).
+Reads benchmark_split.csv, test_closest_train.csv (audit/leak_check.py), jnu_ifm_patients.csv (from the JNU-IFM corrigendum),
+../overlap/image_matches.csv.gz (audit/step6.py) and ../altered_copies/deduplicated_split_test.csv (audit/altered_copies.py).
 """
 import os
 import re
@@ -28,6 +29,10 @@ b = pd.read_csv(os.path.join(S, 'benchmark_split.csv'))
 patient = pd.read_csv(os.path.join(S, 'jnu_ifm_patients.csv')).set_index('video').patient.to_dict()
 video = b.image.map(lambda x: (re.search(r'(20\d{6}T\d{6})', str(x)) or [None, None])[1])
 b['patient'] = video.map(patient)
+m = pd.read_csv(os.path.join(S, '..', 'overlap', 'image_matches.csv.gz'))
+m = m[(m.dataset == 'PSFHS') & (m['other dataset'] == 'JNU-IFM') & (m.correlation >= 0.99)].set_index('image')['closest image there']
+m = m.map(lambda x: patient[re.search(r'(20\d{6}T\d{6})', x)[1]])          # PSFHS names no patients, but a duplicate shows the same one
+b['patient'] = b.patient.fillna(b.image.map(m))
 both = set(b[b.split == 'train'].patient.dropna()) & set(b[b.split == 'test'].patient.dropna())
 same = b[(b.split == 'test') & b.patient.isin(both)]
 same = same.assign(patient=same.patient.astype(int))[['release', 'subset', 'image', 'recording_group', 'merged_unit', 'patient']]

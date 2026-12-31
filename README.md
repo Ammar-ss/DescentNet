@@ -16,7 +16,7 @@ This repository holds everything needed to repeat the paper except the images, w
 python3 reproduce.py
 ```
 
-This one command needs no images and no GPU. It rebuilds the tables and graphs from the stored scores in a few minutes and compares 5,529 numbers with the printed tables. `python3 reproduce.py --all` starts from the raw data instead ([Reproducing the paper](#reproducing-the-paper)).
+This one command needs no images and no GPU. It rebuilds the tables and graphs from the stored scores in a few minutes and compares 5,532 numbers with the printed tables. `python3 reproduce.py --all` starts from the raw data instead ([Reproducing the paper](#reproducing-the-paper)).
 
 ## What we found
 
@@ -116,7 +116,7 @@ Our copies held the image counts of Table 2 of the paper. A newer version of a r
 | File | Rows | What it is |
 |---|---:|---|
 | [`release/split/benchmark_split.csv`](release/split/benchmark_split.csv) | 11,392 | the de-duplicated split as it was drawn, with every labelled image of the four releases, its recording group, merged group and split |
-| [`release/split/test_set_aside.csv`](release/split/test_set_aside.csv) | 326 | the test images to leave out, because their patient is also in training or because they are near-copies once crops and shifts are reversed. 2,504 test images remain |
+| [`release/split/test_set_aside.csv`](release/split/test_set_aside.csv) | 333 | the test images to leave out, because their patient is also in training or because they are near-copies once crops and shifts are reversed. 2,497 test images remain |
 | [`release/challenge/test_images_with_duplicate.csv`](release/challenge/test_images_with_duplicate.csv) | 120 | the official test images of the MICCAI 2023 challenge that have a duplicate in the official training set |
 | [`release/split/unlabelled_pool_near_copies_of_test.csv`](release/split/unlabelled_pool_near_copies_of_test.csv) | 4,327 | images of the unlabelled IUGC 2025 pool that are near-copies of a test image |
 | [`release/split/paper_split.csv`](release/split/paper_split.csv) | 9,100 | the split of the paper's runs, as the loader built it |
@@ -139,20 +139,20 @@ The split is a test for leakage. It shows how far shared images inflate a score,
 <img src="assets/benchmark.png" width="860" alt="Diagram of how the de-duplicated split was built from recording groups, a search for duplicates over all images, groups merged across releases, whole groups assigned to one split, and a final check">
 </p>
 
-Every image, the unlabelled IUGC 2025 pool included, is compared with every other one as a 64 x 64 grey thumbnail. Images start in their recording groups, groups linked by any near-copy pair (r ≥ 0.95) are merged, also across releases, and whole groups go to one split. The official IUGC 2025 test set stays in test, with the 55 validation images that share a group with it, and no test image has a near-copy in train or validation. After the split was drawn, 326 test images were set aside (`test_set_aside.csv`), 321 of three patients who are also in training and five that became near-copies once crops, shifts and mirroring were reversed. Leave them out, as the paper does.
+Every image, the unlabelled IUGC 2025 pool included, is compared with every other one as a 64 x 64 grey thumbnail. Images start in their recording groups, groups linked by any near-copy pair (r ≥ 0.95) are merged, also across releases, and whole groups go to one split. The official IUGC 2025 test set stays in test, with the 55 validation images that share a group with it, and no test image has a near-copy in train or validation. After the split was drawn, 333 test images were set aside (`test_set_aside.csv`), 328 of three patients who are also in training and five that became near-copies once crops, shifts and mirroring were reversed. Leave them out, as the paper does.
 
 | Release | Images | Train | Val | Test |
 |---|---:|---:|---:|---:|
-| PSFHS | 1,354 | 958 | 132 | 264 |
+| PSFHS | 1,347 | 958 | 132 | 257 |
 | JNU-IFM | 5,958 | 3,845 | 839 | 1,274 |
 | MF-Video | 2,853 | 2,270 | 173 | 410 |
 | IUGC 2025 | 901 | 345 | 0 | 556 |
-| Total | 11,066 | 7,418 | 1,144 | 2,504 |
+| Total | 11,059 | 7,418 | 1,144 | 2,497 |
 
 Every test label of the split is public, so these rules are the only guard.
 
 1. Fit on train, choose settings on val, and score test once at the end. Do not merge val into train and retrain.
-2. Leave the 326 images of `test_set_aside.csv` out of the test part, and do not train on a test image or on its copy in another release. If you use the unlabelled IUGC 2025 pool, drop the 4,327 images in `unlabelled_pool_near_copies_of_test.csv`.
+2. Leave the 333 images of `test_set_aside.csv` out of the test part, and do not train on a test image or on its copy in another release. If you use the unlabelled IUGC 2025 pool, drop the 4,327 images in `unlabelled_pool_near_copies_of_test.csv`.
 3. Read the landmarks in the order of [`LANDMARK_CONVENTION.md`](release/LANDMARK_CONVENTION.md).
 4. Restore the width of the squeezed images before training and before an angle is read ([docs/DATA.md](docs/DATA.md#the-shape-of-the-images)).
 5. Report distances in pixels of a stated image size. No release gives a pixel size that is valid for all of its images.
@@ -293,8 +293,8 @@ python3 reproduce.py --all --gpus 0,1
 ## Known limitations
 
 - A "twin" in the code and file names is what the paper calls a duplicate, a pair of images with r >= 0.99.
-- The split was drawn with 2,830 test images. Three patients of JNU-IFM also have images in its training part, and `release/split/test_set_aside.csv` lists these 321 test images with five more near-copies. The paper scores the other 2,504. Files of the first scoring, such as `own_test.csv`, still hold all 2,830.
-- The search for duplicates behind the split correlates aligned 64 x 64 thumbnails. A second search with crops of up to 5% per side, shifts of up to 3% and mirroring undone found five more test images with a near-copy, which are set aside, and no further duplicate (`release/altered_copies/`). Larger crops and rotations were not searched. Only JNU-IFM identifies its patients, so images of one patient of another release may sit on both sides of the split when they lie below the threshold.
+- The split was drawn with 2,830 test images. Three patients of JNU-IFM also have images in its training part, and `release/split/test_set_aside.csv` lists these 328 test images with five more near-copies. Seven of the 328 are PSFHS images, whose duplicates in JNU-IFM show two of the three patients. The paper scores the other 2,497. Files of the first scoring, such as `own_test.csv`, still hold all 2,830.
+- The search for duplicates behind the split correlates aligned 64 x 64 thumbnails. A second search with crops of up to 5% per side, shifts of up to 3% and mirroring undone found five more test images with a near-copy, which are set aside, and no further duplicate (`release/altered_copies/`). Larger crops and rotations were not searched. Only JNU-IFM identifies its patients. The 313 ObEye images of PSFHS come from 84 patients, at least 40 of whom are also in JNU-IFM, as 148 duplicates show, and Dr. Jieyun Bai, a co-author of both datasets, confirmed that the patients overlap (personal communication, 31 December 2026). Of the 49 ObEye images in the test part, 30 have no duplicate in JNU-IFM, so their patient could also be in training.
 - Most networks were trained once, on the split made before the audit. Eight networks, and A4 with scale augmentation, were also trained three times each on the de-duplicated split, and A4 and PHD-Net-style three times each on cropped and on padded frames in the true shape.
 - All other networks, and the released weights of the four networks analysed in detail, saw squeezed images. Read an AoP only from an image whose width was restored.
 - The baselines are re-implementations trained without pretraining. [docs/OFFICIAL_CODE.md](docs/OFFICIAL_CODE.md) compares each one with its authors' public code. The suffix "-style" marks networks that keep the central idea of a method but are smaller or built differently.

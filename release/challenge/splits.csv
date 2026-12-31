@@ -1,8 +1,8 @@
 split,test_images,draws,duplicate_pct,near_copy_pct,known_patient_pct,duplicate_sd,near_copy_sd,known_patient_sd
-official,1101,1,10.899,12.352,,,,
-"official, second test set only",700,1,14.286,16.000,,,,
-"by image, all 5,101",1020,1000,55.732,86.557,73.367,1.407,0.983,1.254
+official,1101,1,10.899,12.352,12.716,,,
+"official, second test set only",700,1,14.286,16.000,16.857,,,
+"by image, all 5,101",1020,1000,55.732,86.557,76.249,1.407,0.983,1.194
 "by image, JNU-IFM",523,1000,70.324,96.406,99.976,1.946,0.825,0.064
 "by image, training set",800,1000,67.933,95.802,93.573,1.529,0.713,0.778
-JNU-IFM to PSFHS,1358,1,8.837,9.720,,,,
-"by image, PSFHS alone, 70/15/15",204,1000,10.586,53.569,,1.934,3.403,
+JNU-IFM to PSFHS,1358,1,8.837,9.720,10.309,,,
+"by image, PSFHS alone, 70/15/15",204,1000,10.586,53.569,9.524,1.934,3.403,1.907

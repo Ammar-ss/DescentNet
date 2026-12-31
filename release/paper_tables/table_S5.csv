@@ -2,7 +2,7 @@ Images searched,n,"r >= 0.99, As is","r >= 0.99, 30 ways","r >= 0.95, As is","r 
 "Earlier split, in-split test against training",857,455,455,604,606,1.0000
 Held-out images against the labelled training images of the earlier split,501,0,0,0,1,0.9522
 "De-duplicated split, first test part against training and validation","2,830",0,0,0,5,0.9631
-"De-duplicated split, final test part against training and validation","2,504",0,0,0,0,0.9495
+"De-duplicated split, final test part against training and validation","2,497",0,0,0,0,0.9495
 "Different patients, JNU-IFM frames","6,224",0,0,16,18,0.9631
 "Artificial copies, mirrored",240,0,240,0,240,1.0000
 "Artificial copies, cropped 2% from each side",240,0,177,54,240,0.9974

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Scores on the final test part of the de-duplicated split (Tables S15, S23 and S33)
 
-The split was drawn with 2,830 test images. 326 of them were set aside later (release/split/test_set_aside.csv), so 2,504
-remain, 1,620 with masks and 966 with landmarks. This script scores the stored results of every run again on these images,
+The split was drawn with 2,830 test images. 333 of them were set aside later (release/split/test_set_aside.csv), so 2,497
+remain, 1,613 with masks and 966 with landmarks. This script scores the stored results of every run again on these images,
 and on the strict set, which also leaves out the images with a training or validation image at 0.90 <= r < 0.95.
 
   python3 analysis/final_test_part.py [--out release/single_run]

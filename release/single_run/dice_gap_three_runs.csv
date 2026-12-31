@@ -12,3 +12,4 @@ r below 0.90,94,10,-0.00817817,-0.02805875,0.00790989
 Patient in earlier training part,59,3,-0.04113662,-0.05031410,-0.03737308
 All others,97,30,-0.00449137,-0.01351151,-0.00081528
 "All others, PSFHS as one group",97,9,-0.00449137,-0.01064351,0.01046132
+All others but PSFHS images of a patient known through a duplicate,95,28,-0.00503279,-0.01599251,-0.00286342

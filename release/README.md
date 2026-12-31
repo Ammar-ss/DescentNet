@@ -11,10 +11,10 @@ Some files keep the ground-truth AoP or landmark coordinates of test images next
 | `benchmark_split.csv` | the de-duplicated split, one row per labelled image. `release`, `subset` (release folder), `image`, `recording_group` (the recording the image comes from), `merged_unit` (the group after merging recordings that share a near-copy, r >= 0.95, across all releases), `split` (train, val or test), `jnu_frame_label` (the frame class of JNU-IFM images) |
 | `BENCHMARK_SPLIT.md` | image counts per release and split, and the check that no test image has a near-copy in train or val |
 | `unlabelled_pool_near_copies_of_test.csv` | the 4,327 images of the unlabelled IUGC 2025 pool that are near-copies of a test image (`unlabelled_image`, `correlation`, `test_subset`, `test_image`). Work that trains on the unlabelled pool should drop them |
-| `test_set_aside.csv` | the 326 images to leave out of the test part, with the reason. 321 show three patients who also have images in training, and five became near-copies of a training or validation image once crops, shifts and mirroring were reversed. The scores of the paper use the other 2,504 |
+| `test_set_aside.csv` | the 333 images to leave out of the test part, with the reason. 328 show three patients who also have images in training, and five became near-copies of a training or validation image once crops, shifts and mirroring were reversed. The scores of the paper use the other 2,497 |
 | `test_closest_train.csv` | every one of the 2,830 test images of the split as it was drawn with its closest training or validation image (`best_r`, `best_image`, `best_subset`, `best_split`), from `audit/leak_check.py` |
 | `test_near_threshold.csv` | the 398 test images whose closest training or validation image lies at 0.90 <= r < 0.95, below the near-copy threshold (none is an official IUGC 2025 test image). Leave them out for the strict test set of the paper (`scripts/compare_protocols.py --strict split/test_closest_train.csv`) |
-| `test_same_patient.csv` | the 321 test images (265 JNU-IFM, 56 MF-Video) of the three JNU-IFM patients who also have images in the training part. All of them are in `test_set_aside.csv` |
+| `test_same_patient.csv` | the 328 test images (265 JNU-IFM, 56 MF-Video, 7 PSFHS) of the three JNU-IFM patients who also have images in the training part. A PSFHS image counts when its duplicate in JNU-IFM shows one of them. All of them are in `test_set_aside.csv` |
 | `jnu_ifm_patients.csv` | which JNU-IFM video shows which patient, from Table 1 of the JNU-IFM corrigendum (Data in Brief 42, 108128, 2022) |
 
 ## retraining/
@@ -36,7 +36,7 @@ Eight runs that repeat Finding 1 without the release that holds the duplicates (
 
 ## challenge/
 
-Copies of test images in the MICCAI 2023 challenge set, from `audit/challenge_set.py` (Table 9). `test_images.csv` has the 1,101 official test images under their challenge numbers (04001 to 05101) with the official test set they belong to, their closest training image, its release and the correlation. `test_images_with_duplicate.csv` holds the 120 of them that have a duplicate (r >= 0.99) in the official training set, so that scores can be reported without them. `splits.csv` has the share of test images with a duplicate, with a near-copy and from a known patient in training for each kind of split, with the mean and SD of 1,000 random draws.
+Copies of test images in the MICCAI 2023 challenge set, from `audit/challenge_set.py` (Table 9). `test_images.csv` has the 1,101 official test images under their challenge numbers (04001 to 05101) with the official test set they belong to, their closest training image, its release and the correlation. `test_images_with_duplicate.csv` holds the 120 of them that have a duplicate (r >= 0.99) in the official training set, so that scores can be reported without them. `splits.csv` has the share of test images with a duplicate, with a near-copy and from a known patient in training for each kind of split, with the mean and SD of 1,000 random draws. PSFHS names no patients, so the patient of a PSFHS image is known only when it has a duplicate in JNU-IFM, and the shares of patients are lower bounds.
 
 ## shape/
 
@@ -48,7 +48,7 @@ DescentNet, A4 and A4 with scale augmentation (three runs each, de-duplicated sp
 
 ## second_measure/
 
-The search for shared images with a perceptual hash and with ResNet-50 features. `summary.csv` has the thresholds and counts, `insplit_test.csv` the closest training image of each of the 857 test images of the earlier split by each measure, `dedup_test.csv` the same for the 2,830 test images of the de-duplicated split against its training and validation images. 326 of these 2,830 images were set aside later, and Table S6 counts the other 2,504. `effect*.csv` give the Dice gain on the twins of each measure (`analysis/second_measure_effect.py`).
+The search for shared images with a perceptual hash and with ResNet-50 features. `summary.csv` has the thresholds and counts, `insplit_test.csv` the closest training image of each of the 857 test images of the earlier split by each measure, `dedup_test.csv` the same for the 2,830 test images of the de-duplicated split against its training and validation images. 333 of these 2,830 images were set aside later, and Table S6 counts the other 2,497. `effect*.csv` give the Dice gain on the twins of each measure (`analysis/second_measure_effect.py`).
 
 ## audit_out/leak_check/
 
@@ -151,7 +151,7 @@ The comparisons of the two splits and every training run by itself. The three sc
 | `three_run_means.csv` | mean and SD of the three runs of each network under both splits, and their difference with its 95% interval (Table 8) | `analysis/three_run_means.py` |
 | `dice_gap_three_runs.csv` | the Dice gap between the splits by release, similarity and patient, averaged over the three runs (Table S34) | `analysis/three_run_means.py` |
 | `unseen_three_runs.csv` | the landmark gap on the 113 held-out images that no training part contains | `analysis/three_run_means.py` |
-| `final_test_part.csv`, `final_test_part_zoom.csv` | scores on the 2,504 test images that remain, and on the strict set without images at 0.90 <= r < 0.95 (Tables S15, S23 and S33) | `analysis/final_test_part.py` |
+| `final_test_part.csv`, `final_test_part_zoom.csv` | scores on the 2,497 test images that remain, and on the strict set without images at 0.90 <= r < 0.95 (Tables S15, S23 and S33) | `analysis/final_test_part.py` |
 | `split_comparison.csv` | the runs with seed 42 under both splits (Table S32) | `analysis/single_run.py` |
 | `every_run.csv`, `angle_every_run.csv`, `zoom_every_run.csv` | each training run by itself (Tables S15, S28 and S22). `dice_own` and `px_own` of the de-duplicated split refer to all 2,830 images | `analysis/single_run.py` |
 | `split_difference_every_seed.csv` | the 24 pairs of runs with the same seed, which allow 39 comparisons | `analysis/single_run.py` |

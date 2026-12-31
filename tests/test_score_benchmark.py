@@ -58,7 +58,7 @@ def test_set_aside():
     with open(os.path.join(ROOT, 'release', 'split', 'benchmark_split.csv'), newline='') as fh:
         test = [dict(dataset=code[r['release']], image_path=r['image']) for r in csv.DictReader(fh) if r['split'] == 'test']
     left = SB.without_set_aside(test)
-    assert (len(test), len(left)) == (2830, 2504), (len(test), len(left))
+    assert (len(test), len(left)) == (2830, 2497), (len(test), len(left))
 
 
 def test_read_points(tmp_path=None):

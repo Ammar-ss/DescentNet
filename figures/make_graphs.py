@@ -597,41 +597,29 @@ def fig_decoder():
 
 
 def fig_zoom():
-    """Rise in AoP error and fall in Dice at six zoom levels. Thick lines are the run with seed 42, thin lines the other two runs."""
+    """Rise in AoP error and fall in Dice at six zoom levels, as means of the three training runs."""
     d = csv('zoom_range_runs.csv')
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(COL, 1.95), gridspec_kw=dict(width_ratios=[1, 1]))
     fig.subplots_adjust(left=0.095, right=0.985, top=0.905, bottom=0.19, wspace=0.38)
     for a, col in ((ax, 'daop'), (bx, 'dice_change')):
-        a.axvspan(0.8, 1.25, color='#EDEDED', lw=0, zorder=0)
-        a.axhline(0, color=K, lw=0.4, zorder=1)
-        for n, c, mk, mfc in (('A4', BLUE, 's', BLUE), ('DescentNet', RED, 'o', RED), ('A4 + scale aug.', BLUE, 's', 'white')):
-            p = d[d.network == n].pivot(index='zoom', columns='seed', values=col)
-            p.loc[1.0] = 0.0   # no zoom, no change
-            p = p.sort_index()
-            for s in p.columns.drop(42):
-                a.plot(p.index, p[s], color=c, lw=0.4, alpha=0.45, zorder=2)
-            m = p[42]
-            a.plot(m.index, m, color=c, lw=1.1, ls='-' if mfc != 'white' else (0, (3, 1.4)), zorder=3)
-            m = m.drop(1.0)
-            a.plot(m.index, m, color=c, ls='', marker=mk, ms=3.2, mfc=mfc, mew=0.8, zorder=4)
+        for n, c, mk, mfc in (('DescentNet', RED, 'o', RED), ('A4', BLUE, 's', BLUE), ('A4 + scale aug.', BLUE, 's', 'white')):
+            m = d[d.network == n].groupby('zoom')[col].mean()
+            m.loc[1.0] = 0.0   # no zoom, no change
+            m = m.sort_index()
+            a.plot(m.index, m, color=c, lw=1.1, marker=mk, ms=3.4, mfc=mfc, mew=0.8, label=n, zorder=3 if n == 'DescentNet' else 2)
             say('zoom', col, n, m.round(3).tolist())
         a.set_xlim(0.55, 1.55)
         a.set_xticks([0.6, 0.8, 1.0, 1.25, 1.5])
         a.set_xticklabels(['0.6', '0.8', '1', '1.25', '1.5'])
         a.set_xticks([0.7, 1.35], minor=True)
         a.set_xlabel('Zoom')
-    ax.set_ylim(-2, 37)
+    ax.set_ylim(-1.5, 35)
     ax.yaxis.set_major_locator(MultipleLocator(10))
-    bx.set_ylim(-0.32, 0.03)
+    bx.set_ylim(-0.30, 0.02)
     bx.yaxis.set_major_locator(MultipleLocator(0.1))
     ax.set_ylabel('Rise in AoP error (\N{DEGREE SIGN})')
     bx.set_ylabel('Change in Dice', labelpad=1)
-    ax.text(0.70, 31.2, 'A4', fontsize=6.3, ha='left', va='center')
-    ax.annotate('DescentNet', (0.645, 15.8), xytext=(0.86, 23), fontsize=6.3, ha='left', va='center', arrowprops=dict(arrowstyle='-', lw=0.4, shrinkA=1, shrinkB=1))
-    bx.text(1.02, -0.225, 'A4 + scale aug.', fontsize=6.3, ha='left', va='center')
-    bx.plot([0.90, 0.99], [-0.225, -0.225], color=BLUE, lw=1.1, ls=(0, (3, 1.4)))
-    bx.text(1.02, -0.265, 'trained range', fontsize=6.3, ha='left', va='center')
-    bx.add_patch(plt.Rectangle((0.90, -0.276), 0.09, 0.022, color='#DCDCDC', lw=0))
+    bx.legend(loc='lower right')
     tag(ax, '(a) Angle')
     tag(bx, '(b) Masks')
     save(fig, 'fig_zoom')

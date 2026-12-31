@@ -44,7 +44,7 @@ ac8aef52656d6ad0783654dc3f3db8f8  audit/step8.py
 fc6d32c72a09ea6af22e86be05b32d35  audit/tangent_from_mask.py
 2e4f07de023b130dd9471b5d4fddbd05  audit/twin_check.py
 f33da01f3351cde4ee523b75aac6f5ab  figures/make_aop_figure.py
-01ce3e6af68558ad0f2314350818988e  figures/make_graphs.py
+22da78173781cc86e8a5337ed255ffb2  figures/make_graphs.py
 47fbfd207c54191ad37c060a9df40711  figures/make_outline_figure.py
 8d071f1aa8ae7099dfba6aecec503724  figures/make_plot_data.py
 9a1f2839fc88b1f179905980ff9ab307  figures/make_shape_figure.py

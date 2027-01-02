@@ -1,0 +1,16 @@
+{
+ "run": "A4_draw3_grouped",
+ "best_epoch": 71,
+ "epochs": 87,
+ "best_val": 0.07580909979497565,
+ "train": 2747,
+ "val": 229,
+ "test": 850,
+ "minutes": 165.6,
+ "dice_symphysis": 0.8858135647058825,
+ "dice_head": 0.9423930705882352,
+ "dice_both": 0.9364316235294118,
+ "hd95_symphysis": 4.9834129411764705,
+ "hd95_head": 7.124752941176471,
+ "hd95_both": 7.220138823529412
+}

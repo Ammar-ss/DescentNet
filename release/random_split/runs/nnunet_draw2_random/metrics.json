@@ -1,0 +1,16 @@
+{
+ "run": "nnunet_draw2_random",
+ "best_epoch": 41,
+ "epochs": 57,
+ "best_val": 0.06121140532195568,
+ "train": 2343,
+ "val": 399,
+ "test": 944,
+ "minutes": 76.9,
+ "dice_symphysis": 0.9496259957627119,
+ "dice_head": 0.9728205614406779,
+ "dice_both": 0.9703298622881357,
+ "hd95_symphysis": 2.2524216101694914,
+ "hd95_head": 3.4688421610169495,
+ "hd95_both": 3.4132288135593223
+}

@@ -140,7 +140,7 @@ def fig_teaser():
                         textcoords='offset points', ha='left', va='baseline', fontsize=6.5, fontweight='bold')
 
     # largest spread between the three runs of one network (six mask networks, four landmark networks, DescentNet without CDFR)
-    RUNS = dict(a='0.005', b='0.76', c='1.3', d='0.54')
+    RUNS = dict(a='0.005', c='1.3', d='0.54')
 
     # (a) twins
     s = seg_table()
@@ -151,20 +151,23 @@ def fig_teaser():
           f'{d.median():.3f}', RUNS['a'])
     say('Fig1a', len(g), 'models, gain on twins', f'{d.median():.4f} ({d.min():.4f} to {d.max():.4f})')
 
-    # (b) training split, the mean of three runs of each network
+    # (b) shape of the training frames, each run (points) and the mean of three runs (lines) on the de-duplicated split
     ax = axes[1]
-    sc = pd.read_csv(os.path.join(RT, 'three_run_means.csv'))  # means of the three runs of each network
-    sc = sc[sc.metric == 'landmark_error_px'].set_index('network')
-    ch = []
-    for m, name, c, mk, dy in [('lmk_hrnet_w32', 'HRNet-style', MID, 'v', 0), ('lmk_phdnet', 'PHD-Net-style', GREEN, 'D', 0.18),
-                               ('abl_A4', 'A4', BLUE, 's', 0.05), ('main', 'DescentNet', RED, 'o', -0.40)]:
-        y = [sc.earlier[name], sc.new[name]]
-        ax.plot([0, 1], y, color=c, marker=mk, ms=3, lw=1.0, zorder=5 if m == 'main' else 4, clip_on=False)
-        ax.text(1.09, y[1] + dy, name, fontsize=6.2, va='center', ha='left')
-        ch.append(y[1] - y[0])
-        say('Fig1b', name, f'{y[0]:.2f} -> {y[1]:.2f}')
-    frame(ax, ['earlier\nsplit', 'de-duplicated\nsplit'], (5.5, 11), 1, 0.5, 'Held-out error (px)',
-          '(b) Training split', f'{min(ch):.1f} to {max(ch):.1f}', RUNS['b'], 1.95)
+    sh = csv('training_shape_runs.csv')
+    ch, spread = [], []
+    for name, c, mk in [('A4', BLUE, 's'), ('PHD-Net-style', GREEN, 'D')]:
+        q = sh[sh.network == name]
+        y = [q[q.trained_on == t].landmark_error_px.to_numpy() for t in ('squeezed frames', 'true shape, crop')]
+        for x, v in zip((0, 1), y):
+            ax.plot([x] * len(v), v, color=c, marker=mk, ms=2.2, lw=0, mfc='white', mew=0.5, zorder=3, clip_on=False)
+        m = [v.mean() for v in y]
+        ax.plot([0, 1], m, color=c, marker=mk, ms=3, lw=1.0, zorder=4, clip_on=False)
+        ax.text(1.12, m[1], name, fontsize=6.2, va='center', ha='left')
+        ch.append(m[0] - m[1])
+        spread.append(max(np.ptp(v) for v in y))
+        say('Fig2b', name, f'{m[0]:.2f} -> {m[1]:.2f}, largest spread between runs {spread[-1]:.2f}')
+    frame(ax, ['squeezed\nframes', 'cropped, in\ntrue shape'], (6, 9), 1, 0.5, 'Held-out error (px)',
+          '(b) Shape of the training frames', f'{ch[0]:.1f} (A4), {ch[1]:.1f}', f'{spread[0]:.1f} (A4), {spread[1]:.1f}', 1.95)
 
     # (c) landmark order
     ax, o = axes[2], csv('old_vs_harmonised_labels.csv')

@@ -4,7 +4,7 @@
 Nothing is trained and no GPU is needed. The script loads the data and the four checkpoints that step 5
 found (DescentNet, A4, DTNet-style, PHD-Net-style), runs them on the images of step 7 and draws three figures:
 
-  fig_maps_landmarks  three held-out IUGC 2025 images (typical, DescentNet better, DescentNet fails):
+  fig_maps_landmarks  two held-out IUGC 2025 images (typical, DescentNet fails):
                       the landmark heatmaps (PS1, PS2, FH2) of all four models, and the Grad-CAM of DescentNet and A4
                       for the three landmarks, each with its model-randomisation check (Spearman rho)
   fig_maps_masks      three in-split images: DescentNet's mask probability, its uncertainty (binary entropy) and the
@@ -43,7 +43,7 @@ S8 = os.path.join(WORK, 'out', 'step8')
 PACK = os.path.join(WORK, 'out', 'step8.zip')
 
 # ------------------------------------------------------------------ images (the same as step 7)
-LANDMARK_ROWS = [('4_286', 'typical'), ('4_271', 'DescentNet better'), ('4_351', 'DescentNet fails')]
+LANDMARK_ROWS = [('4_286', 'typical'), ('4_351', 'DescentNet fails')]
 MASK_ROWS = [('JNU-IFM', '20191208T170945_719', 'JNU-IFM\n(DescentNet misses\nthe symphysis)'),
              ('PSFHS', '04831', 'PSFHS'),
              ('MF-Video', 'test_32_42', 'MF-Video')]

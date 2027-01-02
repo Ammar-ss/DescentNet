@@ -1,0 +1,22 @@
+Result,Evidence
+[Follows from the files or from fixed predictions],
+1. Shared images,"recording times, identical labels, 39 mask and 33 landmark models, D1 and D3"
+1. Published splits,"the two sources of the MICCAI 2023 challenge set, 1,000 random splits"
+2. Landmark orders,"AoP of each release, 345 shared images, 31 networks trained twice"
+3. Squeezed images,"shape of 1,419 videos and images, 120 matched pairs, 3,215 labels"
+4. Merged masks,"head-only floor from the true masks, 39 networks"
+4. Hausdorff code,same masks of 39 networks scored twice
+[Repeated over training runs],
+1. Training without MF-Video,"nine of nine pairs of runs, three networks, 364 images and 141 others of the same patients"
+1. Training split,"24 of 24 pairs of runs, eight networks, one draw of the split"
+1. Split by image,"six of six pairs of runs, two networks, three draws of the split"
+3. Squeezed test images,"15 of 15 runs on the new split, four networks, no retraining"
+3. Training in the true shape,"12 of 12 runs worse on squeezed images, two networks. Smaller error on the images as released in six of six runs on cropped and four of six on padded frames"
+5. Wide angles,"44 of 44 runs, five networks, angles of all labelled training images"
+"Four components, zoom",three runs of DescentNet and of A4
+[Describes single runs or few recordings],
+2. Orders on held-out images,"nine networks, one run each"
+Pixel-size input,"one network, one run"
+Missed symphyses,"two networks, 29 of 39 misses in one video"
+Heatmap reading,"near the peak in 44 runs, from the mask in three"
+Other ablations,one run each

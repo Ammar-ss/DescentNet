@@ -204,13 +204,13 @@ class Runner:
         if os.path.isfile(f'{extra}/clean_subset/seg_clean_subsets.csv'):
             shutil.copyfile(f'{extra}/clean_subset/seg_clean_subsets.csv', f'{r}/tables_out/seg_clean_subsets.csv')
         one('analysis/final_test_part.py', '--release', r, '--out', f'{r}/single_run')
+        shaped = glob.glob(f'{r}/shape/true_shape/*.zip')
+        if shaped or self.a.dry_run:
+            self.run(PY, '-W', 'ignore', 'scripts/shape_table.py', '--eval', *(shaped or [f'{r}/shape/true_shape/*.zip']), '--release', r, '--out', f'{r}/shape/true_shape', must=False, quiet=True)
         one('figures/make_plot_data.py', o, self.plot)
         one('analysis/single_run.py', o, zips, f'{r}/single_run')
         one('analysis/three_run_means.py', o, zips, f'{r}/single_run')
         one('analysis/without_mfvideo.py', '--release', r, '--out', f'{r}/without_mfvideo/every_run.csv')
-        shaped = glob.glob(f'{r}/shape/true_shape/*.zip')
-        if shaped or self.a.dry_run:
-            self.run(PY, '-W', 'ignore', 'scripts/shape_table.py', '--eval', *(shaped or [f'{r}/shape/true_shape/*.zip']), '--release', r, '--out', f'{r}/shape/true_shape', must=False, quiet=True)
         one('analysis/review_checks.py', o, zips, f'{r}/review_checks')
         one('analysis/evidence_checks.py', o, zips, f'{r}/review_checks')
         one('analysis/patients_and_cutoff.py', o, zips, f'{r}/patients_and_cutoff')

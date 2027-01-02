@@ -1,0 +1,65 @@
+
+===== 2027-01-01 09:38:01 /usr/bin/python3 /tmp/DescentNet/scripts/random_split.py train --out /kaggle/working/random_split --cache /tmp/rs_images --net nnunet --draw 1 --side grouped
+nnunet_draw1_grouped: 11.20 M parameters, train 2466, val 352, test 913, seed 42, cuda
+  Ep 01/100  val=0.6697  best=0.6697  patience=0/15  1.6 min
+  Ep 02/100  val=0.6572  best=0.6572  patience=0/15  2.9 min
+  Ep 03/100  val=0.6417  best=0.6417  patience=0/15  4.3 min
+  Ep 04/100  val=0.6201  best=0.6201  patience=0/15  5.7 min
+  Ep 05/100  val=0.5754  best=0.5754  patience=0/15  7.1 min
+  Ep 06/100  val=0.5235  best=0.5235  patience=0/15  8.5 min
+  Ep 07/100  val=0.4855  best=0.4855  patience=0/15  9.8 min
+  Ep 08/100  val=0.4516  best=0.4516  patience=0/15  11.2 min
+  Ep 09/100  val=0.4153  best=0.4153  patience=0/15  12.6 min
+  Ep 10/100  val=0.3752  best=0.3752  patience=0/15  14.0 min
+  Ep 11/100  val=0.3329  best=0.3329  patience=0/15  15.4 min
+  Ep 12/100  val=0.2869  best=0.2869  patience=0/15  16.8 min
+  Ep 13/100  val=0.2381  best=0.2381  patience=0/15  18.1 min
+  Ep 14/100  val=0.1918  best=0.1918  patience=0/15  19.5 min
+  Ep 15/100  val=0.1538  best=0.1538  patience=0/15  20.9 min
+  Ep 16/100  val=0.1278  best=0.1278  patience=0/15  22.3 min
+  Ep 17/100  val=0.1118  best=0.1118  patience=0/15  23.7 min
+  Ep 18/100  val=0.1017  best=0.1017  patience=0/15  25.0 min
+  Ep 19/100  val=0.0954  best=0.0954  patience=0/15  26.4 min
+  Ep 20/100  val=0.0913  best=0.0913  patience=0/15  27.8 min
+  Ep 21/100  val=0.0887  best=0.0887  patience=0/15  29.2 min
+  Ep 22/100  val=0.0867  best=0.0867  patience=0/15  30.6 min
+  Ep 23/100  val=0.0855  best=0.0855  patience=0/15  31.9 min
+  Ep 24/100  val=0.0840  best=0.0840  patience=0/15  33.3 min
+  Ep 25/100  val=0.0831  best=0.0831  patience=0/15  34.7 min
+  Ep 26/100  val=0.0825  best=0.0825  patience=0/15  36.1 min
+  Ep 27/100  val=0.0821  best=0.0821  patience=0/15  37.4 min
+  Ep 28/100  val=0.0819  best=0.0819  patience=0/15  38.8 min
+  Ep 29/100  val=0.0815  best=0.0815  patience=0/15  40.2 min
+  Ep 30/100  val=0.0812  best=0.0812  patience=0/15  41.6 min
+  Ep 31/100  val=0.0812  best=0.0812  patience=0/15  43.0 min
+  Ep 32/100  val=0.0813  best=0.0812  patience=1/15  44.3 min
+  Ep 33/100  val=0.0814  best=0.0812  patience=2/15  45.7 min
+  Ep 34/100  val=0.0813  best=0.0812  patience=3/15  47.1 min
+  Ep 35/100  val=0.0815  best=0.0812  patience=4/15  48.5 min
+  Ep 36/100  val=0.0818  best=0.0812  patience=5/15  49.9 min
+  Ep 37/100  val=0.0819  best=0.0812  patience=6/15  51.2 min
+  Ep 38/100  val=0.0822  best=0.0812  patience=7/15  52.6 min
+  Ep 39/100  val=0.0822  best=0.0812  patience=8/15  54.0 min
+  Ep 40/100  val=0.0822  best=0.0812  patience=9/15  55.4 min
+  Ep 41/100  val=0.0823  best=0.0812  patience=10/15  56.8 min
+  Ep 42/100  val=0.0824  best=0.0812  patience=11/15  58.1 min
+  Ep 43/100  val=0.0824  best=0.0812  patience=12/15  59.5 min
+  Ep 44/100  val=0.0821  best=0.0812  patience=13/15  60.9 min
+  Ep 45/100  val=0.0822  best=0.0812  patience=14/15  62.3 min
+  Ep 46/100  val=0.0824  best=0.0812  patience=15/15  63.7 min
+{
+ "run": "nnunet_draw1_grouped",
+ "best_epoch": 31,
+ "epochs": 47,
+ "best_val": 0.08116634875874627,
+ "train": 2466,
+ "val": 352,
+ "test": 913,
+ "minutes": 66.1,
+ "dice_symphysis": 0.8729984775465499,
+ "dice_head": 0.9309977546549836,
+ "dice_both": 0.9247417524644032,
+ "hd95_symphysis": 6.02639978094195,
+ "hd95_head": 8.496732749178532,
+ "hd95_both": 8.624569550930996
+}

@@ -29,7 +29,8 @@ of them were set aside later and are listed in [`test_set_aside.csv`](../release
 patients who also have images in the training part (328, seven of them PSFHS images whose duplicates in JNU-IFM show the patient), or became near-copies of training images once crops, shifts and
 mirroring were reversed (5). The table above and the scores in the paper use the 2,497 images that remain. [`audit/step6.py`](../audit/step6.py) built the split, and
 [`BENCHMARK_SPLIT.md`](../release/split/BENCHMARK_SPLIT.md) has the counts and the check that no test image has a
-near-copy in train or validation. To train on it with this code, set `split: benchmark` in
+near-copy in train or validation. Of the 51 patients of JNU-IFM, 28, 12 and 14 appear in the training, validation and final test part. One is in both
+training and validation (9 and 98 images), two are in both validation and test, and none is in both training and test. To train on it with this code, set `split: benchmark` in
 [`configs/config.yaml`](../configs/config.yaml).
 
 The networks of this repository load only the JNU-IFM frames that show the head (`jnu_frame_label` 5 and 6). They skip 683
@@ -52,17 +53,17 @@ releases. Any model of this repository trains on the split with `split: benchmar
 
 ### Checks for studies on these datasets
 
-Table 12 of the paper, with one check per problem and the matching item of the CLAIM 2024 checklist, or MR where Metrics Reloaded covers it. The number in brackets is the finding of the paper that reports the problem.
+Table 13 of the paper, with one check per problem and the matching item of the CLAIM 2024 checklist, or MR where Metrics Reloaded covers it. The number in brackets is the finding of the paper that reports the problem.
 
 | Problem | Recommended check | Effect in this audit | CLAIM item |
 |---|---|---|---|
 | *In the datasets* |  |  |  |
-| Copies of test images in training (1) | Search all releases for near-copies of each test image, also when a whole release is left out, and keep each patient and each batch in one part where the release identifies them | 53.1% of the test images had a near-identical copy in training, and 55.7% do in random splits of the MICCAI 2023 challenge images. Without the release that holds the copies, Dice fell by 0.0395 to 0.0410 on 364 images with a copy and by 0.0056 to 0.0113 on 218 images without (three networks, three runs each) | Data partitions (19, 20) |
+| Copies of test images in training (1) | Search all releases for near-copies of each test image, also when a whole release is left out, and keep each patient and each batch in one part where the release identifies them | 53.1% of the test images had a near-identical copy in training, and 55.7% do in random splits of the MICCAI 2023 challenge images. Without the release that holds the copies, Dice fell by 0.0395 to 0.0410 on 364 images with a copy and by 0.0056 to 0.0113 on 218 images without (three networks, three runs each). A split of the challenge images by image raised it by 0.0399 and 0.0412 (two networks, three draws) | Data partitions (19, 20) |
 | Landmarks stored in different orders (2) | Check how each file is read against the dataset's own AoP values | For models not told the dataset, landmark error fell from 30.6 to 5.7 px once the files were read in one order | Reference standard (14) |
 | Frames squeezed into a square (3) | Compare the size of an image with that of the original frame or check that the sector is round, and restore the width before training and before an angle is read | All but 42 of the 3,192 training images with landmarks were squeezed, which shifts angles by up to 13°, but the official test images were not. Networks trained only on squeezed images improved by 0.30 to 1.21 px when the test images were squeezed too, and training on cropped frames in the true shape lowered the error of two networks by 0.61 and 0.79 px | Preprocessing (9) |
 | No pixel size that is valid for all images (Section 3) | Report pixels and degrees | Seven of 23 published methods report millimetres | Preprocessing (9) |
 | *In choices that the evaluation leaves open* |  |  |  |
-| One Dice for head and symphysis together (4) | Report the Dice of a mask that holds only the head, and count missed symphyses | Where a symphysis is visible, a head-only mask still scores 0.941, and the best of 39 models only 0.027 more | Metrics (28, MR) |
+| One Dice for head and symphysis together (4) | Report the Dice of each structure next to the merged Dice | Where a symphysis is visible, a mask of the head alone still has a merged Dice of 0.941, and the best of 39 models only 0.027 more. A split of the challenge images by image raised the Dice of the symphysis by 0.068 and 0.072, but that of the head by only 0.037 in both networks | Metrics (28, MR) |
 | Hausdorff code (4) | Compute HD95 on the outlines of the masks and name the code used | The all-pixel code gave values 2.2 to 5.4 times too small and changed the ranking (Spearman 0.34) | Metrics, code (28, 43, MR) |
 | AoP judged by its mean error (5) | Report the bias, limits of agreement, slope and agreement at 120°, and how many training images show wide angles | All 44 training runs of five networks underestimated wide angles, by 3.5 to 11.2° in the widest third, which the mean error hides | Metrics, statistics (28, 29) |
 | *In the training list* |  |  |  |
@@ -80,6 +81,28 @@ Table 9 of the paper. The 5,101 images of the challenge are the 1,358 images of 
 | By image, JNU-IFM | 1 | 523 | 70.3 ± 1.9 | 96.4 ± 0.8 | 100.0 ± 0.1 |
 | By image, training set | 1 | 800 | 67.9 ± 1.5 | 95.8 ± 0.7 | 93.6 ± 0.8 |
 | JNU-IFM to PSFHS | 1 | 1,358 | 8.8 | 9.7 | 10.3 |
+
+### A split of the challenge images by image (Table 10)
+
+Two networks were trained on three draws of the 5,101 challenge images, once after a split by image and once with all near-copies and known patients of the test images kept out of training ("Apart"). Test images and the number of training images are the same. The scores are means over the three draws, and the numbers in brackets count test images. The split by image also had more JNU-IFM patients in training, 39 to 41 of 42 instead of 13 to 22, which can add to the gain. Every draw is in [`release/random_split/`](../release/random_split).
+
+| Test images | A4, By image | A4, Apart | A4, Change | nnU-Net-style, By image | nnU-Net-style, Apart | nnU-Net-style, Change |
+|---|---:|---:|---:|---:|---:|---:|
+| *All 2,707 test images* |  |  |  |  |  |  |
+| Dice, merged | 0.9710 | 0.9311 | +0.0399 | 0.9690 | 0.9278 | +0.0412 |
+| Dice, symphysis | 0.9508 | 0.8829 | +0.0679 | 0.9468 | 0.8749 | +0.0719 |
+| Dice, head | 0.9735 | 0.9368 | +0.0367 | 0.9717 | 0.9343 | +0.0374 |
+| HD95, px | 3.42 | 8.09 | -4.67 | 3.59 | 8.28 | -4.69 |
+| *Merged Dice, JNU-IFM* |  |  |  |  |  |  |
+| Duplicate (1,329) | 0.9809 | 0.9274 | +0.0535 | 0.9785 | 0.9242 | +0.0543 |
+| Near-copy only (537) | 0.9686 | 0.9178 | +0.0508 | 0.9670 | 0.9146 | +0.0524 |
+| Neither (85) | 0.9474 | 0.9022 | +0.0452 | 0.9412 | 0.9001 | +0.0411 |
+| *Merged Dice, PSFHS* |  |  |  |  |  |  |
+| Duplicate (116) | 0.9523 | 0.9386 | +0.0137 | 0.9509 | 0.9343 | +0.0166 |
+| Near-copy only (314) | 0.9666 | 0.9588 | +0.0078 | 0.9650 | 0.9546 | +0.0104 |
+| Neither (326) | 0.9511 | 0.9456 | +0.0055 | 0.9501 | 0.9438 | +0.0063 |
+| *Merged Dice, images with masks from both releases* |  |  |  |  |  |  |
+| Both (110) | 0.9469 | 0.9132 | +0.0337 | 0.9447 | 0.9086 | +0.0361 |
 
 ## Results of the paper
 
@@ -181,7 +204,7 @@ The same network trained on the earlier and on the de-duplicated split and score
 | PHD-Net-style | 5.45 | 6.64 | +1.19 | 5.33 ± 0.24 | 6.55 ± 0.41 | +1.22 (+0.93, +1.52) |
 | HRNet-style (seeds 1 and 2) | - | 7.52 | - | 6.10 ± 0.14 | 8.17 ± 0.27 | +2.07 (+1.69, +2.48) |
 
-### Test images and training images of other shapes (Table 10)
+### Test images and training images of other shapes (Table 11)
 
 The errors on the 501 held-out images in their true shape and squeezed like most training images. The networks of the third block were trained on frames in their true shape. The last block gives the difference between the two splits for each batch of the held-out images.
 

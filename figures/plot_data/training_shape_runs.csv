@@ -1,0 +1,13 @@
+network,trained_on,seed,landmark_error_px,aop_error_deg
+A4,"true shape, crop",1,6.9292,5.4998
+A4,"true shape, crop",2,7.2622,5.9491
+A4,"true shape, crop",42,7.1103,5.8448
+PHD-Net-style,"true shape, crop",1,7.6032,6.1806
+PHD-Net-style,"true shape, crop",2,7.3455,5.4402
+PHD-Net-style,"true shape, crop",42,7.2642,6.0372
+A4,squeezed frames,1,7.5605,5.9894
+A4,squeezed frames,2,7.9422,6.4329
+A4,squeezed frames,42,7.6301,6.1392
+PHD-Net-style,squeezed frames,1,8.5033,6.9087
+PHD-Net-style,squeezed frames,2,7.8054,6.1076
+PHD-Net-style,squeezed frames,42,8.2724,6.641

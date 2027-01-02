@@ -21,8 +21,8 @@ figure and finding to its script and its file.
 python3 reproduce.py
 ```
 
-runs the last three stages on the stored results in `release/`. It then checks 78 files of the analysis against the stored ones
-and 5,532 numbers of 43 tables against the printed tables in `release/paper_tables/`.
+runs the last three stages on the stored results in `release/`. It then checks 80 files of the analysis against the stored ones
+and 5,768 numbers of 45 tables against the printed tables in `release/paper_tables/`.
 
 ```bash
 python3 reproduce.py --all --gpus 0,1
@@ -36,17 +36,17 @@ python3 reproduce.py --stages audit,collect,analyse,tables,figures
 
 If a part could not run, its numbers are missing in the tables. `--fill` takes them from `release/`.
 
-Tables 1, 2 and S9 (published methods and releases) and Tables 12 and S36 (text) hold no computed results and are not rebuilt.
+Tables 1, 2 and S9 (published methods and releases) and Tables 13 and S37 (text) hold no computed results and are not rebuilt.
 
 ## The training runs
 
-`configs/paper_runs.csv` has one line per run, with the folder it is written to, the network, the seed and the settings.
+`configs/paper_runs.csv` has one line per run, with the folder it is written to, the network, the seed and the settings. The 12 runs on the MICCAI 2023 challenge images (Finding 1, Tables 10 and S36) are separate, because they predict two masks and use splits of their own. They come from `scripts/random_split.py`, which the Kaggle notebooks S1 and S2 run ([KAGGLE.md](KAGGLE.md#a-split-by-image)), and `reproduce.py --all` does not train them.
 
 | Group | Runs | What it is | Settings that differ from the default |
 |---|---:|---|---|
 | `main` | 54 | the 25 compared networks, the 21 ablations, four runs that leave one release out, and four further seeds | none |
 | `splits` | 45 | both splits, three seeds each, and the same-size control (Finding 1, Tables 8 and S15) | `DN_SPLIT=benchmark` or `paper`, `DN_TRAIN_MATCH` for the control |
-| `true_shape` | 12 | A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, three seeds each on cropped and on padded frames (Finding 3, Tables 10 and S31) | `DN_SPLIT=benchmark`, `DN_SHAPE=crop` or `pad` |
+| `true_shape` | 12 | A4 and PHD-Net-style on the de-duplicated split with the width of every frame restored, three seeds each on cropped and on padded frames (Finding 3, Tables 11 and S31) | `DN_SPLIT=benchmark`, `DN_SHAPE=crop` or `pad` |
 | `without_mfvideo` | 8 | A4 and the nnU-Net-style network without MF-Video, three seeds each, and seeds 1 and 2 of ablation D3 (Finding 1, Tables 7 and S35) | `DN_LEAVE_OUT=mfv` for the first six, none for D3 |
 | `shipped_order` | 42 | the same networks on the landmark files as shipped (Finding 2) | `DN_LANDMARK_ORDER=shipped` |
 | `other_splits` | 2 | DescentNet on two other splits of the same images | `DN_LANDMARK_ORDER=shipped`, `DN_SPLIT_SEED` |
@@ -82,7 +82,8 @@ A run whose weights are not on the page is trained again by the same command.
 - With the real data, the loader finds every image of both splits, `audit/step6.py` gives the released split again line by line, and the searches of `leak_check.py`, `altered_copies.py` and `left_out_release.py` give the stored results again, up to the last digit of some correlations.
 - The released weights give the stored scores again on the test images that were tried (up to 36 per network, largest difference 0.0001 in Dice and 0.00004 pixels in landmark error).
 - The stages `train` to `collect` were run on a small set of made-up images with the real label files. This tests that the steps fit together and not the scores. The later searches in the stage `audit` need the full data and were left out there. `challenge_set.py`, `image_shape.py` and `label_angles.py` were run on the full data, whereas `squeeze_test.py --runs` was tested only on random weights and made-up images. The stored results of that script come from one call per network.
-- The scores in `release/` come from the original runs. The 182 runs have not been trained a second time from this repository.
+- `scripts/random_split.py` and its Kaggle runner were tested on drawn images without a GPU, and the 12 stored runs come from them. Their splits were drawn from the full data.
+- The scores in `release/` come from the original runs. None of them has been trained a second time from this repository.
 
 ## Main paper
 
@@ -96,7 +97,7 @@ A run whose weights are not on the page is trained again by the same command.
 | Landmark convention (Section 3.5, Eq. 2) | `scripts/check_aop.py` | [release/LANDMARK_CONVENTION.md](../release/LANDMARK_CONVENTION.md) |
 | Comparison of the networks (Table 5) | `scripts/evaluate.py`, `scripts/evaluate_iugc_test.py`, `scripts/hd95_tables.py`, `audit/step5.py` (AoP) | `release/runs/`, `release/tables_out/`, `release/audit_out/step5/` |
 | Ablations (Table 6) | as above, and `analysis/extra_analyses.py` | `release/runs/` |
-| Checklist (Table 12) | text, each number from the row of its finding below | [BENCHMARK.md](BENCHMARK.md#checks-for-studies-on-these-datasets) |
+| Checklist (Table 13) | text, each number from the row of its finding below | [BENCHMARK.md](BENCHMARK.md#checks-for-studies-on-these-datasets) |
 | Figures with ultrasound images | see [figures/README.md](../figures/README.md) | |
 
 ## The five findings
@@ -109,6 +110,7 @@ A run whose weights are not on the page is trained again by the same command.
 | training on both splits (Table 8) | `python3 -I analysis/three_run_means.py . release/retraining OUT`, `analysis/single_run.py` (each run by itself) | `release/single_run/`, `release/retraining/` |
 | a whole release left out (Table S2) | `python3 -I audit/left_out_release.py THUMBS.npz release/split/paper_split.csv OUT.csv` | `release/left_out_release/overlap.csv`, `release/runs/seed42/lodo_*/metrics.json` |
 | the splits of published methods (Table 9) | `python3 audit/challenge_set.py THUMBS.npz release/split OUT` | `release/challenge/` |
+| a split by image against patients kept apart (Tables 10 and S36) | `scripts/random_split.py`, `python analysis/split_by_image.py` | `release/random_split/` |
 | cropped, shifted or mirrored copies, other measures (Tables S5 and S6) | `audit/altered_copies.py`, `audit/second_measure.py`, `analysis/second_measure_effect.py`, `analysis/altered_copies_common.py` | `release/altered_copies/`, `release/second_measure/` |
 | patients on both sides of a split (Table S34) | `analysis/three_run_means.py`, `analysis/patients_and_cutoff.py` | `release/single_run/dice_gap_three_runs.csv`, `release/patients_and_cutoff/`, `release/split/jnu_ifm_patients.csv` |
 | **2. Mixed landmark orders teach a network two positions for one point** | | |
@@ -118,14 +120,14 @@ A run whose weights are not on the page is trained again by the same command.
 | **3. Squeezed images change the angle and the error** | | |
 | which images are squeezed (Fig. 8, Table S10) | `audit/image_shape.py` | `release/shape/image_shape.csv` |
 | the angles with the width restored (Tables S11 and S26) | `audit/label_angles.py` | `release/shape/labels_shape.csv` |
-| test images at other widths (Tables 10 and S30) | `audit/squeeze_test.py` | `release/shape/squeeze_runs.csv`, `squeeze_points.csv.gz` |
-| training in the true shape (Fig. 9, Tables 10, S30 and S31) | `scripts/train_paper.py --groups true_shape`, `scripts/shape_eval.py`, `scripts/shape_table.py`, `analysis/crop_dice.py` | `release/shape/true_shape/` |
+| test images at other widths (Tables 11 and S30) | `audit/squeeze_test.py` | `release/shape/squeeze_runs.csv`, `squeeze_points.csv.gz` |
+| training in the true shape (Fig. 9, Tables 11, S30 and S31) | `scripts/train_paper.py --groups true_shape`, `scripts/shape_eval.py`, `scripts/shape_table.py`, `analysis/crop_dice.py` | `release/shape/true_shape/` |
 | **4. Common mask scores hide errors** | | |
 | merged masks (Fig. 10 and Figs. S4 to S6) | `audit/step3.py` (masks), `audit/step4.py` (coverage), `audit/step10.py` (part C) | `release/audit_out/step3/mask_values.csv`, `release/audit_out/step4/coverage_per_image.csv`, `release/audit_out/step10/C_mask_thresholds_per_image.csv` |
 | the code behind HD95 (Fig. S7, Table S16) | `scripts/hd95_tables.py`, `tests/test_hd95.py` | `release/tables_out/` |
 | **5. The mean AoP error hides a bias at wide angles** | | |
-| four networks (Fig. 11, Table 11) | `audit/step5.py` (aop), `analysis/extra_analyses.py figures/plot_data out` | `release/audit_out/step5/aop/` |
-| the networks trained on the de-duplicated split (Table 11) | `python3 -I analysis/agreement_deduplicated.py release/retraining release/outline_reading/per_image.csv OUT.csv` | `release/review_checks/agreement_deduplicated.csv` |
+| four networks (Fig. 11, Table 12) | `audit/step5.py` (aop), `analysis/extra_analyses.py figures/plot_data out` | `release/audit_out/step5/aop/` |
+| the networks trained on the de-duplicated split (Table 12) | `python3 -I analysis/agreement_deduplicated.py release/retraining release/outline_reading/per_image.csv OUT.csv` | `release/review_checks/agreement_deduplicated.csv` |
 | all 44 training runs (Table S28) | `analysis/single_run.py`, `scripts/shape_table.py`, `analysis/paper_tables.py` (the five runs without MF-Video) | `release/single_run/angle_every_run.csv`, `release/shape/true_shape/shape_runs.csv`, `release/without_mfvideo/` |
 | other readings of the heatmap and the head point from the mask (Tables S24 and S25, Figs. S9 and S11) | `audit/step10.py` (part A), `audit/tangent_from_mask.py`, `figures/make_outline_figure.py` | `release/audit_out/step10/A_decoders_per_image.csv`, `release/outline_reading/` |
 
@@ -179,7 +181,8 @@ images and the trained weights.
 | S33 | each split's own test part | `analysis/final_test_part.py` | `release/single_run/final_test_part.csv` |
 | S34 | the Dice gap between the splits by release, similarity and patient | `analysis/three_run_means.py` | `release/single_run/dice_gap_three_runs.csv` |
 | S35 | training without MF-Video, every run | `analysis/without_mfvideo.py` | `release/without_mfvideo/every_run.csv` |
-| S36 | strength of the evidence | text | |
+| S36 | the split by image, every draw | `analysis/split_by_image.py` | `release/random_split/` |
+| S37 | strength of the evidence | text | |
 
 | Figure | Content | Script |
 |---|---|---|

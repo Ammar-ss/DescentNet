@@ -4,7 +4,7 @@
 Nothing is trained. The script loads the data and the four checkpoints that step 5 already found
 (DescentNet, A4, DTNet, PHD-Net), runs them on a handful of chosen images and draws three figures:
 
-  fig_qual_landmarks  three held-out IUGC 2025 images (typical, DescentNet better than the baselines, DescentNet fails):
+  fig_qual_landmarks  two held-out IUGC 2025 images (typical, DescentNet fails):
                       true and predicted points and AoP lines of DescentNet, A4, DTNet and PHD-Net
   fig_qual_masks      three in-split images: the truth (head and symphysis), the masks of DescentNet, A4 and DTNet,
                       and DescentNet with its decoder Mamba or its DPAF attention switched off
@@ -43,7 +43,6 @@ PACK = os.path.join(WORK, 'out', 'step7.zip')
 # ---------------------------------------------------------------------------- chosen images (from stored results)
 # held-out IUGC 2025 test ids; absolute AoP error (deg) of DescentNet / A4 / DTNet / PHD-Net from step 5
 LANDMARK_ROWS = [('4_286', 'typical', 'errors close to each model\'s median'),
-                 ('4_271', 'DescentNet better', 'DescentNet 0.4°, baselines 6 to 9°'),
                  ('4_351', 'DescentNet fails', 'DescentNet 44.7°, A4 2.9°')]
 # in-split test images: (dataset, id, row label)
 MASK_ROWS = [('JNU-IFM', '20191208T170945_719', 'JNU-IFM: DescentNet misses the symphysis'),

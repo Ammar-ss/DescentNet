@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score a trained landmark network on held-out images whose width was changed (Finding 3, Tables 10 and S30, Fig. 8d)
+"""Score a trained landmark network on held-out images whose width was changed (Finding 3, Tables 11 and S30, Fig. 8d)
 
 The 501 official test images of IUGC 2025 keep the true shape, whereas nearly all training images with landmarks were squeezed
 to 79% of their width. This script scales the width of each test image about its centre, fills the free margins with the black
@@ -91,7 +91,7 @@ def network(name, weights, raw=False):
 
 
 def all_runs(root, out, batch):
-    """every run of Tables 10 and S30, and the first networks of Table S20, whose weights are in the folders of the run list"""
+    """every run of Tables 11 and S30, and the first networks of Table S20, whose weights are in the folders of the run list"""
     import glob
     import gzip
     import torch

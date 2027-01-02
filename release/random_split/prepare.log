@@ -1,0 +1,17 @@
+
+===== 2027-01-01 09:30:41 /usr/bin/python3 /tmp/DescentNet/scripts/random_split.py prepare --out /kaggle/working/random_split --cache /tmp/rs_images --jnu /tmp/data/JNU_IFM_dataset --psfhs /tmp/data/PSFHS_10969427 --mfvideo /tmp/data/MF_Video
+3743 JNU-IFM frames with both structures and 1358 PSFHS images
+read in 304 s; images without a symphysis or without a head in the label: 0 []
+official test images with a duplicate in the official training images: 120 (the paper: 120)
+673 groups, the largest with [702, 173, 151, 141, 139, 139] images
+{"draw": 1, "test": 913, "val": 352, "train": 2466, "test_groups": 186, "test_jnu_ifm": 661, "random_duplicate_percent": 49.7, "random_near_copy_percent": 82.9, "random_known_patient_percent": 74.9, "random_group_percent": 87.6, "grouped_duplicate_percent": 0.0, "grouped_near_copy_percent": 0.0, "grouped_known_patient_percent": 0.0, "grouped_group_percent": 0.0}
+{"draw": 2, "test": 944, "val": 399, "train": 2343, "test_groups": 163, "test_jnu_ifm": 692, "random_duplicate_percent": 57.9, "random_near_copy_percent": 87.3, "random_known_patient_percent": 75.1, "random_group_percent": 90.4, "grouped_duplicate_percent": 0.0, "grouped_near_copy_percent": 0.0, "grouped_known_patient_percent": 0.0, "grouped_group_percent": 0.0}
+{"draw": 3, "test": 850, "val": 229, "train": 2747, "test_groups": 172, "test_jnu_ifm": 598, "random_duplicate_percent": 52.2, "random_near_copy_percent": 84.1, "random_known_patient_percent": 72.8, "random_group_percent": 88.5, "grouped_duplicate_percent": 0.0, "grouped_near_copy_percent": 0.0, "grouped_known_patient_percent": 0.0, "grouped_group_percent": 0.0}
+MF-Video masks found: 2569, pairs without a mask file: 0
+masks of PSFHS and JNU-IFM at r >= 0.99: 120 pairs, mean Dice symphysis 0.8766, head 0.9222, both 0.9172
+masks of PSFHS and JNU-IFM at r >= 0.995: 87 pairs, mean Dice symphysis 0.8803, head 0.9181, both 0.9138
+masks of PSFHS and JNU-IFM at r >= 0.998: 14 pairs, mean Dice symphysis 0.8975, head 0.9154, both 0.9138
+masks of MF-Video and JNU-IFM at r >= 0.99: 2472 pairs, mean Dice symphysis 0.9907, head 0.9935, both 0.9932
+masks of MF-Video and JNU-IFM at r >= 0.995: 2294 pairs, mean Dice symphysis 0.9918, head 0.9945, both 0.9942
+masks of MF-Video and JNU-IFM at r >= 0.998: 1509 pairs, mean Dice symphysis 0.9936, head 0.9957, both 0.9954
+prepared in 475 s

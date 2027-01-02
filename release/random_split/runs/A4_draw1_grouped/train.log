@@ -1,0 +1,108 @@
+
+===== 2027-01-01 09:38:41 /usr/bin/python3 /tmp/DescentNet/scripts/random_split.py train --out /kaggle/working/random_split --cache /tmp/rs_images --net A4 --draw 1 --side grouped
+A4_draw1_grouped: 13.12 M parameters, train 2466, val 352, test 913, seed 42, cuda
+  Ep 01/100  val=0.7058  best=0.7058  patience=0/15  1.8 min
+  Ep 02/100  val=0.6778  best=0.6778  patience=0/15  3.6 min
+  Ep 03/100  val=0.6246  best=0.6246  patience=0/15  5.4 min
+  Ep 04/100  val=0.5727  best=0.5727  patience=0/15  7.1 min
+  Ep 05/100  val=0.5334  best=0.5334  patience=0/15  8.9 min
+  Ep 06/100  val=0.5056  best=0.5056  patience=0/15  10.6 min
+  Ep 07/100  val=0.4846  best=0.4846  patience=0/15  12.4 min
+  Ep 08/100  val=0.4662  best=0.4662  patience=0/15  14.1 min
+  Ep 09/100  val=0.4487  best=0.4487  patience=0/15  15.9 min
+  Ep 10/100  val=0.4320  best=0.4320  patience=0/15  17.7 min
+  Ep 11/100  val=0.4161  best=0.4161  patience=0/15  19.4 min
+  Ep 12/100  val=0.4006  best=0.4006  patience=0/15  21.2 min
+  Ep 13/100  val=0.3862  best=0.3862  patience=0/15  22.9 min
+  Ep 14/100  val=0.3726  best=0.3726  patience=0/15  24.7 min
+  Ep 15/100  val=0.3599  best=0.3599  patience=0/15  26.4 min
+  Ep 16/100  val=0.3476  best=0.3476  patience=0/15  28.2 min
+  Ep 17/100  val=0.3357  best=0.3357  patience=0/15  30.0 min
+  Ep 18/100  val=0.3241  best=0.3241  patience=0/15  31.7 min
+  Ep 19/100  val=0.3125  best=0.3125  patience=0/15  33.5 min
+  Ep 20/100  val=0.3006  best=0.3006  patience=0/15  35.2 min
+  Ep 21/100  val=0.2884  best=0.2884  patience=0/15  37.0 min
+  Ep 22/100  val=0.2756  best=0.2756  patience=0/15  38.7 min
+  Ep 23/100  val=0.2624  best=0.2624  patience=0/15  40.5 min
+  Ep 24/100  val=0.2491  best=0.2491  patience=0/15  42.3 min
+  Ep 25/100  val=0.2357  best=0.2357  patience=0/15  44.0 min
+  Ep 26/100  val=0.2227  best=0.2227  patience=0/15  45.8 min
+  Ep 27/100  val=0.2101  best=0.2101  patience=0/15  47.5 min
+  Ep 28/100  val=0.1976  best=0.1976  patience=0/15  49.3 min
+  Ep 29/100  val=0.1859  best=0.1859  patience=0/15  51.0 min
+  Ep 30/100  val=0.1751  best=0.1751  patience=0/15  52.8 min
+  Ep 31/100  val=0.1654  best=0.1654  patience=0/15  54.5 min
+  Ep 32/100  val=0.1567  best=0.1567  patience=0/15  56.3 min
+  Ep 33/100  val=0.1491  best=0.1491  patience=0/15  58.1 min
+  Ep 34/100  val=0.1424  best=0.1424  patience=0/15  59.8 min
+  Ep 35/100  val=0.1367  best=0.1367  patience=0/15  61.6 min
+  Ep 36/100  val=0.1316  best=0.1316  patience=0/15  63.3 min
+  Ep 37/100  val=0.1272  best=0.1272  patience=0/15  65.1 min
+  Ep 38/100  val=0.1234  best=0.1234  patience=0/15  66.8 min
+  Ep 39/100  val=0.1198  best=0.1198  patience=0/15  68.6 min
+  Ep 40/100  val=0.1167  best=0.1167  patience=0/15  70.4 min
+  Ep 41/100  val=0.1138  best=0.1138  patience=0/15  72.1 min
+  Ep 42/100  val=0.1115  best=0.1115  patience=0/15  73.9 min
+  Ep 43/100  val=0.1095  best=0.1095  patience=0/15  75.6 min
+  Ep 44/100  val=0.1077  best=0.1077  patience=0/15  77.4 min
+  Ep 45/100  val=0.1061  best=0.1061  patience=0/15  79.1 min
+  Ep 46/100  val=0.1048  best=0.1048  patience=0/15  80.9 min
+  Ep 47/100  val=0.1035  best=0.1035  patience=0/15  82.7 min
+  Ep 48/100  val=0.1025  best=0.1025  patience=0/15  84.4 min
+  Ep 49/100  val=0.1018  best=0.1018  patience=0/15  86.2 min
+  Ep 50/100  val=0.1012  best=0.1012  patience=0/15  87.9 min
+  Ep 51/100  val=0.1004  best=0.1004  patience=0/15  89.7 min
+  Ep 52/100  val=0.0996  best=0.0996  patience=0/15  91.4 min
+  Ep 53/100  val=0.0989  best=0.0989  patience=0/15  93.2 min
+  Ep 54/100  val=0.0983  best=0.0983  patience=0/15  95.0 min
+  Ep 55/100  val=0.0978  best=0.0978  patience=0/15  96.7 min
+  Ep 56/100  val=0.0974  best=0.0974  patience=0/15  98.5 min
+  Ep 57/100  val=0.0971  best=0.0971  patience=0/15  100.2 min
+  Ep 58/100  val=0.0969  best=0.0969  patience=0/15  102.0 min
+  Ep 59/100  val=0.0968  best=0.0968  patience=0/15  103.7 min
+  Ep 60/100  val=0.0966  best=0.0966  patience=0/15  105.5 min
+  Ep 61/100  val=0.0964  best=0.0964  patience=0/15  107.2 min
+  Ep 62/100  val=0.0964  best=0.0964  patience=0/15  109.0 min
+  Ep 63/100  val=0.0962  best=0.0962  patience=0/15  110.8 min
+  Ep 64/100  val=0.0962  best=0.0962  patience=1/15  112.5 min
+  Ep 65/100  val=0.0963  best=0.0962  patience=2/15  114.3 min
+  Ep 66/100  val=0.0962  best=0.0962  patience=0/15  116.0 min
+  Ep 67/100  val=0.0961  best=0.0961  patience=0/15  117.8 min
+  Ep 68/100  val=0.0960  best=0.0960  patience=0/15  119.5 min
+  Ep 69/100  val=0.0958  best=0.0958  patience=0/15  121.3 min
+  Ep 70/100  val=0.0959  best=0.0958  patience=1/15  123.1 min
+  Ep 71/100  val=0.0959  best=0.0958  patience=2/15  124.8 min
+  Ep 72/100  val=0.0960  best=0.0958  patience=3/15  126.6 min
+  Ep 73/100  val=0.0960  best=0.0958  patience=4/15  128.3 min
+  Ep 74/100  val=0.0958  best=0.0958  patience=0/15  130.1 min
+  Ep 75/100  val=0.0959  best=0.0958  patience=1/15  131.8 min
+  Ep 76/100  val=0.0959  best=0.0958  patience=2/15  133.6 min
+  Ep 77/100  val=0.0961  best=0.0958  patience=3/15  135.3 min
+  Ep 78/100  val=0.0962  best=0.0958  patience=4/15  137.1 min
+  Ep 79/100  val=0.0965  best=0.0958  patience=5/15  138.9 min
+  Ep 80/100  val=0.0967  best=0.0958  patience=6/15  140.6 min
+  Ep 81/100  val=0.0970  best=0.0958  patience=7/15  142.4 min
+  Ep 82/100  val=0.0972  best=0.0958  patience=8/15  144.1 min
+  Ep 83/100  val=0.0974  best=0.0958  patience=9/15  145.9 min
+  Ep 84/100  val=0.0976  best=0.0958  patience=10/15  147.6 min
+  Ep 85/100  val=0.0978  best=0.0958  patience=11/15  149.4 min
+  Ep 86/100  val=0.0979  best=0.0958  patience=12/15  151.1 min
+  Ep 87/100  val=0.0980  best=0.0958  patience=13/15  152.9 min
+  Ep 88/100  val=0.0982  best=0.0958  patience=14/15  154.7 min
+  Ep 89/100  val=0.0983  best=0.0958  patience=15/15  156.4 min
+{
+ "run": "A4_draw1_grouped",
+ "best_epoch": 74,
+ "epochs": 90,
+ "best_val": 0.09579560211647978,
+ "train": 2466,
+ "val": 352,
+ "test": 913,
+ "minutes": 158.9,
+ "dice_symphysis": 0.882365169769989,
+ "dice_head": 0.931500569550931,
+ "dice_both": 0.926315147864184,
+ "hd95_symphysis": 5.365625410733846,
+ "hd95_head": 9.53176122672508,
+ "hd95_both": 9.558082146768893
+}

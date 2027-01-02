@@ -1,24 +1,16 @@
-Network,"Error (px), seed 42, True shape","Error (px), seed 42, Squeezed","Landmark error (px), mean ± SD of three runs, True shape","Landmark error (px), mean ± SD of three runs, Squeezed","Landmark error (px), mean ± SD of three runs, Difference (95% CI)","AoP error (°), three runs, True shape","AoP error (°), three runs, Squeezed","Bias (°), widest third, three runs, True shape","Bias (°), widest third, three runs, Squeezed"
-"[Trained on the earlier split, 42 of 3,192 training images in the true shape]",,,,,,,,,
-DescentNet (one run),6.26,6.46,6.26,6.46,"+0.20 (-0.05, +0.47)",5.11,5.03,-6.0,-5.8
-A4,6.24,6.39,6.39 ± 0.16,6.40 ± 0.08,"+0.01 (-0.19, +0.20)",5.01 ± 0.28,4.53 ± 0.14,-5.8,-4.6
-DTNet-style (one run),6.61,6.80,6.61,6.80,"+0.19 (+0.04, +0.34)",4.97,4.61,-4.7,-3.5
-PHD-Net-style,6.64,6.94,6.65 ± 0.38,6.83 ± 0.24,"+0.18 (-0.02, +0.39)",5.33 ± 0.24,5.00 ± 0.17,-5.6,-4.5
-HRNet-style (seeds 1 and 2),-,-,7.66 ± 0.01,7.81 ± 0.08,"+0.15 (-0.10, +0.39)",6.10 ± 0.14,5.80 ± 0.08,-7.0,-5.9
-"[Trained on the de-duplicated split, none of 2,615 training images in the true shape]",,,,,,,,,
-DescentNet,7.53,7.23,7.57 ± 0.07,7.27 ± 0.04,"-0.30 (-0.49, -0.08)",5.93 ± 0.21,5.87 ± 0.16,-6.4,-6.4
-A4,7.63,7.24,7.71 ± 0.20,7.19 ± 0.06,"-0.52 (-0.71, -0.32)",6.19 ± 0.23,5.73 ± 0.21,-6.8,-5.7
-PHD-Net-style,8.27,7.67,8.19 ± 0.36,7.71 ± 0.09,"-0.48 (-0.71, -0.26)",6.55 ± 0.41,6.03 ± 0.19,-7.5,-6.3
-HRNet-style,10.16,8.90,10.29 ± 0.14,9.08 ± 0.16,"-1.21 (-1.45, -0.97)",7.95 ± 0.43,6.96 ± 0.37,-10.3,-6.9
-"[Trained on the de-duplicated split with the width of every frame restored, all 2,615 training images in the true shape]",,,,,,,,,
-"A4, cropped",7.11,8.07,7.10 ± 0.17,8.19 ± 0.19,"+1.09 (+0.83, +1.37)",5.76 ± 0.24,6.46 ± 0.13,-6.4,-7.2
-"A4, padded",7.05,8.61,7.23 ± 0.16,8.58 ± 0.03,"+1.35 (+1.06, +1.67)",5.75 ± 0.20,6.78 ± 0.17,-6.2,-8.0
-"PHD-Net-style, cropped",7.26,8.95,7.40 ± 0.18,9.23 ± 0.31,"+1.83 (+1.60, +2.06)",5.89 ± 0.39,6.36 ± 0.18,-6.1,-6.4
-"PHD-Net-style, padded",7.93,9.40,8.21 ± 0.31,9.72 ± 0.34,"+1.51 (+1.31, +1.73)",6.40 ± 0.23,6.99 ± 0.12,-7.1,-7.5
-"[De-duplicated minus earlier split, landmark error (px) with its 95% CI, by batch of the held-out images]",,,,,,,,,
-,417 images from the batch of the 42 training images,,,,84 images from the other batch,,,,
-,True shape,,Squeezed,,True shape,,Squeezed,,
-DescentNet,"+1.38 (+1.13, +1.63)",,"+0.91 (+0.69, +1.13)",,"+0.92 (+0.47, +1.33)",,"+0.29 (-0.07, +0.68)",,
-A4,"+1.42 (+1.17, +1.68)",,"+0.92 (+0.72, +1.14)",,"+0.81 (+0.36, +1.23)",,"+0.17 (-0.18, +0.51)",,
-PHD-Net-style,"+1.65 (+1.45, +1.86)",,"+1.06 (+0.87, +1.27)",,"+1.01 (+0.63, +1.38)",,"+0.01 (-0.30, +0.30)",,
-HRNet-style,"+2.93 (+2.68, +3.18)",,"+1.47 (+1.26, +1.69)",,"+1.19 (+0.82, +1.56)",,"+0.30 (-0.19, +1.01)",,
+Test images,"A4, By image","A4, Apart","A4, Change","nnU-Net-style, By image","nnU-Net-style, Apart","nnU-Net-style, Change"
+"[All 2,707 test images]",,,,,,
+"Dice, merged",0.9710,0.9311,+0.0399,0.9690,0.9278,+0.0412
+"Dice, symphysis",0.9508,0.8829,+0.0679,0.9468,0.8749,+0.0719
+"Dice, head",0.9735,0.9368,+0.0367,0.9717,0.9343,+0.0374
+"HD95, px",3.42,8.09,-4.67,3.59,8.28,-4.69
+"[Merged Dice, JNU-IFM]",,,,,,
+"Duplicate (1,329)",0.9809,0.9274,+0.0535,0.9785,0.9242,+0.0543
+Near-copy only (537),0.9686,0.9178,+0.0508,0.9670,0.9146,+0.0524
+Neither (85),0.9474,0.9022,+0.0452,0.9412,0.9001,+0.0411
+"[Merged Dice, PSFHS]",,,,,,
+Duplicate (116),0.9523,0.9386,+0.0137,0.9509,0.9343,+0.0166
+Near-copy only (314),0.9666,0.9588,+0.0078,0.9650,0.9546,+0.0104
+Neither (326),0.9511,0.9456,+0.0055,0.9501,0.9438,+0.0063
+"[Merged Dice, images with masks from both releases]",,,,,,
+Both (110),0.9469,0.9132,+0.0337,0.9447,0.9086,+0.0361

@@ -149,7 +149,7 @@ python3 audit/image_shape.py --out release/shape/image_shape.csv
 python3 audit/label_angles.py --out release/shape/labels_shape.csv
 ```
 
-`squeeze_test.py` scores a trained landmark network on the 501 held-out images at other widths (Tables 10 and S30). With `--runs` it scores every run of these tables whose weights are in this repository.
+`squeeze_test.py` scores a trained landmark network on the 501 held-out images at other widths (Tables 11 and S30). With `--runs` it scores every run of these tables whose weights are in this repository.
 
 ```bash
 python3 audit/squeeze_test.py --runs . --out squeeze_test

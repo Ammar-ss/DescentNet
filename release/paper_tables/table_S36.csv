@@ -1,21 +1,11 @@
-Result,Evidence
-[Follows from the files or from fixed predictions],
-1. Shared images,"recording times, identical labels, 39 mask and 33 landmark models, D1 and D3"
-1. Published splits,"the two sources of the MICCAI 2023 challenge set, 1,000 random splits"
-2. Landmark orders,"AoP of each release, 345 shared images, 31 networks trained twice"
-3. Squeezed images,"shape of 1,419 videos and images, 120 matched pairs, 3,215 labels"
-4. Merged masks,"head-only floor from the true masks, 39 networks"
-4. Hausdorff code,same masks of 39 networks scored twice
-[Repeated over training runs],
-1. Training without MF-Video,"nine of nine pairs of runs, three networks, 364 images and 141 others of the same patients"
-1. Training split,"24 of 24 pairs of runs, eight networks, one draw of the split"
-3. Squeezed test images,"15 of 15 runs on the new split, four networks, no retraining"
-3. Training in the true shape,"12 of 12 runs worse on squeezed images, two networks. Smaller error on the images as released in six of six runs on cropped and four of six on padded frames"
-5. Wide angles,"44 of 44 runs, five networks, angles of all labelled training images"
-"Four components, zoom",three runs of DescentNet and of A4
-[Describes single runs or few recordings],
-2. Orders on held-out images,"nine networks, one run each"
-Pixel-size input,"one network, one run"
-Missed symphyses,"two networks, 29 of 39 misses in one video"
-Heatmap reading,"near the peak in 44 runs, from the mask in three"
-Other ablations,one run each
+Network,Draw,"Dice, merged, By image","Dice, merged, Apart","Dice, merged, Change","Dice, symphysis, By image","Dice, symphysis, Apart","Dice, symphysis, Change","HD95 (px), By image","HD95 (px), Apart","HD95 (px), Change"
+A4,1,0.9692,0.9263,"+0.0429 (+0.0294, +0.0589)",0.9485,0.8824,"+0.0661 (+0.0488, +0.0807)",3.61,9.56,"-5.95 (-8.48, -3.65)"
+,2,0.9731,0.9305,"+0.0426 (+0.0230, +0.0544)",0.9543,0.8806,"+0.0737 (+0.0351, +0.1017)",3.20,7.49,"-4.29 (-5.32, -2.60)"
+,3,0.9707,0.9364,"+0.0343 (+0.0243, +0.0457)",0.9496,0.8858,"+0.0638 (+0.0482, +0.0764)",3.43,7.22,"-3.79 (-4.84, -2.85)"
+,mean,0.9710,0.9311,"+0.0399 (+0.0275, +0.0521)",0.9508,0.8829,"+0.0679 (+0.0488, +0.0804)",3.42,8.09,"-4.67 (-6.06, -3.33)"
+,SD,0.0020,0.0051,0.0049,0.0031,0.0026,0.0052,0.21,1.28,1.13
+nnU-Net-style,1,0.9665,0.9247,"+0.0418 (+0.0278, +0.0598)",0.9424,0.8730,"+0.0694 (+0.0509, +0.0848)",3.84,8.62,"-4.78 (-6.55, -3.27)"
+,2,0.9703,0.9272,"+0.0431 (+0.0245, +0.0543)",0.9496,0.8751,"+0.0745 (+0.0408, +0.0955)",3.41,8.38,"-4.97 (-6.11, -3.02)"
+,3,0.9701,0.9315,"+0.0386 (+0.0264, +0.0534)",0.9483,0.8764,"+0.0719 (+0.0545, +0.0858)",3.50,7.84,"-4.34 (-5.80, -3.11)"
+,mean,0.9690,0.9278,"+0.0412 (+0.0282, +0.0549)",0.9468,0.8749,"+0.0719 (+0.0535, +0.0836)",3.59,8.28,"-4.69 (-5.99, -3.36)"
+,SD,0.0021,0.0034,0.0023,0.0039,0.0017,0.0025,0.23,0.40,0.32

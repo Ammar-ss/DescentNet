@@ -1,0 +1,119 @@
+
+===== 2027-01-01 12:18:01 /usr/bin/python3 /tmp/DescentNet/scripts/random_split.py train --out /kaggle/working/random_split --cache /tmp/rs_images --net A4 --draw 2 --side grouped
+A4_draw2_grouped: 13.12 M parameters, train 2343, val 399, test 944, seed 1, cuda
+  Ep 01/100  val=0.7507  best=0.7507  patience=0/15  1.8 min
+  Ep 02/100  val=0.7230  best=0.7230  patience=0/15  3.5 min
+  Ep 03/100  val=0.6793  best=0.6793  patience=0/15  5.1 min
+  Ep 04/100  val=0.6291  best=0.6291  patience=0/15  6.8 min
+  Ep 05/100  val=0.5852  best=0.5852  patience=0/15  8.5 min
+  Ep 06/100  val=0.5504  best=0.5504  patience=0/15  10.2 min
+  Ep 07/100  val=0.5235  best=0.5235  patience=0/15  11.8 min
+  Ep 08/100  val=0.5014  best=0.5014  patience=0/15  13.5 min
+  Ep 09/100  val=0.4811  best=0.4811  patience=0/15  15.2 min
+  Ep 10/100  val=0.4617  best=0.4617  patience=0/15  16.8 min
+  Ep 11/100  val=0.4433  best=0.4433  patience=0/15  18.5 min
+  Ep 12/100  val=0.4258  best=0.4258  patience=0/15  20.2 min
+  Ep 13/100  val=0.4091  best=0.4091  patience=0/15  21.9 min
+  Ep 14/100  val=0.3935  best=0.3935  patience=0/15  23.5 min
+  Ep 15/100  val=0.3787  best=0.3787  patience=0/15  25.2 min
+  Ep 16/100  val=0.3648  best=0.3648  patience=0/15  26.9 min
+  Ep 17/100  val=0.3519  best=0.3519  patience=0/15  28.5 min
+  Ep 18/100  val=0.3402  best=0.3402  patience=0/15  30.2 min
+  Ep 19/100  val=0.3292  best=0.3292  patience=0/15  31.9 min
+  Ep 20/100  val=0.3188  best=0.3188  patience=0/15  33.6 min
+  Ep 21/100  val=0.3091  best=0.3091  patience=0/15  35.2 min
+  Ep 22/100  val=0.2998  best=0.2998  patience=0/15  36.9 min
+  Ep 23/100  val=0.2906  best=0.2906  patience=0/15  38.6 min
+  Ep 24/100  val=0.2813  best=0.2813  patience=0/15  40.3 min
+  Ep 25/100  val=0.2720  best=0.2720  patience=0/15  41.9 min
+  Ep 26/100  val=0.2624  best=0.2624  patience=0/15  43.6 min
+  Ep 27/100  val=0.2525  best=0.2525  patience=0/15  45.3 min
+  Ep 28/100  val=0.2423  best=0.2423  patience=0/15  46.9 min
+  Ep 29/100  val=0.2319  best=0.2319  patience=0/15  48.6 min
+  Ep 30/100  val=0.2214  best=0.2214  patience=0/15  50.3 min
+  Ep 31/100  val=0.2110  best=0.2110  patience=0/15  52.0 min
+  Ep 32/100  val=0.2003  best=0.2003  patience=0/15  53.6 min
+  Ep 33/100  val=0.1898  best=0.1898  patience=0/15  55.3 min
+  Ep 34/100  val=0.1798  best=0.1798  patience=0/15  57.0 min
+  Ep 35/100  val=0.1701  best=0.1701  patience=0/15  58.7 min
+  Ep 36/100  val=0.1612  best=0.1612  patience=0/15  60.3 min
+  Ep 37/100  val=0.1530  best=0.1530  patience=0/15  62.0 min
+  Ep 38/100  val=0.1454  best=0.1454  patience=0/15  63.7 min
+  Ep 39/100  val=0.1385  best=0.1385  patience=0/15  65.4 min
+  Ep 40/100  val=0.1323  best=0.1323  patience=0/15  67.0 min
+  Ep 41/100  val=0.1268  best=0.1268  patience=0/15  68.7 min
+  Ep 42/100  val=0.1219  best=0.1219  patience=0/15  70.4 min
+  Ep 43/100  val=0.1175  best=0.1175  patience=0/15  72.0 min
+  Ep 44/100  val=0.1134  best=0.1134  patience=0/15  73.7 min
+  Ep 45/100  val=0.1097  best=0.1097  patience=0/15  75.4 min
+  Ep 46/100  val=0.1065  best=0.1065  patience=0/15  77.0 min
+  Ep 47/100  val=0.1039  best=0.1039  patience=0/15  78.7 min
+  Ep 48/100  val=0.1016  best=0.1016  patience=0/15  80.4 min
+  Ep 49/100  val=0.0996  best=0.0996  patience=0/15  82.0 min
+  Ep 50/100  val=0.0976  best=0.0976  patience=0/15  83.7 min
+  Ep 51/100  val=0.0959  best=0.0959  patience=0/15  85.4 min
+  Ep 52/100  val=0.0944  best=0.0944  patience=0/15  87.1 min
+  Ep 53/100  val=0.0929  best=0.0929  patience=0/15  88.7 min
+  Ep 54/100  val=0.0915  best=0.0915  patience=0/15  90.4 min
+  Ep 55/100  val=0.0905  best=0.0905  patience=0/15  92.1 min
+  Ep 56/100  val=0.0894  best=0.0894  patience=0/15  93.7 min
+  Ep 57/100  val=0.0884  best=0.0884  patience=0/15  95.4 min
+  Ep 58/100  val=0.0874  best=0.0874  patience=0/15  97.1 min
+  Ep 59/100  val=0.0867  best=0.0867  patience=0/15  98.7 min
+  Ep 60/100  val=0.0861  best=0.0861  patience=0/15  100.4 min
+  Ep 61/100  val=0.0855  best=0.0855  patience=0/15  102.1 min
+  Ep 62/100  val=0.0849  best=0.0849  patience=0/15  103.7 min
+  Ep 63/100  val=0.0844  best=0.0844  patience=0/15  105.4 min
+  Ep 64/100  val=0.0839  best=0.0839  patience=0/15  107.1 min
+  Ep 65/100  val=0.0835  best=0.0835  patience=0/15  108.8 min
+  Ep 66/100  val=0.0831  best=0.0831  patience=0/15  110.4 min
+  Ep 67/100  val=0.0827  best=0.0827  patience=0/15  112.1 min
+  Ep 68/100  val=0.0823  best=0.0823  patience=0/15  113.8 min
+  Ep 69/100  val=0.0820  best=0.0820  patience=0/15  115.4 min
+  Ep 70/100  val=0.0816  best=0.0816  patience=0/15  117.1 min
+  Ep 71/100  val=0.0813  best=0.0813  patience=0/15  118.8 min
+  Ep 72/100  val=0.0810  best=0.0810  patience=0/15  120.5 min
+  Ep 73/100  val=0.0809  best=0.0809  patience=0/15  122.1 min
+  Ep 74/100  val=0.0808  best=0.0808  patience=0/15  123.8 min
+  Ep 75/100  val=0.0807  best=0.0807  patience=0/15  125.5 min
+  Ep 76/100  val=0.0805  best=0.0805  patience=0/15  127.1 min
+  Ep 77/100  val=0.0803  best=0.0803  patience=0/15  128.8 min
+  Ep 78/100  val=0.0802  best=0.0802  patience=0/15  130.5 min
+  Ep 79/100  val=0.0802  best=0.0802  patience=0/15  132.1 min
+  Ep 80/100  val=0.0801  best=0.0801  patience=0/15  133.8 min
+  Ep 81/100  val=0.0801  best=0.0801  patience=0/15  135.5 min
+  Ep 82/100  val=0.0801  best=0.0801  patience=0/15  137.1 min
+  Ep 83/100  val=0.0801  best=0.0801  patience=0/15  138.8 min
+  Ep 84/100  val=0.0800  best=0.0800  patience=0/15  140.5 min
+  Ep 85/100  val=0.0800  best=0.0800  patience=0/15  142.1 min
+  Ep 86/100  val=0.0800  best=0.0800  patience=1/15  143.8 min
+  Ep 87/100  val=0.0801  best=0.0800  patience=2/15  145.5 min
+  Ep 88/100  val=0.0801  best=0.0800  patience=3/15  147.2 min
+  Ep 89/100  val=0.0802  best=0.0800  patience=4/15  148.8 min
+  Ep 90/100  val=0.0803  best=0.0800  patience=5/15  150.5 min
+  Ep 91/100  val=0.0804  best=0.0800  patience=6/15  152.2 min
+  Ep 92/100  val=0.0806  best=0.0800  patience=7/15  153.8 min
+  Ep 93/100  val=0.0806  best=0.0800  patience=8/15  155.5 min
+  Ep 94/100  val=0.0807  best=0.0800  patience=9/15  157.2 min
+  Ep 95/100  val=0.0807  best=0.0800  patience=10/15  158.8 min
+  Ep 96/100  val=0.0808  best=0.0800  patience=11/15  160.5 min
+  Ep 97/100  val=0.0808  best=0.0800  patience=12/15  162.2 min
+  Ep 98/100  val=0.0809  best=0.0800  patience=13/15  163.8 min
+  Ep 99/100  val=0.0809  best=0.0800  patience=14/15  165.5 min
+  Ep 100/100  val=0.0809  best=0.0800  patience=15/15  167.2 min
+{
+ "run": "A4_draw2_grouped",
+ "best_epoch": 85,
+ "epochs": 100,
+ "best_val": 0.07998292532749475,
+ "train": 2343,
+ "val": 399,
+ "test": 944,
+ "minutes": 169.7,
+ "dice_symphysis": 0.880617372881356,
+ "dice_head": 0.9365285275423729,
+ "dice_both": 0.9304533580508475,
+ "hd95_symphysis": 4.784280720338984,
+ "hd95_head": 7.520391949152542,
+ "hd95_both": 7.486745762711863
+}

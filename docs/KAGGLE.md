@@ -98,6 +98,23 @@ notebooks applied as a patch to an earlier commit of this repository. The result
 python analysis/without_mfvideo.py --results results_M1.zip results_M2.zip --out every_run.csv
 ```
 
+## A split by image
+
+S1 (A4) and S2 (the nnU-Net-style network) measure what a split of the MICCAI 2023 challenge images by image does to a score
+(Finding 1, Tables 10 and S36). Each trains one network on three draws of the 5,101 images. In every draw the network is trained
+twice on equally many images, once after a split by image and once without any near-copy or known patient of a test image, and
+both are scored on the same test images. The two notebooks need only the dataset with the releases as input. They fetch the code
+at a fixed commit, show the scripts of the experiment in plain cells, and go on from the last finished epoch when the output of
+a stopped session is attached. S1 took 8.3 hours and S2 five on two T4 GPUs.
+
+The results are in `release/random_split/`, as scores and logs without weights.
+
+```
+python analysis/split_by_image.py
+```
+
+`kaggle/make_random_split_notebooks.py` writes the two notebooks from `scripts/random_split.py` and `kaggle/run_random_split.py`.
+
 ## Out-of-range zoom test
 
 A4 with scale augmentation was trained with zooms between 0.8 and 1.25, and the zoom test of `protocol_eval.py` uses 0.8

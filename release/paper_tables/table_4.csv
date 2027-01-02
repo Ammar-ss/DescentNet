@@ -4,3 +4,4 @@ Clean in-split,345,"in-split, labelled, no duplicate",masks
 Held-out,501,official IUGC 2025 test images,"landmarks, AoP"
 Common masks,156,"in both tests, no duplicate",comparing splits
 De-duplicated,"2,497",test part of the new split,leakage
+Challenge,"2,707","MICCAI 2023, three draws",split by image

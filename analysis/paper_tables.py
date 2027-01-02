@@ -15,7 +15,7 @@ differences.csv shows how far they lie from the paper.
 A change (a column of differences) is the difference of the two printed values next to it, as in the paper. Bootstrap
 intervals come from the analysis scripts, with fixed random seeds.
 
-Not computed: Tables 1 and S9 (read from the papers), 2 (stated by the releases), 12 and S36 (text), and the text columns.
+Not computed: Tables 1 and S9 (read from the papers), 2 (stated by the releases), 13 and S37 (text), and the text columns.
 """
 import csv
 import glob
@@ -39,6 +39,9 @@ os.makedirs(OUT, exist_ok=True)
 spec = importlib.util.spec_from_file_location('cp', os.path.join(ROOT, 'scripts', 'compare_protocols.py'))
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
+spec = importlib.util.spec_from_file_location('by_image', os.path.join(HERE, 'analysis', 'split_by_image.py'))
+by_image = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(by_image)
 
 
 def rel(path, **kw):
@@ -328,7 +331,7 @@ def table_4():
     p, b = rel('split/paper_split.csv'), final_split()
     labelled = (inside.has_seg == 1) | (inside.has_lmk == 1)
     n = {'In-split': (p.split == 'test').sum(), 'Clean in-split': ((inside.best_corr < 0.99) & labelled).sum(),
-         'Held-out': held.id.nunique(), 'Common masks': len(SETS['masks_independent']), 'De-duplicated': (b.split == 'test').sum()}
+         'Held-out': held.id.nunique(), 'Common masks': len(SETS['masks_independent']), 'De-duplicated': (b.split == 'test').sum(), 'Challenge': rel('random_split/splits.csv').test.sum()}
     for i, r, _, _ in T.groups():
         T.put(i, 1, n[r[0]])
     return T
@@ -472,8 +475,43 @@ def table_9():
     return T
 
 
+def split_by_image():
+    """the scores of the networks trained on the challenge images (release/random_split), read once"""
+    folder = os.path.join(REL, 'random_split')
+    if not by_image.R:
+        by_image.load(folder)
+    if len(by_image.R) != 12:
+        raise FileNotFoundError('the 12 runs of release/random_split')
+    return folder
+
+
 def table_10():
-    T = Table('10')
+    """a split of the challenge images by image against patients kept apart, mean of the three draws"""
+    T, folder = Table('10'), split_by_image()
+    both = by_image.labelled_twice(folder)
+    yes = lambda r, k: r[k + '_in_random'] == '1'
+    rows = {'Duplicate': lambda r: yes(r, 'duplicate'), 'Near-copy only': lambda r: yes(r, 'near_copy') and not yes(r, 'duplicate'),
+            'Neither': lambda r: not yes(r, 'near_copy')}
+    for i, r, g, _ in T.groups():
+        name = r[0].split(' (')[0]
+        score, keep = 'dice_both', lambda q: True
+        if name in ('Dice, symphysis', 'Dice, head', 'HD95, px'):
+            score = {'Dice, symphysis': 'dice_symphysis', 'Dice, head': 'dice_head', 'HD95, px': 'hd95_both'}[name]
+        elif name == 'Both':
+            keep = lambda q: q['image'] in both
+        elif name in rows:
+            keep = lambda q, name=name, release=g.split(', ')[1]: q['release'] == release and rows[name](q)
+        for c, net in ((1, 'A4'), (4, 'nnunet')):
+            x = by_image.part(net, score, keep=keep)
+            if '(' in r[0] and c == 1:
+                T.put(i, 0, sum(len(d) for d in x))
+            T.put(i, c, np.mean([d[:, 0].mean() for d in x]))
+            T.put(i, c + 1, np.mean([d[:, 1].mean() for d in x]))
+            T.change(i, c + 2, (i, c), (i, c + 1))
+    return T
+
+def table_11():
+    T = Table('11')
     for i, r, g, _ in T.groups():
         if g.startswith('De-duplicated minus'):              # by batch of the held-out images
             if not r[0]:
@@ -505,8 +543,8 @@ def table_10():
             T.put(i, c, np.mean([w[2][HELD.widest].mean() for w in x[cond]]))
     return T
 
-def table_11():
-    T = Table('11')
+def table_12():
+    T = Table('12')
     for i, r, g, _ in T.groups():
         if key(r[0]) is None:                            # the two clinicians, from the literature
             continue
@@ -976,7 +1014,7 @@ def table_S31():
         run = lambda split, c='as released': np.mean([shape_run(split, name, s, c)[:2] for s in SEEDS], 0)
         new, old, tested, earlier = run('crop' if shape == 'cropped' else 'pad'), run('de-duplicated'), run('de-duplicated', 'squeezed'), run('earlier')
         for c, u, v in ((1, new[0], old[0]), (2, new[1], old[1]), (3, new[0], tested[0]), (4, new[0], earlier[0])):
-            T.put(i, c, (round(round(u.mean(), 2) - round(v.mean(), 2), 6), *boot(u - v)))        # the means that Table 10 prints
+            T.put(i, c, (round(round(u.mean(), 2) - round(v.mean(), 2), 6), *boot(u - v)))        # the means that Table 11 prints
         for c, b in ((5, '4'), (6, '1')):
             d = (new[0] - earlier[0])[HELD.batch == b]
             T.put(i, c, (d.mean(), *boot(d)))
@@ -1040,6 +1078,35 @@ def table_S35():
             T.put(i, 9, x.px_without)
     return T
 
+def table_S36():
+    """the split by image, every draw"""
+    T, _ = Table('S36'), split_by_image()
+    for i, r, _, name in T.groups():
+        for c, score in ((2, 'dice_both'), (5, 'dice_symphysis'), (8, 'hd95_both')):
+            net = {'A4': 'A4', 'nnU-Net-style': 'nnunet'}[name]
+            x = by_image.part(net, score, (int(r[1]),) if r[1].isdigit() else by_image.DRAWS)
+            a, b = (np.array([d[:, k].mean() for d in x]) for k in (0, 1))
+            if r[1] == 'SD':
+                T.put(i, c, a.std(ddof=1))
+                T.put(i, c + 1, b.std(ddof=1))
+                T.put(i, c + 2, (a - b).std(ddof=1))
+                continue
+            T.put(i, c, a.mean())
+            T.put(i, c + 1, b.mean())
+            T.change(i, c + 2, (i, c), (i, c + 1), by_image.interval(x))
+    return T
+
+def table_S36b():
+    T, facts, x = Table('S36b'), rel('random_split/split_facts.csv').set_index('draw'), rel('random_split/splits.csv')
+    x = x[x.release == 'JNU-IFM']
+    for i, r, _, _ in T.groups():
+        f, q = facts.loc[int(r[0])], x[x.draw == int(r[0])]
+        for c, k in enumerate(('test', 'val', 'train', 'random_duplicate_percent', 'random_near_copy_percent', 'random_known_patient_percent'), 1):
+            T.put(i, c, f[k])
+        T.put(i, 7, q[q.train_random == 1].patient.nunique())
+        T.put(i, 8, q[q.train_grouped == 1].patient.nunique())
+    return T
+
 
 # ------------------------------------------------------------------------------------------------------------ all of them
 def main():
@@ -1048,7 +1115,7 @@ def main():
     EXTRA = os.path.join(OUT, 'extra_analyses')
     subprocess.run([sys.executable, '-I', '-W', 'ignore', os.path.join(HERE, 'analysis', 'extra_analyses.py'), PLOT, EXTRA],
                    check=True, stdout=subprocess.DEVNULL)
-    order = [str(i) for i in range(3, 12)] + [f'S{i}' for i in range(1, 36) if i != 9] + ['7b', 'S15b', 'S30b']
+    order = [str(i) for i in range(3, 13)] + [f'S{i}' for i in range(1, 37) if i != 9] + ['7b', 'S15b', 'S30b', 'S36b']
     lines = ['# The tables of the paper, computed again', '', f'Results read from `{ROOT}`.', '',
              '| Table | Numbers | Round to the printed value | Differ |', '|---|---:|---:|---:|']
     failed = []

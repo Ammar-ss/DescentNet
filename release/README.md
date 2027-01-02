@@ -38,6 +38,20 @@ Eight runs that repeat Finding 1 without the release that holds the duplicates (
 
 Copies of test images in the MICCAI 2023 challenge set, from `audit/challenge_set.py` (Table 9). `test_images.csv` has the 1,101 official test images under their challenge numbers (04001 to 05101) with the official test set they belong to, their closest training image, its release and the correlation. `test_images_with_duplicate.csv` holds the 120 of them that have a duplicate (r >= 0.99) in the official training set, so that scores can be reported without them. `splits.csv` has the share of test images with a duplicate, with a near-copy and from a known patient in training for each kind of split, with the mean and SD of 1,000 random draws. PSFHS names no patients, so the patient of a PSFHS image is known only when it has a duplicate in JNU-IFM, and the shares of patients are lower bounds.
 
+## random_split/
+
+The split by image (Finding 1, Tables 10 and S36). Two networks, A4 and the nnU-Net-style network, were trained on three draws of the 5,101 images of the MICCAI 2023 challenge, each time once after a split by image and once with all near-copies and known patients of the test images kept out of training. Both runs of a pair have equally many training images, the same validation images and the same test images. From `scripts/random_split.py`, without weights.
+
+| File | Contents |
+|---|---|
+| `splits.csv` | one row per draw and image. `group` (images linked by a near-copy or a JNU-IFM patient), `patient` (JNU-IFM only, -1 if not known), `test`, `val`, `train_random` (training part of the split by image), `train_grouped` (training part without near-copies and known patients), and for test images whether the split by image left a duplicate, a near-copy, the patient or the group in training |
+| `split_facts.csv` | the number of images in each part and the shares of test images with a duplicate, a near-copy, a known patient or a member of their group in training, per draw |
+| `runs/<network>_draw<1-3>_<random or grouped>/` | `per_image.csv` (Dice and HD95 in pixels of the symphysis, the head and both, and the covered share of the symphysis, for every test image), `metrics.json` (means, best epoch) and `train.log` |
+| `mask_agreement.csv` | the Dice between the masks that two releases give for the same picture, 120 pairs of PSFHS and JNU-IFM and 2,472 of MF-Video and JNU-IFM |
+| `prepare.log` | the log of the preparation |
+
+`python analysis/split_by_image.py` prints the scores of both tables with their intervals.
+
 ## shape/
 
 The shape of the images, the angles with the width restored, and the scores on squeezed images and of the runs trained in the true shape (Finding 3). See [shape/README.md](shape/README.md).
@@ -120,7 +134,7 @@ What the audit steps wrote (`audit/README.md`), one folder per step. Each folder
 
 ## paper_tables/
 
-The tables of the paper and the supplement as printed, one CSV per table (`table_5.csv`, `table_S16.csv`), with the second parts of Tables 7, S15 and S30 in `table_7b.csv`, `table_S15b.csv` and `table_S30b.csv`. `analysis/paper_tables.py` computes the numeric tables from the files above and compares every number with these. Tables 1, 2, 12, S9 and S36 hold text and counts read from papers and are not computed.
+The tables of the paper and the supplement as printed, one CSV per table (`table_5.csv`, `table_S16.csv`), with the second parts of Tables 7, S15, S30 and S36 in `table_7b.csv`, `table_S15b.csv`, `table_S30b.csv` and `table_S36b.csv`. `analysis/paper_tables.py` computes the numeric tables from the files above and compares every number with these. Tables 1, 2, 13, S9 and S37 hold text and counts read from papers and are not computed.
 
 ## patients_and_cutoff/
 

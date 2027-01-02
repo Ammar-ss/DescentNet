@@ -10,6 +10,7 @@ Summaries         insplit_vs_heldout_px.csv          landmark error on the 37 in
                   old_vs_harmonised_labels.csv       landmark error with the label files as shipped and in one order (Fig. 2)
                   bn_same_weights_summary.csv        averaged and raw copy of the same checkpoints (Figs. 2 and S7)
                   hd95_old_vs_fixed.csv              HD95 from all mask pixels and from outlines, with both ranks (Figs. 2 and S7)
+                  training_shape_runs.csv            held-out error of A4 and PHD-Net-style trained on squeezed and on cropped frames (Fig. 2)
                   zoom_range_runs.csv                every zoom of every run (Fig. S8)
                   ablations.csv                      the 21 ablations against DescentNet (Table S17)
                   probes_summary.csv                 the test-time probes with their tests (Table S19)
@@ -109,6 +110,11 @@ for path in sorted(glob.glob(os.path.join(REL, 'runs_original_landmark_order', '
     rows.append(dict(run=f'{seed}/{name}', label_input=aware, old_px=old_px, new_px=new_px, change=new_px - old_px,
                      ratio=old_px / new_px))
 save(pd.DataFrame(rows), 'old_vs_harmonised_labels.csv', index=False)
+
+# --------------------------------------------------------------------------------- shape of the training frames
+q = pd.read_csv(os.path.join(REL, 'shape', 'true_shape', 'shape_runs.csv'))
+q = q[(q.test_image == 'as released') & q.trained_on.isin(['squeezed frames', 'true shape, crop'])]
+save(q[['network', 'trained_on', 'seed', 'landmark_error_px', 'aop_error_deg']], 'training_shape_runs.csv', index=False)
 
 # --------------------------------------------------------------------------------- averaged and raw copy of one checkpoint
 bn = rel('audit_out/step3/bn_same_weights_per_image.csv')
